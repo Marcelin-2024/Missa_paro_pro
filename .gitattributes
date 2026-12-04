@@ -1,2 +1,5 @@
-# Auto detect text files and perform LF normalization
+$env:Path = "$env:LOCALAPPDATA\Programs\nodejs;$env:Path"
+node -v
+npm -v
+npm run dev# Auto detect text files and perform LF normalization
 * text=auto

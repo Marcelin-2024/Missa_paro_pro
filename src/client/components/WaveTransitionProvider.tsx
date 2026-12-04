@@ -266,6 +266,22 @@ function canUseDashboardSectionShell(
   );
 }
 
+function prepareWaveBeforeReveal(
+  waveRef: React.MutableRefObject<DistortionWaveHandle | null>,
+  onPrepared: () => void
+): void {
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      const preparation = waveRef.current?.prepare() ?? Promise.resolve();
+      void preparation
+        .catch((error: unknown) => {
+          console.error('Distortion Waves could not prepare its transition views.', error);
+        })
+        .then(onPrepared);
+    });
+  });
+}
+
 /**
  * Contrôleur global centralisé pour les transitions Distortion Waves sur Missa Paro.
  * Unifie :
@@ -371,14 +387,14 @@ export const WaveTransitionProvider: React.FC<{ children?: ReactNode }> = ({
         targetUrl?: string;
         type?: WaveType;
         palette?: PaletteName;
-        onBeforeReveal?: () => void;
-        onAfterSwap?: () => void;
-      }
+        onAfterSwap?: () => void | Promise<void>;
+      },
+      lockAlreadyHeld = false
     ): Promise<void> => {
       const mainContent = document.getElementById('main-content');
       if (!mainContent) return;
 
-      if (busyRef.current) return;
+      if (busyRef.current && !lockAlreadyHeld) return;
       busyRef.current = true;
       setIsTransitioning(true);
       document.documentElement.setAttribute('data-wave-busy', '1');
@@ -400,11 +416,9 @@ export const WaveTransitionProvider: React.FC<{ children?: ReactNode }> = ({
       const sanitizedCurrent = sanitizeSnapshotHtml(mainContent.innerHTML, false);
       const sanitizedNext = sanitizeSnapshotHtml(nextHtml, false);
 
-      options.onBeforeReveal?.();
-      lastNonHashUrlRef.current = `${window.location.pathname}${window.location.search}`;
-
       await new Promise<void>((resolve) => {
         finishResolverRef.current = resolve;
+        const maxMs = useFadeOnly ? 420 : 1850;
 
         setSectionState({
           active: true,
@@ -418,20 +432,16 @@ export const WaveTransitionProvider: React.FC<{ children?: ReactNode }> = ({
           fadeMode: useFadeOnly,
         });
 
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            setSectionState((prev) =>
-              prev.active ? { ...prev, revealed: true } : prev
-            );
-          });
-        });
-
         clearSafetyTimer();
-        const maxMs = useFadeOnly ? 420 : 1850;
-        safetyTimerRef.current = window.setTimeout(() => {
-          finishResolverRef.current?.();
-          finishResolverRef.current = null;
-        }, maxMs);
+        prepareWaveBeforeReveal(sectionWaveRef, () => {
+          setSectionState((prev) =>
+            prev.active ? { ...prev, revealed: true } : prev
+          );
+          safetyTimerRef.current = window.setTimeout(() => {
+            finishResolverRef.current?.();
+            finishResolverRef.current = null;
+          }, maxMs);
+        });
       });
 
       clearSafetyTimer();
@@ -447,7 +457,8 @@ export const WaveTransitionProvider: React.FC<{ children?: ReactNode }> = ({
         revealed: false,
       }));
 
-      options.onAfterSwap?.();
+      await options.onAfterSwap?.();
+      lastNonHashUrlRef.current = `${window.location.pathname}${window.location.search}`;
       win.missaUI?.applyFilters?.();
       win.missaBorderBeam?.mount?.();
 
@@ -570,21 +581,6 @@ export const WaveTransitionProvider: React.FC<{ children?: ReactNode }> = ({
       if (canUseDashboardSectionShell(nextDoc, currentUrl, finalUrl)) {
         const nextMain = nextDoc.getElementById('main-content');
         if (nextMain) {
-          busyRef.current = false;
-          setIsTransitioning(false);
-          document.documentElement.removeAttribute('data-wave-busy');
-
-          if (!options.replaceHistory) {
-            window.history.pushState(
-              { missaWave: true, url: finalUrl.toString() },
-              '',
-              finalUrl.toString()
-            );
-          }
-          lastNonHashUrlRef.current = `${finalUrl.pathname}${finalUrl.search}`;
-          document.title = nextDoc.title || document.title;
-          syncSidebarActiveState(nextDoc, finalUrl);
-
           const scriptPaths = Array.from(nextDoc.querySelectorAll('script[src]'))
             .map((s) => s.getAttribute('src') || '')
             .filter(Boolean);
@@ -595,11 +591,21 @@ export const WaveTransitionProvider: React.FC<{ children?: ReactNode }> = ({
             targetUrl: finalUrl.pathname + finalUrl.search,
             type: waveType,
             palette,
-            onAfterSwap: () => {
-              void reinitializePageModules(scriptPaths);
+            onAfterSwap: async () => {
+              if (!options.replaceHistory) {
+                window.history.pushState(
+                  { missaWave: true, url: finalUrl.toString() },
+                  '',
+                  finalUrl.toString()
+                );
+              }
+              lastNonHashUrlRef.current = `${finalUrl.pathname}${finalUrl.search}`;
+              document.title = nextDoc.title || document.title;
+              syncSidebarActiveState(nextDoc, finalUrl);
+              await reinitializePageModules(scriptPaths);
               window.scrollTo({ top: 0, behavior: 'auto' });
             },
-          });
+          }, true);
           return;
         }
       }
@@ -627,6 +633,7 @@ export const WaveTransitionProvider: React.FC<{ children?: ReactNode }> = ({
 
       await new Promise<void>((resolve) => {
         finishResolverRef.current = resolve;
+        const maxMs = useFadeOnly ? 380 : 1950;
 
         setPageState({
           visible: true,
@@ -644,20 +651,16 @@ export const WaveTransitionProvider: React.FC<{ children?: ReactNode }> = ({
           fadeMode: useFadeOnly,
         });
 
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            setPageState((prev) =>
-              prev.visible ? { ...prev, revealed: true } : prev
-            );
-          });
-        });
-
         clearSafetyTimer();
-        const maxMs = useFadeOnly ? 380 : 1950;
-        safetyTimerRef.current = window.setTimeout(() => {
-          finishResolverRef.current?.();
-          finishResolverRef.current = null;
-        }, maxMs);
+        prepareWaveBeforeReveal(pageWaveRef, () => {
+          setPageState((prev) =>
+            prev.visible ? { ...prev, revealed: true } : prev
+          );
+          safetyTimerRef.current = window.setTimeout(() => {
+            finishResolverRef.current?.();
+            finishResolverRef.current = null;
+          }, maxMs);
+        });
       });
 
       clearSafetyTimer();
@@ -731,8 +734,7 @@ export const WaveTransitionProvider: React.FC<{ children?: ReactNode }> = ({
             targetUrl?: string;
             type?: WaveType;
             palette?: PaletteName;
-            onBeforeReveal?: () => void;
-            onAfterSwap?: () => void;
+            onAfterSwap?: () => void | Promise<void>;
           }
         ) => Promise<void>;
         isTransitioning: () => boolean;
@@ -818,7 +820,7 @@ export const WaveTransitionProvider: React.FC<{ children?: ReactNode }> = ({
                   sourceEl: link,
                   targetUrl: url.pathname + url.search,
                   type: 'horizontal',
-                  onBeforeReveal: () => {
+                  onAfterSwap: () => {
                     sidebarNav.querySelectorAll('.nav-link').forEach((btn) => {
                       btn.classList.remove('active');
                       btn.removeAttribute('aria-current');

@@ -28798,6 +28798,16 @@ function canUseDashboardSectionShell(nextDoc, currentUrl, nextUrl) {
     document.getElementById("main-content") && document.getElementById("app-sidebar") && nextDoc.getElementById("main-content")
   );
 }
+function prepareWaveBeforeReveal(waveRef, onPrepared) {
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      const preparation = waveRef.current?.prepare() ?? Promise.resolve();
+      void preparation.catch((error) => {
+        console.error("Distortion Waves could not prepare its transition views.", error);
+      }).then(onPrepared);
+    });
+  });
+}
 var WaveTransitionProvider = ({
   children
 }) => {
@@ -28874,10 +28884,10 @@ var WaveTransitionProvider = ({
     []
   );
   const runSectionHtmlTransition = (0, import_react4.useCallback)(
-    async (nextHtml, options) => {
+    async (nextHtml, options, lockAlreadyHeld = false) => {
       const mainContent = document.getElementById("main-content");
       if (!mainContent) return;
-      if (busyRef.current) return;
+      if (busyRef.current && !lockAlreadyHeld) return;
       busyRef.current = true;
       setIsTransitioning(true);
       document.documentElement.setAttribute("data-wave-busy", "1");
@@ -28890,10 +28900,9 @@ var WaveTransitionProvider = ({
       const useFadeOnly = !hasWebGL2Support() || prefersReducedMotion();
       const sanitizedCurrent = sanitizeSnapshotHtml(mainContent.innerHTML, false);
       const sanitizedNext = sanitizeSnapshotHtml(nextHtml, false);
-      options.onBeforeReveal?.();
-      lastNonHashUrlRef.current = `${window.location.pathname}${window.location.search}`;
       await new Promise((resolve) => {
         finishResolverRef.current = resolve;
+        const maxMs = useFadeOnly ? 420 : 1850;
         setSectionState({
           active: true,
           currentHtml: sanitizedCurrent,
@@ -28905,19 +28914,16 @@ var WaveTransitionProvider = ({
           cornerRadius: 16,
           fadeMode: useFadeOnly
         });
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            setSectionState(
-              (prev) => prev.active ? { ...prev, revealed: true } : prev
-            );
-          });
-        });
         clearSafetyTimer();
-        const maxMs = useFadeOnly ? 420 : 1850;
-        safetyTimerRef.current = window.setTimeout(() => {
-          finishResolverRef.current?.();
-          finishResolverRef.current = null;
-        }, maxMs);
+        prepareWaveBeforeReveal(sectionWaveRef, () => {
+          setSectionState(
+            (prev) => prev.active ? { ...prev, revealed: true } : prev
+          );
+          safetyTimerRef.current = window.setTimeout(() => {
+            finishResolverRef.current?.();
+            finishResolverRef.current = null;
+          }, maxMs);
+        });
       });
       clearSafetyTimer();
       mainContent.innerHTML = nextHtml;
@@ -28928,7 +28934,8 @@ var WaveTransitionProvider = ({
         nextHtml: null,
         revealed: false
       }));
-      options.onAfterSwap?.();
+      await options.onAfterSwap?.();
+      lastNonHashUrlRef.current = `${window.location.pathname}${window.location.search}`;
       win.missaUI?.applyFilters?.();
       win.missaBorderBeam?.mount?.();
       busyRef.current = false;
@@ -29023,19 +29030,6 @@ var WaveTransitionProvider = ({
       if (canUseDashboardSectionShell(nextDoc, currentUrl, finalUrl)) {
         const nextMain = nextDoc.getElementById("main-content");
         if (nextMain) {
-          busyRef.current = false;
-          setIsTransitioning(false);
-          document.documentElement.removeAttribute("data-wave-busy");
-          if (!options.replaceHistory) {
-            window.history.pushState(
-              { missaWave: true, url: finalUrl.toString() },
-              "",
-              finalUrl.toString()
-            );
-          }
-          lastNonHashUrlRef.current = `${finalUrl.pathname}${finalUrl.search}`;
-          document.title = nextDoc.title || document.title;
-          syncSidebarActiveState(nextDoc, finalUrl);
           const scriptPaths2 = Array.from(nextDoc.querySelectorAll("script[src]")).map((s) => s.getAttribute("src") || "").filter(Boolean);
           await runSectionHtmlTransition(nextMain.innerHTML, {
             sourceEl: options.source,
@@ -29043,11 +29037,21 @@ var WaveTransitionProvider = ({
             targetUrl: finalUrl.pathname + finalUrl.search,
             type: waveType,
             palette,
-            onAfterSwap: () => {
-              void reinitializePageModules(scriptPaths2);
+            onAfterSwap: async () => {
+              if (!options.replaceHistory) {
+                window.history.pushState(
+                  { missaWave: true, url: finalUrl.toString() },
+                  "",
+                  finalUrl.toString()
+                );
+              }
+              lastNonHashUrlRef.current = `${finalUrl.pathname}${finalUrl.search}`;
+              document.title = nextDoc.title || document.title;
+              syncSidebarActiveState(nextDoc, finalUrl);
+              await reinitializePageModules(scriptPaths2);
               window.scrollTo({ top: 0, behavior: "auto" });
             }
-          });
+          }, true);
           return;
         }
       }
@@ -29069,6 +29073,7 @@ var WaveTransitionProvider = ({
       const sourceRect = toContainerSourceRect(capturedRect, null, waveType);
       await new Promise((resolve) => {
         finishResolverRef.current = resolve;
+        const maxMs = useFadeOnly ? 380 : 1950;
         setPageState({
           visible: true,
           phase: "animating",
@@ -29084,19 +29089,16 @@ var WaveTransitionProvider = ({
           sourceRect,
           fadeMode: useFadeOnly
         });
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            setPageState(
-              (prev) => prev.visible ? { ...prev, revealed: true } : prev
-            );
-          });
-        });
         clearSafetyTimer();
-        const maxMs = useFadeOnly ? 380 : 1950;
-        safetyTimerRef.current = window.setTimeout(() => {
-          finishResolverRef.current?.();
-          finishResolverRef.current = null;
-        }, maxMs);
+        prepareWaveBeforeReveal(pageWaveRef, () => {
+          setPageState(
+            (prev) => prev.visible ? { ...prev, revealed: true } : prev
+          );
+          safetyTimerRef.current = window.setTimeout(() => {
+            finishResolverRef.current?.();
+            finishResolverRef.current = null;
+          }, maxMs);
+        });
       });
       clearSafetyTimer();
       document.title = nextTitle;
@@ -29198,7 +29200,7 @@ var WaveTransitionProvider = ({
                 sourceEl: link,
                 targetUrl: url.pathname + url.search,
                 type: "horizontal",
-                onBeforeReveal: () => {
+                onAfterSwap: () => {
                   sidebarNav.querySelectorAll(".nav-link").forEach((btn) => {
                     btn.classList.remove("active");
                     btn.removeAttribute("aria-current");

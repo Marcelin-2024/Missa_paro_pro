@@ -1,6 +1,7 @@
 (function setupDashboardNavigation() {
   if (window.__missaDashboardNavBound) return;
   window.__missaDashboardNavBound = true;
+  let sectionNavigationPending = false;
 
   function getMainContent() {
     return document.getElementById('main-content');
@@ -39,7 +40,8 @@
   async function loadSection(refreshUrl, sectionKey, triggerEl, explicitSourceEl) {
     const mainContent = getMainContent();
     if (!refreshUrl || !mainContent) return;
-    if (window.missaWave?.isTransitioning?.()) return;
+    if (sectionNavigationPending || window.missaWave?.isTransitioning?.()) return;
+    sectionNavigationPending = true;
 
     const sourceEl = explicitSourceEl || triggerEl || null;
     const sourceRect =
@@ -48,7 +50,6 @@
         : null;
 
     closeMobileDrawer();
-    setActiveNavLink(triggerEl, sectionKey);
 
     mainContent.setAttribute('aria-busy', 'true');
     try {
@@ -70,24 +71,30 @@
         }
       };
 
+      const onAfterSwap = () => {
+        setActiveNavLink(triggerEl, sectionKey);
+        updateUrl();
+      };
+
       if (window.missaWave?.transitionSection) {
         await window.missaWave.transitionSection(html, {
           sourceEl,
           sourceRect,
           targetUrl: sectionKey ? `/page/tableau_bords?section=${sectionKey}` : refreshUrl,
-          onBeforeReveal: updateUrl,
+          onAfterSwap,
         });
       } else {
         mainContent.innerHTML = html;
+        onAfterSwap();
         window.missaUI?.applyFilters?.();
         window.missaBorderBeam?.mount?.();
-        updateUrl();
       }
     } catch (error) {
       console.error(error);
     } finally {
       mainContent.removeAttribute('aria-busy');
       closeMobileDrawer();
+      sectionNavigationPending = false;
     }
   }
 
