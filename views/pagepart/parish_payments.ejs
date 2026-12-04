@@ -40,7 +40,14 @@
 </section>
 
 <section class="payment-analytics-grid mb-5" aria-label="Répartition et évolution">
-    <article class="panel-soft">
+    <article
+        class="panel-soft"
+        data-border-beam
+        data-beam-size="md"
+        data-beam-variant="ocean"
+        data-beam-strength="0.45"
+        data-beam-theme="dark"
+    >
         <h2 class="section-title mb-3">Répartition par opérateur</h2>
         <div class="provider-breakdown-list">
             <% for (const item of pStats.byProvider) { %>
@@ -58,7 +65,14 @@
         </div>
     </article>
 
-    <article class="panel-soft">
+    <article
+        class="panel-soft"
+        data-border-beam
+        data-beam-size="md"
+        data-beam-variant="gold"
+        data-beam-strength="0.45"
+        data-beam-theme="dark"
+    >
         <div class="flex items-center justify-between mb-3">
             <div>
                 <h2 class="section-title">Évolution journalière</h2>
@@ -81,7 +95,14 @@
         <% } %>
     </article>
 
-    <article class="panel-soft">
+    <article
+        class="panel-soft"
+        data-border-beam
+        data-beam-size="md"
+        data-beam-variant="ocean"
+        data-beam-strength="0.45"
+        data-beam-theme="dark"
+    >
         <h2 class="section-title mb-3">Répartition des statuts</h2>
         <ul class="status-breakdown-list">
             <% for (const st of pStats.byStatus) { %>
@@ -94,7 +115,15 @@
     </article>
 </section>
 
-<section class="table-card" aria-label="Liste des transactions Mobile Money">
+<section
+    class="table-card"
+    aria-label="Liste des transactions Mobile Money"
+    data-border-beam
+    data-beam-size="line"
+    data-beam-variant="ocean"
+    data-beam-strength="0.5"
+    data-beam-theme="dark"
+>
     <div class="table-toolbar">
         <%- include('../partials/payment_filters', { scope: 'parish', paymentFilters }) %>
     </div>

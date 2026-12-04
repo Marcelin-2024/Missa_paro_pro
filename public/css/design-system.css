@@ -1,56 +1,71 @@
 :root {
-  /* Brand */
-  --color-primary: #0596F0;
-  --color-primary-hover: #047AC4;
-  --color-primary-active: #0369A6;
-  --color-primary-light: #E3F2FD;
-  --color-primary-focus: rgba(5, 150, 240, 0.22);
+  color-scheme: dark;
 
-  /* Secondary / Parish gold */
-  --color-gold: #C69200;
-  --color-gold-light: #FFF9E6;
-  --color-gold-hover: #A97900;
-  --color-gold-border: #FCEEC7;
+  /* Core Dark Canvas & Multi-Elevation Surfaces */
+  --background: #080b12;
+  --background-secondary: #0d111b;
+  --surface: #111827;
+  --surface-elevated: #161e2d;
+  --surface-inset: #0b101b;
+
+  /* Brand & Accents (Electric Indigo & Cyan) */
+  --color-primary: #6366f1;
+  --color-primary-hover: #818cf8;
+  --color-primary-active: #4f46e5;
+  --color-primary-light: rgba(99, 102, 241, 0.16);
+  --color-primary-focus: rgba(34, 211, 238, 0.28);
+
+  --color-accent: #22d3ee;
+  --color-accent-secondary: #a78bfa;
+  --color-on-brand: #ffffff;
+  --color-on-gold: #090d16;
+
+  /* Secondary / Parish luminous gold */
+  --color-gold: #eab308;
+  --color-gold-light: rgba(251, 191, 36, 0.12);
+  --color-gold-hover: #facc15;
+  --color-gold-border: rgba(251, 191, 36, 0.28);
 
   /* Dashboard & page backgrounds */
-  --color-dashboard-bg: #EEF6FB;
-  --color-auth-bg: #E7F9FF;
-  --color-form-bg: #F8FAFF;
-  --color-table-bg: #F0F7FF;
+  --color-dashboard-bg: #080b12;
+  --color-auth-bg: #080b12;
+  --color-form-bg: #0a0e17;
+  --color-table-bg: #0f1624;
 
   /* Surfaces */
-  --color-white: #FFFFFF;
-  --color-surface-soft: #F0F9FF;
-  --color-surface-muted: #F5F7FA;
+  --color-surface-soft: #161e2d;
+  --color-surface-muted: #1b2538;
 
-  /* Text */
-  --color-heading: #1A2B4B;
-  --color-text-primary: #334155;
-  --color-text-secondary: #475569;
-  --color-text-muted: #5B6B80;
+  /* Text (WCAG AA+ on dark surfaces) */
+  --color-heading: #f8fafc;
+  --color-text-primary: #e2e8f0;
+  --color-text-secondary: #a7b3c5;
+  --color-text-muted: #7b88a1;
 
   /* Borders */
-  --color-border: #E2E8F0;
-  --color-border-light: #F0F0F0;
+  --color-border: #263244;
+  --color-border-light: #1e293b;
+  --color-border-hover: #3b4d66;
 
-  /* Semantic (WCAG AA compliant foreground/background pairs) */
-  --color-success: #1C7D01;
-  --color-success-bg: #E8F5E9;
+  /* Semantic (luminous foregrounds paired with translucent dark surfaces) */
+  --color-success: #34d399;
+  --color-success-bg: rgba(16, 185, 129, 0.14);
 
-  --color-info: #1565C0;
-  --color-info-accent: #1E88E5;
-  --color-info-bg: #E3F2FD;
+  --color-info: #38bdf8;
+  --color-info-accent: #22d3ee;
+  --color-info-bg: rgba(34, 211, 238, 0.14);
 
-  --color-warning: #7A6B00;
-  --color-warning-accent: #AFB42B;
-  --color-warning-bg: #FFFDE7;
+  --color-warning: #fbbf24;
+  --color-warning-accent: #f59e0b;
+  --color-warning-bg: rgba(245, 158, 11, 0.14);
 
-  --color-danger: #C62828;
-  --color-danger-accent: #E53935;
-  --color-danger-bg: #FFEBEE;
+  --color-danger: #fb7185;
+  --color-danger-accent: #e11d48;
+  --color-danger-bg: rgba(244, 63, 94, 0.15);
 
   /* Typography */
-  --font-family-base: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-base: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-xs: 11px;
   --font-sm: 12px;
   --font-base: 14px;
@@ -85,15 +100,15 @@
   --radius-full: 999px;
 
   /* Shadows */
-  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
-  --shadow-lg: 0 8px 24px rgba(15, 23, 42, 0.09);
-  --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 38px rgba(0, 0, 0, 0.58);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.03);
 
   /* Transitions */
-  --transition-fast: 150ms ease;
-  --transition-normal: 250ms ease;
-  --transition-slow: 350ms ease;
+  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 350ms cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Layout measurements */
   --header-height: 80px;

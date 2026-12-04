@@ -11,7 +11,15 @@
 </head>
 
 <body class="auth-page">
-    <main class="auth-card" aria-labelledby="verification-title">
+    <main
+        class="auth-card"
+        aria-labelledby="verification-title"
+        data-border-beam
+        data-beam-size="pulse-inner"
+        data-beam-variant="ocean"
+        data-beam-strength="0.65"
+        data-beam-theme="dark"
+    >
         <%
           const hasUid = typeof reponse !== 'undefined' && Boolean(reponse);
           const targetHref = typeof nextUrl !== 'undefined' && nextUrl ? nextUrl : '/page/tableau_bords';
@@ -58,6 +66,7 @@
         </div>
     </main>
     <script src="/static/js/ui-interactions.js"></script>
+    <script type="module" src="/static/js/border-beam.js"></script>
 </body>
 
 </html>

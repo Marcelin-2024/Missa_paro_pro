@@ -25,7 +25,14 @@
 
     <main class="form-page">
         <div class="public-directory-shell">
-            <section class="form-card form-card-full mb-4">
+            <section
+                class="form-card form-card-full mb-4"
+                data-border-beam
+                data-beam-size="md"
+                data-beam-variant="ocean"
+                data-beam-strength="0.55"
+                data-beam-theme="dark"
+            >
                 <div class="card-header-gradient">
                     <div>
                         <h1 class="section-title">Paroisses actives sur Missa Paro</h1>
@@ -36,7 +43,15 @@
                 <div class="form-body">
                     <div class="cards-grid">
                         <% for (const parish of activeParishes) { %>
-                            <article class="annonce-card">
+                            <article
+                                class="annonce-card"
+                                data-border-beam
+                                data-beam-size="line"
+                                data-beam-variant="gold"
+                                data-beam-strength="0.6"
+                                data-beam-theme="dark"
+                                data-beam-trigger="hover"
+                            >
                                 <div class="annonce-card-meta">
                                     <span class="badge badge-success">Active</span>
                                     <span><%= parish.dioceseName %></span>
@@ -74,7 +89,15 @@
                 </div>
             </section>
 
-            <section class="form-card form-card-full">
+            <section
+                class="form-card form-card-full"
+                data-border-beam
+                data-beam-size="line"
+                data-beam-variant="ocean"
+                data-beam-strength="0.6"
+                data-beam-theme="dark"
+                data-beam-trigger="focus"
+            >
                 <div class="card-header-gradient">
                     <div>
                         <h2 class="section-title">Explorer l’annuaire ecclésiastique de Côte d’Ivoire</h2>
@@ -148,6 +171,7 @@
 
     <script src="/static/js/ecclesiastical-selector.js"></script>
     <script src="/static/js/ui-interactions.js"></script>
+    <script type="module" src="/static/js/border-beam.js"></script>
 </body>
 
 </html>

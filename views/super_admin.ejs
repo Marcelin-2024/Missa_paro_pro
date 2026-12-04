@@ -138,7 +138,14 @@
                 </section>
 
                 <section class="dashboard-grid">
-                    <article class="panel-soft">
+                    <article
+                        class="panel-soft"
+                        data-border-beam
+                        data-beam-size="md"
+                        data-beam-variant="ocean"
+                        data-beam-strength="0.45"
+                        data-beam-theme="dark"
+                    >
                         <div class="flex items-center justify-between mb-3">
                             <h2 class="section-title">Paroisses provisionnées</h2>
                             <a href="/super-admin?section=parishes" class="btn btn-ghost btn-sm text-primary-brand">Tout voir</a>
@@ -165,7 +172,14 @@
                         </div>
                     </article>
 
-                    <article class="panel-soft">
+                    <article
+                        class="panel-soft"
+                        data-border-beam
+                        data-beam-size="md"
+                        data-beam-variant="gold"
+                        data-beam-strength="0.45"
+                        data-beam-theme="dark"
+                    >
                         <div class="flex items-center justify-between mb-3">
                             <h2 class="section-title">Journal récent</h2>
                             <a href="/super-admin?section=audit" class="btn btn-ghost btn-sm text-primary-brand">Audit</a>
@@ -189,7 +203,16 @@
                     actions: [{ label: 'Retour vue globale', href: '/super-admin?section=overview', variant: 'btn-outline' }]
                 }) %>
 
-                <form id="sa-create-parish-form" class="card-soft mb-4" data-ecclesiastical-picker="sa-parish">
+                <form
+                    id="sa-create-parish-form"
+                    class="card-soft mb-4"
+                    data-ecclesiastical-picker="sa-parish"
+                    data-border-beam
+                    data-beam-size="md"
+                    data-beam-variant="ocean"
+                    data-beam-strength="0.55"
+                    data-beam-theme="dark"
+                >
                     <h2 class="section-title mb-3">Provisionner ou activer une paroisse</h2>
                     <div class="form-grid-2">
                         <div class="form-group">
@@ -260,7 +283,14 @@
                     </div>
                 </form>
 
-                <section class="table-card">
+                <section
+                    class="table-card"
+                    data-border-beam
+                    data-beam-size="line"
+                    data-beam-variant="ocean"
+                    data-beam-strength="0.5"
+                    data-beam-theme="dark"
+                >
                     <div class="table-toolbar">
                         <div class="table-filters">
                             <input type="search" class="form-control table-search" placeholder="Rechercher une paroisse..." data-table-search="sa-parishes-tbody">
@@ -439,7 +469,17 @@
                     actions: [{ label: 'Retour vue globale', href: '/super-admin?section=overview', variant: 'btn-outline' }]
                 }) %>
 
-                <div id="sa-credential-reveal" class="card-soft card-soft-gold mb-4 hidden" role="region" aria-live="polite">
+                <div
+                    id="sa-credential-reveal"
+                    class="card-soft card-soft-gold mb-4 hidden"
+                    role="region"
+                    aria-live="polite"
+                    data-border-beam
+                    data-beam-size="pulse-inner"
+                    data-beam-variant="gold"
+                    data-beam-strength="0.7"
+                    data-beam-theme="dark"
+                >
                     <h2 class="section-title mb-2">Accès temporaire généré (à transmettre de façon sécurisée)</h2>
                     <p class="mb-3">Ce mot de passe temporaire expire automatiquement et devra être modifié dès la première connexion.</p>
                     <div class="credential-grid">
@@ -450,7 +490,16 @@
                     </div>
                 </div>
 
-                <form id="sa-create-admin-form" class="card-soft mb-4" data-ecclesiastical-picker="sa-admin">
+                <form
+                    id="sa-create-admin-form"
+                    class="card-soft mb-4"
+                    data-ecclesiastical-picker="sa-admin"
+                    data-border-beam
+                    data-beam-size="md"
+                    data-beam-variant="ocean"
+                    data-beam-strength="0.55"
+                    data-beam-theme="dark"
+                >
                     <h2 class="section-title mb-3">Créer un Administrateur Paroissial</h2>
                     <div class="form-grid-2">
                         <div class="form-group">
@@ -509,7 +558,14 @@
                     </div>
                 </form>
 
-                <section class="table-card">
+                <section
+                    class="table-card"
+                    data-border-beam
+                    data-beam-size="line"
+                    data-beam-variant="ocean"
+                    data-beam-strength="0.5"
+                    data-beam-theme="dark"
+                >
                     <div class="table-responsive">
                         <table class="data-table">
                             <thead>
@@ -637,7 +693,14 @@
 
                 <div class="directory-provinces-grid">
                     <% for (const prov of directoryProvinces) { %>
-                        <section class="panel-soft mb-4">
+                        <section
+                            class="panel-soft mb-4"
+                            data-border-beam
+                            data-beam-size="line"
+                            data-beam-variant="ocean"
+                            data-beam-strength="0.45"
+                            data-beam-theme="dark"
+                        >
                             <h2 class="section-title mb-2"><%= prov.name %></h2>
                             <div class="table-responsive">
                                 <table class="data-table data-table-compact">
@@ -673,7 +736,14 @@
                     actions: []
                 }) %>
 
-                <section class="table-card">
+                <section
+                    class="table-card"
+                    data-border-beam
+                    data-beam-size="line"
+                    data-beam-variant="gold"
+                    data-beam-strength="0.5"
+                    data-beam-theme="dark"
+                >
                     <div class="table-responsive">
                         <table class="data-table">
                             <thead>
@@ -745,7 +815,14 @@
                 </section>
 
                 <section class="payment-analytics-grid mb-5">
-                    <article class="panel-soft">
+                    <article
+                        class="panel-soft"
+                        data-border-beam
+                        data-beam-size="md"
+                        data-beam-variant="ocean"
+                        data-beam-strength="0.45"
+                        data-beam-theme="dark"
+                    >
                         <h2 class="section-title mb-3">Répartition par opérateur</h2>
                         <div class="provider-breakdown-list">
                             <% for (const item of paymentStats.byProvider) { %>
@@ -763,7 +840,14 @@
                         </div>
                     </article>
 
-                    <article class="panel-soft">
+                    <article
+                        class="panel-soft"
+                        data-border-beam
+                        data-beam-size="md"
+                        data-beam-variant="gold"
+                        data-beam-strength="0.45"
+                        data-beam-theme="dark"
+                    >
                         <h2 class="section-title mb-3">Statuts globaux</h2>
                         <ul class="status-breakdown-list">
                             <% for (const st of paymentStats.byStatus) { %>
@@ -776,7 +860,15 @@
                     </article>
                 </section>
 
-                <section class="table-card" aria-label="Supervision des transactions">
+                <section
+                    class="table-card"
+                    aria-label="Supervision des transactions"
+                    data-border-beam
+                    data-beam-size="line"
+                    data-beam-variant="ocean"
+                    data-beam-strength="0.5"
+                    data-beam-theme="dark"
+                >
                     <div class="table-toolbar">
                         <%- include('partials/payment_filters', { scope: 'super_admin', paymentFilters, parishes }) %>
                     </div>
@@ -794,7 +886,14 @@
                     subtitle: 'Traçabilité des actions de gouvernance Super Admin',
                     actions: []
                 }) %>
-                <section class="table-card">
+                <section
+                    class="table-card"
+                    data-border-beam
+                    data-beam-size="line"
+                    data-beam-variant="ocean"
+                    data-beam-strength="0.45"
+                    data-beam-theme="dark"
+                >
                     <div class="table-responsive">
                         <table class="data-table">
                             <thead>
@@ -826,7 +925,15 @@
                     subtitle: 'Politique de sécurité et gouvernance Missa Paro',
                     actions: []
                 }) %>
-                <form id="sa-settings-form" class="card-soft">
+                <form
+                    id="sa-settings-form"
+                    class="card-soft"
+                    data-border-beam
+                    data-beam-size="md"
+                    data-beam-variant="gold"
+                    data-beam-strength="0.55"
+                    data-beam-theme="dark"
+                >
                     <div class="form-grid-2">
                         <div class="form-group">
                             <label for="sa-platform-name" class="form-label">Nom de la plateforme</label>
@@ -865,6 +972,7 @@
     <script src="/static/js/ecclesiastical-selector.js"></script>
     <script src="/static/js/super-admin.js"></script>
     <script src="/static/js/payments-dashboard.js"></script>
+    <script type="module" src="/static/js/border-beam.js"></script>
 </body>
 
 </html>

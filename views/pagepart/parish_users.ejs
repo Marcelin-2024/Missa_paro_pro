@@ -6,13 +6,31 @@
 
 <div id="parish-users-feedback" class="alert hidden mb-4" role="status"></div>
 
-<div id="parish-member-temp-reveal" class="card-soft card-soft-gold hidden mb-4" role="region" aria-live="polite">
+<div
+    id="parish-member-temp-reveal"
+    class="card-soft card-soft-gold hidden mb-4"
+    role="region"
+    aria-live="polite"
+    data-border-beam
+    data-beam-size="pulse-inner"
+    data-beam-variant="gold"
+    data-beam-strength="0.7"
+    data-beam-theme="dark"
+>
     <h2 class="section-title mb-2">Mot de passe temporaire généré</h2>
     <p>Communiquez ce mot de passe temporaire à l’utilisateur (changement obligatoire à la première connexion) : <code id="parish-member-temp-pass" class="credential-code"></code></p>
 </div>
 
 <% if (permissions.includes('parish.users.manage')) { %>
-    <form id="parish-create-member-form" class="card-soft mb-4">
+    <form
+        id="parish-create-member-form"
+        class="card-soft mb-4"
+        data-border-beam
+        data-beam-size="md"
+        data-beam-variant="ocean"
+        data-beam-strength="0.55"
+        data-beam-theme="dark"
+    >
         <h2 class="section-title mb-3">Ajouter ou rattacher un membre à la paroisse</h2>
         <div class="form-grid-2">
             <div class="form-group">
@@ -51,7 +69,15 @@
     </form>
 <% } %>
 
-<section class="table-card" aria-label="Membres de la paroisse">
+<section
+    class="table-card"
+    aria-label="Membres de la paroisse"
+    data-border-beam
+    data-beam-size="line"
+    data-beam-variant="ocean"
+    data-beam-strength="0.5"
+    data-beam-theme="dark"
+>
     <div class="table-responsive">
         <table class="data-table">
             <thead>

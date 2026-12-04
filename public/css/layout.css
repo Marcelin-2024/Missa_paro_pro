@@ -4,8 +4,8 @@
   top: var(--space-2);
   z-index: 100;
   padding: var(--space-2) var(--space-4);
-  background-color: var(--color-heading);
-  color: var(--color-white);
+  background-color: var(--color-primary);
+  color: var(--color-on-brand);
   border-radius: var(--radius-md);
   font-weight: var(--font-semibold);
   text-decoration: none;

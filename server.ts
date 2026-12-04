@@ -352,7 +352,7 @@ export function createApp() {
     }
 
     res.status(classified.httpStatus).type('html').send(
-      `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Erreur serveur — Missa Paro</title></head><body style="font-family:system-ui,sans-serif;max-width:640px;margin:4rem auto;padding:1.5rem;"><h1>Service temporairement indisponible</h1><p>${classified.publicMessage}</p></body></html>`
+      `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#080b12"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Erreur serveur — Missa Paro</title></head><body style="margin:0;min-height:100vh;display:grid;place-items:center;padding:1.5rem;background:#080b12;color:#e2e8f0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;"><main style="width:100%;max-width:560px;background:#111827;border:1px solid #263244;border-radius:16px;padding:1.75rem;box-shadow:0 20px 44px -18px rgba(0,0,0,0.85);"><h1 style="margin:0 0 0.75rem;font-size:1.25rem;color:#f8fafc;">Service temporairement indisponible</h1><p style="margin:0;color:#a7b3c5;line-height:1.55;">${classified.publicMessage}</p></main></body></html>`
     );
   });
 

@@ -1,6 +1,9 @@
 .form-page {
   min-height: 100vh;
-  background-color: var(--color-form-bg);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(99, 102, 241, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 82% 88%, rgba(34, 211, 238, 0.1) 0%, transparent 45%),
+    var(--color-form-bg);
   padding: var(--space-8) var(--space-4);
   display: flex;
   align-items: flex-start;
@@ -9,9 +12,9 @@
 
 .form-card {
   width: min(100%, 560px);
-  background-color: var(--color-white);
+  background-color: var(--surface);
   border-radius: var(--radius-xl);
-  border: 1px solid var(--color-border-light);
+  border: 1px solid var(--color-border);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
 }
@@ -41,23 +44,35 @@
   padding: 10px var(--space-4);
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-md);
-  background-color: var(--color-white);
+  background-color: var(--surface-inset);
   font-size: var(--font-base);
-  color: var(--color-text-primary);
+  color: var(--color-heading);
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.form-control::placeholder,
+.form-textarea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.form-select option {
+  background-color: var(--surface);
+  color: var(--color-heading);
 }
 
 .form-control:hover:not(:disabled),
 .form-select:hover:not(:disabled),
 .form-textarea:hover:not(:disabled) {
-  border-color: var(--color-primary);
+  border-color: var(--color-border-hover);
 }
 
 .form-control:focus,
 .form-select:focus,
 .form-textarea:focus {
   outline: none;
-  border-color: var(--color-primary);
+  border-color: var(--color-accent);
+  background-color: var(--background-secondary);
   box-shadow: 0 0 0 3px var(--color-primary-focus);
 }
 
@@ -65,12 +80,14 @@
 .form-select.is-invalid,
 .form-textarea.is-invalid {
   border-color: var(--color-danger);
+  box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.2);
 }
 
 .form-control:disabled,
 .form-select:disabled,
 .form-textarea:disabled {
-  background-color: var(--color-surface-muted);
+  background-color: var(--surface-elevated);
+  color: var(--color-text-muted);
   opacity: 0.72;
   cursor: not-allowed;
 }
@@ -118,7 +135,7 @@
 }
 
 .password-wrapper .form-control {
-  padding-right: 72px;
+  padding-right: 76px;
 }
 
 .password-toggle {
@@ -128,14 +145,14 @@
   border: none;
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--color-primary);
+  color: var(--color-info);
   font-size: var(--font-sm);
   font-weight: var(--font-semibold);
   cursor: pointer;
 }
 
 .password-toggle:hover {
-  background-color: var(--color-primary-light);
+  background-color: var(--color-info-bg);
 }
 
 /* Upload Dropzone */
@@ -147,9 +164,9 @@
   justify-content: center;
   gap: var(--space-2);
   padding: var(--space-5) var(--space-4);
-  border: 1.5px dashed var(--color-primary);
+  border: 1.5px dashed rgba(56, 189, 248, 0.5);
   border-radius: var(--radius-lg);
-  background-color: var(--color-surface-soft);
+  background-color: var(--surface-inset);
   text-align: center;
   cursor: pointer;
   transition: background-color var(--transition-fast), border-color var(--transition-fast);
@@ -157,8 +174,8 @@
 
 .upload-dropzone:hover,
 .upload-dropzone.is-dragover {
-  background-color: var(--color-primary-light);
-  border-color: var(--color-primary-hover);
+  background-color: rgba(99, 102, 241, 0.14);
+  border-color: var(--color-accent);
 }
 
 .upload-dropzone-title {
@@ -196,9 +213,9 @@
 .ecclesiastical-section {
   padding: var(--space-4);
   margin-bottom: var(--space-5);
-  border: 1px solid var(--color-border-light);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background-color: var(--color-surface-soft);
+  background-color: var(--surface-elevated);
 }
 
 .ecclesiastical-section-title {
@@ -233,6 +250,12 @@
   font-size: var(--font-base);
   color: var(--color-text-primary);
   cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"],
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-primary);
 }
 
 .inline-role-assign-form {

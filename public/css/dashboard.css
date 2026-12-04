@@ -1,6 +1,6 @@
 .dashboard-body {
   min-height: 100vh;
-  background-color: var(--color-dashboard-bg);
+  background-color: var(--background);
   display: flex;
   flex-direction: column;
 }
@@ -13,13 +13,13 @@
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: var(--space-3);
-  background-color: var(--color-dashboard-bg);
+  background-color: var(--background);
 }
 
 .header-card {
   height: 56px;
-  background-color: var(--color-white);
-  border: 1px solid var(--color-border-light);
+  background-color: var(--surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
   display: flex;
@@ -30,6 +30,11 @@
 .header-brand {
   gap: var(--space-3);
   text-decoration: none;
+  transition: border-color var(--transition-fast);
+}
+
+.header-brand:hover {
+  border-color: var(--color-border-hover);
 }
 
 .header-logo {
@@ -37,7 +42,8 @@
   height: 40px;
   object-fit: contain;
   border-radius: var(--radius-md);
-  background-color: var(--color-surface-soft);
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--color-border);
   padding: 4px;
 }
 
@@ -63,7 +69,8 @@
   height: 38px;
   padding: 6px;
   border-radius: var(--radius-md);
-  background-color: var(--color-surface-soft);
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--color-border);
   flex-shrink: 0;
 }
 
@@ -95,15 +102,16 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  border: 1px solid var(--color-border-light);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
-  background-color: var(--color-surface-soft);
+  background-color: var(--surface-elevated);
   cursor: pointer;
-  transition: background-color var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .icon-btn:hover {
-  background-color: var(--color-primary-light);
+  background-color: var(--color-surface-muted);
+  border-color: var(--color-accent);
 }
 
 .icon-btn img {
@@ -141,8 +149,8 @@
 }
 
 .sidebar-card {
-  background-color: var(--color-white);
-  border: 1px solid var(--color-border-light);
+  background-color: var(--surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
   padding: var(--space-3);
@@ -159,19 +167,20 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-3);
+  border: 1px solid transparent;
   border-radius: var(--radius-md);
   text-decoration: none;
-  color: var(--color-text-primary);
+  color: var(--color-text-secondary);
   font-size: var(--font-base);
   font-weight: var(--font-medium);
   cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .nav-icon {
   font-size: 21px;
   line-height: 1;
-  color: var(--color-text-secondary);
+  color: var(--color-text-muted);
   flex-shrink: 0;
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
   transition: color var(--transition-fast), font-variation-settings var(--transition-fast);
@@ -189,17 +198,18 @@
 }
 
 .nav-link:hover .nav-icon {
-  color: var(--color-heading);
+  color: var(--color-accent);
 }
 
 .nav-link.active {
-  background-color: var(--color-primary-light);
-  color: var(--color-info-accent);
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.2) 0%, rgba(34, 211, 238, 0.1) 100%);
+  border-color: rgba(34, 211, 238, 0.3);
+  color: var(--color-heading);
   font-weight: var(--font-semibold);
 }
 
 .nav-link.active .nav-icon {
-  color: var(--color-info-accent);
+  color: var(--color-accent);
   font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
 }
 
@@ -224,8 +234,8 @@
 .app-main {
   flex: 1;
   min-width: 0;
-  background-color: var(--color-white);
-  border: 1px solid var(--color-border-light);
+  background-color: var(--background-secondary);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-card);
   padding: var(--space-6);
@@ -241,13 +251,14 @@
 }
 
 .kpi-card {
-  background-color: var(--color-dashboard-bg);
+  background-color: var(--surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-4) var(--space-5);
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  box-shadow: var(--shadow-sm);
 }
 
 .kpi-label {
@@ -259,6 +270,7 @@
 .kpi-value {
   font-size: var(--font-2xl);
   font-weight: var(--font-bold);
+  font-variant-numeric: tabular-nums;
   color: var(--color-heading);
   line-height: 1.2;
 }
@@ -276,10 +288,11 @@
 }
 
 .panel-soft {
-  background-color: var(--color-dashboard-bg);
+  background-color: var(--surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
 }
 
 .chart-bars {
@@ -303,13 +316,14 @@
 
 .chart-bar {
   width: 100%;
-  background-color: var(--color-primary);
+  background: linear-gradient(180deg, var(--color-accent) 0%, var(--color-primary) 100%);
   border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-  transition: opacity var(--transition-fast);
+  transition: opacity var(--transition-fast), filter var(--transition-fast);
 }
 
 .chart-bar:hover {
-  opacity: 0.85;
+  opacity: 0.92;
+  filter: brightness(1.12);
 }
 
 .chart-day {
@@ -328,6 +342,7 @@
 .chart-bar-pct {
   font-size: var(--font-xs);
   font-weight: var(--font-semibold);
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-secondary);
 }
 
@@ -346,7 +361,7 @@
 
 .kpi-icon {
   font-size: 20px;
-  color: var(--color-primary);
+  color: var(--color-accent);
 }
 
 .intention-workflow-box {
@@ -367,7 +382,7 @@
   display: block;
   margin-top: 4px;
   font-size: var(--font-xs);
-  color: var(--color-gold-hover);
+  color: var(--color-warning);
   font-weight: var(--font-medium);
 }
 

@@ -1,5 +1,5 @@
 .table-card {
-  background-color: var(--color-table-bg);
+  background-color: var(--surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   padding: var(--space-5);
@@ -31,9 +31,9 @@
 .table-responsive {
   width: 100%;
   overflow-x: auto;
-  background-color: var(--color-white);
+  background-color: var(--surface-inset);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border-light);
+  border: 1px solid var(--color-border);
 }
 
 .data-table {
@@ -41,17 +41,18 @@
   border-collapse: collapse;
   text-align: left;
   font-size: var(--font-base);
+  font-variant-numeric: tabular-nums;
 }
 
 .data-table thead th {
   padding: 14px var(--space-4);
-  background-color: var(--color-surface-muted);
+  background-color: var(--surface-elevated);
   border-bottom: 1px solid var(--color-border);
   font-size: var(--font-sm);
   font-weight: var(--font-bold);
   color: var(--color-heading);
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   white-space: nowrap;
 }
 
@@ -67,7 +68,7 @@
 }
 
 .data-table tbody tr:hover {
-  background-color: var(--color-form-bg);
+  background-color: rgba(99, 102, 241, 0.08);
 }
 
 .data-table tbody tr:last-child td {
@@ -99,7 +100,7 @@
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-5);
-  background-color: var(--color-white);
+  background-color: var(--surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
@@ -119,6 +120,7 @@
   height: 150px;
   object-fit: cover;
   border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
 }
 
 .annonce-card-title {

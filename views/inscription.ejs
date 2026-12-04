@@ -11,7 +11,15 @@
 </head>
 
 <body class="auth-page">
-    <main class="auth-card auth-card-wide" aria-labelledby="register-title">
+    <main
+        class="auth-card auth-card-wide"
+        aria-labelledby="register-title"
+        data-border-beam
+        data-beam-size="md"
+        data-beam-variant="ocean"
+        data-beam-strength="0.65"
+        data-beam-theme="dark"
+    >
         <div class="auth-brand">
             <img src="/static/image/logomissaparo.png" alt="Logo Missa Paro" class="auth-logo">
             <h1 id="register-title" class="page-title">Création de votre compte Fidèle</h1>
@@ -128,6 +136,7 @@
 
     <script src="/static/js/ecclesiastical-selector.js"></script>
     <script src="/static/js/ui-interactions.js"></script>
+    <script type="module" src="/static/js/border-beam.js"></script>
 </body>
 
 </html>

@@ -1,4 +1,4 @@
-(function initPaymentCheckoutFlow() {
+function initPaymentCheckoutFlow() {
   const typeSelect = document.querySelector('[data-intention-type-select]');
   const amountDisplay = document.getElementById('intention-amount-display');
   const objetInput = document.getElementById('objet');
@@ -17,19 +17,23 @@
     }
   }
 
-  if (objetInput instanceof HTMLInputElement) {
+  if (objetInput instanceof HTMLInputElement && objetInput.dataset.checkoutBound !== '1') {
+    objetInput.dataset.checkoutBound = '1';
     objetInput.addEventListener('input', () => {
       objetInput.dataset.userEdited = objetInput.value.trim() ? '1' : '';
     });
   }
 
-  if (typeSelect instanceof HTMLSelectElement) {
+  if (typeSelect instanceof HTMLSelectElement && typeSelect.dataset.checkoutBound !== '1') {
+    typeSelect.dataset.checkoutBound = '1';
     typeSelect.addEventListener('change', syncIntentionTariff);
     syncIntentionTariff();
   }
 
   const checkoutForm = document.getElementById('mobile-money-checkout-form');
   if (!(checkoutForm instanceof HTMLFormElement)) return;
+  if (checkoutForm.dataset.checkoutBound === '1') return;
+  checkoutForm.dataset.checkoutBound = '1';
 
   const stepProviders = document.getElementById('payment-step-providers');
   const stepForm = document.getElementById('payment-step-form');
@@ -287,4 +291,7 @@
       });
     });
   }
-})();
+}
+
+window.missaInitPaymentsCheckout = initPaymentCheckoutFlow;
+initPaymentCheckoutFlow();

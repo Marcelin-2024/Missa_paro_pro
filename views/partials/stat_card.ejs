@@ -2,7 +2,14 @@
   const hasId = typeof id !== 'undefined' && id;
   const hasIcon = typeof icon !== 'undefined' && icon;
 %>
-<article class="kpi-card">
+<article
+    class="kpi-card"
+    data-border-beam
+    data-beam-size="line"
+    data-beam-variant="ocean"
+    data-beam-strength="0.5"
+    data-beam-theme="dark"
+>
     <div class="kpi-card-top">
         <span class="kpi-label"><%= label %></span>
         <% if (hasIcon) { %>

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
-    "build": "tsc && npx esbuild src/client/firebaseClient.ts --bundle --format=esm --outfile=public/js/firebase-client.js",
+    "build": "tsc && npx esbuild src/client/firebaseClient.ts --bundle --format=esm --outfile=public/js/firebase-client.js && npx esbuild src/client/borderBeamMounts.tsx --bundle --format=esm --jsx=automatic --outfile=public/js/border-beam.js",
     "start": "node dist/server.js",
     "lint": "tsc --noEmit && npx eslint firestore.rules",
     "migrate:firestore": "tsx scripts/migrate-to-firestore.ts",
@@ -18,6 +18,10 @@
     "@types/express-session": "^1.19.0",
     "@types/multer": "^2.3.0",
     "@types/node": "^26.6.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "border-beam": "^1.4.1",
+    "distortion-waves": "^0.1.0",
     "dotenv": "^18.0.10",
     "ejs": "^7.0.2",
     "esbuild": "^0.28.2",
@@ -27,6 +31,8 @@
     "firebase": "^13.4.0",
     "firebase-admin": "^14.5.1",
     "multer": "^2.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }

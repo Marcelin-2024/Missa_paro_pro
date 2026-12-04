@@ -11,7 +11,15 @@
 </head>
 
 <body class="auth-page">
-    <main class="auth-card" aria-labelledby="activate-title">
+    <main
+        class="auth-card"
+        aria-labelledby="activate-title"
+        data-border-beam
+        data-beam-size="md"
+        data-beam-variant="gold"
+        data-beam-strength="0.65"
+        data-beam-theme="dark"
+    >
         <div class="auth-brand">
             <img src="/static/image/logomissaparo.png" alt="Logo Missa Paro" class="auth-logo">
             <h1 id="activate-title" class="page-title">Activation de votre compte</h1>
@@ -42,6 +50,7 @@
     </main>
 
     <script src="/static/js/ui-interactions.js"></script>
+    <script type="module" src="/static/js/border-beam.js"></script>
 </body>
 
 </html>

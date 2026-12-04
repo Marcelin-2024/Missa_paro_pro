@@ -25,7 +25,14 @@
 </section>
 
 <section class="dashboard-grid" aria-label="Activité et aperçu">
-    <article class="panel-soft">
+    <article
+        class="panel-soft"
+        data-border-beam
+        data-beam-size="md"
+        data-beam-variant="ocean"
+        data-beam-strength="0.45"
+        data-beam-theme="dark"
+    >
         <div class="chart-header">
             <div>
                 <h2 class="section-title">Volume des intentions</h2>
@@ -63,7 +70,14 @@
         </div>
     </article>
 
-    <article class="panel-soft">
+    <article
+        class="panel-soft"
+        data-border-beam
+        data-beam-size="md"
+        data-beam-variant="gold"
+        data-beam-strength="0.45"
+        data-beam-theme="dark"
+    >
         <div class="flex items-center justify-between mb-3">
             <h2 class="section-title">Intentions récentes</h2>
             <% if (perms.includes('parish.intentions.view')) { %>

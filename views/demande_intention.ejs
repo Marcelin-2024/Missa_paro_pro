@@ -34,7 +34,15 @@
 
     <main class="form-page">
         <div class="public-grid-shell">
-            <section class="form-card form-card-full" aria-labelledby="intention-public-title">
+            <section
+                class="form-card form-card-full"
+                aria-labelledby="intention-public-title"
+                data-border-beam
+                data-beam-size="md"
+                data-beam-variant="ocean"
+                data-beam-strength="0.55"
+                data-beam-theme="dark"
+            >
                 <div class="card-header-gradient">
                     <div>
                         <h1 id="intention-public-title" class="section-title">Demander une intention de messe</h1>
@@ -48,7 +56,15 @@
                     <% } %>
 
                     <% if (typeof confirmation !== 'undefined' && confirmation) { %>
-                        <div class="alert alert-success mb-4" role="status">
+                        <div
+                            class="alert alert-success mb-4"
+                            role="status"
+                            data-border-beam
+                            data-beam-size="pulse-inner"
+                            data-beam-variant="colorful"
+                            data-beam-strength="0.75"
+                            data-beam-theme="dark"
+                        >
                             <strong>Intention enregistrée avec succès !</strong><br>
                             Référence de suivi : <code class="credential-code"><%= confirmation.trackingRef %></code><br>
                             Paroisse destinataire : <strong><%= confirmation.parishName %></strong> · Offrande indicative : <strong><%= Number(confirmation.amount || 2000).toLocaleString('fr-FR') %> <%= confirmation.currency || 'XOF' %></strong><br>
@@ -155,7 +171,16 @@
                 </div>
             </section>
 
-            <aside class="form-card form-card-full" aria-labelledby="tracking-title">
+            <aside
+                class="form-card form-card-full"
+                aria-labelledby="tracking-title"
+                data-border-beam
+                data-beam-size="line"
+                data-beam-variant="ocean"
+                data-beam-strength="0.7"
+                data-beam-theme="dark"
+                data-beam-trigger="focus"
+            >
                 <div class="card-header-gradient">
                     <div>
                         <h2 id="tracking-title" class="section-title">Suivre une demande</h2>
@@ -172,7 +197,14 @@
                     </form>
 
                     <% if (typeof trackingResult !== 'undefined' && trackingResult) { %>
-                        <div class="card-soft">
+                        <div
+                            class="card-soft"
+                            data-border-beam
+                            data-beam-size="pulse-inner"
+                            data-beam-variant="gold"
+                            data-beam-strength="0.6"
+                            data-beam-theme="dark"
+                        >
                             <div class="flex items-center justify-between mb-3">
                                 <strong><%= trackingResult.trackingRef %></strong>
                                 <%- include('partials/status_badge', { statut: trackingResult.status, label: trackingResult.statusLabel }) %>
@@ -220,6 +252,7 @@
     <script src="/static/js/ecclesiastical-selector.js"></script>
     <script src="/static/js/ui-interactions.js"></script>
     <script src="/static/js/payments-checkout.js"></script>
+    <script type="module" src="/static/js/border-beam.js"></script>
 </body>
 
 </html>

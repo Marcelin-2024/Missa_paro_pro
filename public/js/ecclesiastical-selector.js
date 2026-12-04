@@ -1,4 +1,4 @@
-(function initEcclesiasticalSelector() {
+function initEcclesiasticalSelector() {
   const MISSING_PARISH_VALUE = '__missing__';
 
   const pickerContainer =
@@ -7,6 +7,10 @@
 
   if (!pickerContainer) {
     return;
+  }
+  if (pickerContainer instanceof HTMLElement) {
+    if (pickerContainer.dataset.ecclBound === '1') return;
+    pickerContainer.dataset.ecclBound = '1';
   }
 
   const form =
@@ -504,4 +508,7 @@
       }
     });
   }
-})();
+}
+
+window.missaInitEcclesiasticalSelector = initEcclesiasticalSelector;
+initEcclesiasticalSelector();

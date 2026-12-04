@@ -10,7 +10,15 @@
 </head>
 
 <body class="auth-page">
-    <main class="auth-card" aria-labelledby="welcome-title">
+    <main
+        class="auth-card"
+        aria-labelledby="welcome-title"
+        data-border-beam
+        data-beam-size="md"
+        data-beam-variant="colorful"
+        data-beam-strength="0.7"
+        data-beam-theme="dark"
+    >
         <div class="auth-brand">
             <img src="/static/image/logomissaparo.png" alt="Logo Missa Paro" class="auth-logo">
             <h1 id="welcome-title" class="page-title">Bienvenue sur Missa Paro</h1>
@@ -22,6 +30,8 @@
             <a href="/page/inscription" class="btn btn-secondary btn-block">Créer un compte paroisse</a>
         </div>
     </main>
+
+    <script type="module" src="/static/js/border-beam.js"></script>
 </body>
 
 </html>

@@ -42,7 +42,14 @@
             <% } %>
 
             <% if (!intention) { %>
-                <section class="form-card form-card-full">
+                <section
+                    class="form-card form-card-full"
+                    data-border-beam
+                    data-beam-size="md"
+                    data-beam-variant="ocean"
+                    data-beam-strength="0.6"
+                    data-beam-theme="dark"
+                >
                     <div class="card-header-gradient">
                         <div>
                             <h1 class="section-title">Régler une intention existante</h1>
@@ -67,7 +74,15 @@
                 <% const isPaid = intention.payment && intention.payment.status === 'SUCCESS'; %>
 
                 <% if (isPaid) { %>
-                    <section class="payment-result-card payment-result-success mb-4" aria-live="polite">
+                    <section
+                        class="payment-result-card payment-result-success mb-4"
+                        aria-live="polite"
+                        data-border-beam
+                        data-beam-size="pulse-inner"
+                        data-beam-variant="colorful"
+                        data-beam-strength="0.75"
+                        data-beam-theme="dark"
+                    >
                         <div class="payment-result-head">
                             <span class="material-symbols-rounded payment-result-icon" aria-hidden="true">check_circle</span>
                             <div>
@@ -100,7 +115,15 @@
                         </div>
                     <% } %>
 
-                    <section id="payment-step-providers" class="card-soft mb-4">
+                    <section
+                        id="payment-step-providers"
+                        class="card-soft mb-4"
+                        data-border-beam
+                        data-beam-size="md"
+                        data-beam-variant="ocean"
+                        data-beam-strength="0.5"
+                        data-beam-theme="dark"
+                    >
                         <h2 class="section-title mb-1">Étape 2 — Choisir le moyen de paiement Mobile Money</h2>
                         <p class="text-muted mb-4">Sélectionnez un opérateur disponible en mode simulation :</p>
 
@@ -111,7 +134,15 @@
                         </div>
                     </section>
 
-                    <section id="payment-step-form" class="form-card form-card-full hidden mb-4">
+                    <section
+                        id="payment-step-form"
+                        class="form-card form-card-full hidden mb-4"
+                        data-border-beam
+                        data-beam-size="md"
+                        data-beam-variant="gold"
+                        data-beam-strength="0.6"
+                        data-beam-theme="dark"
+                    >
                         <div class="card-header-gradient">
                             <div>
                                 <h2 class="section-title">Étape 3 — Effectuer le paiement simulé (<span id="selected-provider-title">-</span>)</h2>
@@ -202,6 +233,7 @@
 
     <script src="/static/js/ui-interactions.js"></script>
     <script src="/static/js/payments-checkout.js"></script>
+    <script type="module" src="/static/js/border-beam.js"></script>
 </body>
 
 </html>

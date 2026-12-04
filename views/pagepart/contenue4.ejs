@@ -24,7 +24,15 @@
 
 <div id="parish-annonces-feedback" class="alert hidden mb-4" role="status"></div>
 
-<section class="table-card" aria-label="Liste des annonces paroissiales">
+<section
+    class="table-card"
+    aria-label="Liste des annonces paroissiales"
+    data-border-beam
+    data-beam-size="line"
+    data-beam-variant="ocean"
+    data-beam-strength="0.45"
+    data-beam-theme="dark"
+>
     <div class="table-toolbar">
         <div class="table-filters">
             <label for="annonces-search" class="sr-only">Rechercher une annonce</label>
@@ -53,7 +61,16 @@
     <div id="annonces-cards-grid" class="cards-grid">
         <% if (annonces.length > 0) { %>
             <% for (const item of annonces) { %>
-                <article class="annonce-card" data-filter-type="<%= String(item.type || '').toLowerCase() %>">
+                <article
+                    class="annonce-card"
+                    data-filter-type="<%= String(item.type || '').toLowerCase() %>"
+                    data-border-beam
+                    data-beam-size="line"
+                    data-beam-variant="gold"
+                    data-beam-strength="0.55"
+                    data-beam-theme="dark"
+                    data-beam-trigger="hover"
+                >
                     <div class="annonce-card-meta">
                         <span class="badge badge-info"><%= typeLabels[item.type] || item.type %></span>
                         <span><%= item.dateAnnonce %></span>
