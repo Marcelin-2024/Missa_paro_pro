@@ -386,7 +386,7 @@ document.addEventListener('submit', (event) => {
   }
 });
 
-function checkSessionWarning() {
+document.addEventListener('DOMContentLoaded', () => {
   const verifyLink = document.querySelector('[data-verify-session-link]');
   const warningBox = document.getElementById('session-cookie-warning');
   if (verifyLink && warningBox) {
@@ -399,8 +399,4 @@ function checkSessionWarning() {
       })
       .catch(() => {});
   }
-}
-
-window.missaUI.checkSessionWarning = checkSessionWarning;
-
-document.addEventListener('DOMContentLoaded', checkSessionWarning);
+});

@@ -6,7 +6,6 @@ import type {
   BorderBeamTheme,
 } from 'border-beam';
 import { DomBorderBeam, type BeamTriggerMode } from './components/BeamCard.js';
-import { WaveTransitionProvider } from './components/WaveTransitionProvider.js';
 
 const VALID_SIZES = new Set<BorderBeamSize>([
   'md',
@@ -30,25 +29,6 @@ const VALID_VARIANTS = new Set<BorderBeamColorVariant>([
 const VALID_TRIGGERS = new Set<BeamTriggerMode>(['always', 'hover', 'focus']);
 
 const mountedRoots = new Map<HTMLElement, Root>();
-let waveRootMounted = false;
-
-function mountWaveTransitions(): void {
-  if (typeof document === 'undefined' || waveRootMounted) return;
-  if (document.getElementById('missa-wave-root')) {
-    waveRootMounted = true;
-    return;
-  }
-
-  waveRootMounted = true;
-  const host = document.createElement('div');
-  host.id = 'missa-wave-root';
-  host.setAttribute('data-dw-host', 'root');
-  host.setAttribute('data-dw-skip', '');
-  document.documentElement.appendChild(host);
-
-  const root = createRoot(host);
-  root.render(<WaveTransitionProvider />);
-}
 
 function parseBeamSize(raw: string | undefined): BorderBeamSize {
   if (raw && VALID_SIZES.has(raw as BorderBeamSize)) {
@@ -209,8 +189,7 @@ function scheduleMount(): void {
   });
 }
 
-function initEffects(): void {
-  mountWaveTransitions();
+function initBorderBeams(): void {
   mountBorderBeams();
 
   const win = window as Window & {
@@ -232,7 +211,7 @@ function initEffects(): void {
 }
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initEffects, { once: true });
+  document.addEventListener('DOMContentLoaded', initBorderBeams, { once: true });
 } else {
-  initEffects();
+  initBorderBeams();
 }
