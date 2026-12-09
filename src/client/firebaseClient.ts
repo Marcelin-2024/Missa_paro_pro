@@ -1,11 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import {
-  getAuth,
-  GoogleAuthProvider,
-  signInWithPopup,
-  signOut,
-  type User,
-} from 'firebase/auth';
+import { getAuth, signOut } from 'firebase/auth';
 import { getFirestore, doc, getDocFromServer } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json' with { type: 'json' };
 
@@ -77,34 +71,6 @@ async function testConnection(): Promise<void> {
 
 void testConnection();
 
-export async function signInWithGoogle(redirectAfter = false): Promise<User> {
-  const provider = new GoogleAuthProvider();
-  const result = await signInWithPopup(auth, provider);
-  const idToken = await result.user.getIdToken();
-
-  const res = await fetch('/page/firebase-session', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ idToken }),
-  });
-
-  const payload = (await res.json().catch(() => ({}))) as {
-    success?: boolean;
-    error?: string;
-    redirectTo?: string;
-  };
-
-  if (!res.ok || !payload.success) {
-    throw new Error(payload.error || 'Impossible d’ouvrir la session Missa Paro.');
-  }
-
-  if (redirectAfter) {
-    window.location.href = payload.redirectTo || '/demande-intention';
-  }
-
-  return result.user;
-}
-
 export async function signOutFirebase(): Promise<void> {
   await signOut(auth);
 }
@@ -112,13 +78,11 @@ export async function signOutFirebase(): Promise<void> {
 declare global {
   interface Window {
     missaFirebase?: {
-      signInWithGoogle: typeof signInWithGoogle;
       signOutFirebase: typeof signOutFirebase;
     };
   }
 }
 
 window.missaFirebase = {
-  signInWithGoogle,
   signOutFirebase,
 };

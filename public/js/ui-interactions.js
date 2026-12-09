@@ -152,11 +152,29 @@ function openConfirmDialog({ title, message, confirmLabel } = {}) {
   });
 }
 
+function checkSessionWarning() {
+  const verifyLink = document.querySelector('[data-verify-session-link]');
+  const warningBox = document.getElementById('session-cookie-warning');
+  if (verifyLink && warningBox) {
+    fetch('/api/auth/session-status', { credentials: 'include' })
+      .then((res) => (res.ok ? res.json() : { authenticated: false }))
+      .then((data) => {
+        if (!data || !data.authenticated) {
+          warningBox.classList.remove('hidden');
+        } else {
+          warningBox.classList.add('hidden');
+        }
+      })
+      .catch(() => {});
+  }
+}
+
 window.missaUI = {
   applyFilters: applyAllFilters,
   getCsrfToken,
   openConfirmDialog,
   closeAllOpenModals,
+  checkSessionWarning,
 };
 
 document.addEventListener('click', (event) => {
@@ -379,6 +397,9 @@ document.addEventListener('submit', (event) => {
     if (event.defaultPrevented) return;
     const submitBtn = form.querySelector('button[type="submit"]');
     if (submitBtn instanceof HTMLButtonElement) {
+      if (!submitBtn.dataset.originalLabel) {
+        submitBtn.dataset.originalLabel = submitBtn.textContent ? submitBtn.textContent.trim() : '';
+      }
       submitBtn.classList.add('is-loading');
       submitBtn.disabled = true;
       submitBtn.textContent = 'Chargement...';
@@ -387,16 +408,5 @@ document.addEventListener('submit', (event) => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
-  const verifyLink = document.querySelector('[data-verify-session-link]');
-  const warningBox = document.getElementById('session-cookie-warning');
-  if (verifyLink && warningBox) {
-    fetch('/api/auth/session-status', { credentials: 'include' })
-      .then((res) => (res.ok ? res.json() : { authenticated: false }))
-      .then((data) => {
-        if (!data || !data.authenticated) {
-          warningBox.classList.remove('hidden');
-        }
-      })
-      .catch(() => {});
-  }
+  checkSessionWarning();
 });

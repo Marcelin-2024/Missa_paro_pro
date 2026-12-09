@@ -134,7 +134,7 @@
       "properties": {
         "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
         "parishId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
-        "type": { "type": "string", "enum": ["evenement", "Deces", "Communique", "Solennite"] },
+        "type": { "type": "string", "minLength": 1, "maxLength": 80 },
         "titre": { "type": "string", "minLength": 1, "maxLength": 200 },
         "dateAnnonce": { "type": "string", "minLength": 1, "maxLength": 40 },
         "contenu": { "type": "string", "minLength": 1, "maxLength": 2000 },

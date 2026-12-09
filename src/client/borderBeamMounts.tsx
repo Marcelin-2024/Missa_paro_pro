@@ -6,6 +6,7 @@ import type {
   BorderBeamTheme,
 } from 'border-beam';
 import { DomBorderBeam, type BeamTriggerMode } from './components/BeamCard.js';
+import { ValidationTransitionProvider } from './components/ValidationTransitionProvider.js';
 
 const VALID_SIZES = new Set<BorderBeamSize>([
   'md',
@@ -29,6 +30,20 @@ const VALID_VARIANTS = new Set<BorderBeamColorVariant>([
 const VALID_TRIGGERS = new Set<BeamTriggerMode>(['always', 'hover', 'focus']);
 
 const mountedRoots = new Map<HTMLElement, Root>();
+let waveRootMounted = false;
+
+function mountValidationWaveRoot(): void {
+  if (waveRootMounted || typeof document === 'undefined') return;
+  let host = document.getElementById('missa-wave-root');
+  if (!host) {
+    host = document.createElement('div');
+    host.id = 'missa-wave-root';
+    document.documentElement.appendChild(host);
+  }
+  waveRootMounted = true;
+  const waveRoot = createRoot(host);
+  waveRoot.render(<ValidationTransitionProvider />);
+}
 
 function parseBeamSize(raw: string | undefined): BorderBeamSize {
   if (raw && VALID_SIZES.has(raw as BorderBeamSize)) {
@@ -190,6 +205,7 @@ function scheduleMount(): void {
 }
 
 function initBorderBeams(): void {
+  mountValidationWaveRoot();
   mountBorderBeams();
 
   const win = window as Window & {

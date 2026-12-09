@@ -58,14 +58,15 @@
   }
 
   function renderProviderPillHtml(code) {
-    const shortMap = {
-      WAVE: ['provider-badge-wave', 'W'],
-      ORANGE_MONEY: ['provider-badge-orange', 'OM'],
-      MTN_MONEY: ['provider-badge-mtn', 'MTN'],
-      MOOV_MONEY: ['provider-badge-moov', 'MOOV'],
+    const iconMap = {
+      WAVE: ['provider-badge-wave', '/static/icon/wave.svg'],
+      ORANGE_MONEY: ['provider-badge-orange', '/static/icon/orange-money.svg'],
+      MTN_MONEY: ['provider-badge-mtn', '/static/icon/mtn-money.svg'],
+      MOOV_MONEY: ['provider-badge-moov', '/static/icon/moov-money.svg'],
     };
-    const [cls, short] = shortMap[code] || ['provider-badge-wave', code];
-    return `<span class="provider-pill ${cls}"><span class="provider-emblem" aria-hidden="true">${escapeHtml(short)}</span><span>${escapeHtml(PROVIDER_LABELS[code] || code)}</span></span>`;
+    const [cls, iconSrc] = iconMap[code] || iconMap.WAVE;
+    const label = PROVIDER_LABELS[code] || code;
+    return `<span class="provider-pill ${cls}"><img src="${iconSrc}" alt="${escapeHtml(label)}" class="provider-logo-img" width="28" height="28"><span>${escapeHtml(label)}</span></span>`;
   }
 
   function renderTableHtml(scope, data) {

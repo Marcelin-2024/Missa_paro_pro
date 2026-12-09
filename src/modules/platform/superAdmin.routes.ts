@@ -31,7 +31,12 @@ import {
 } from '../payments/payments.service.js';
 import { computePaymentStatistics } from '../payments/payments.stats.js';
 import { PAYMENT_PROVIDERS_META, PAYMENT_STATUS_LABELS } from '../payments/payment.config.js';
-import type { ParishStatus, PaymentStatus, UserAccountStatus } from './platform.types.js';
+import type {
+  CatalogCategory,
+  ParishStatus,
+  PaymentStatus,
+  UserAccountStatus,
+} from './platform.types.js';
 import {
   listAllActiveRolesRepo,
   listAllMembershipsRepo,
@@ -40,30 +45,94 @@ import {
 } from '../../repositories/parishes.repository.js';
 import { listAllUsers } from '../../repositories/users.repository.js';
 import {
-  countAllIntentionsRepo,
   countIntentionsByParishRepo,
+  listAllIntentionsRepo,
 } from '../../repositories/intentions.repository.js';
 import { countMessesByParishRepo } from '../../repositories/massesAnnouncements.repository.js';
+import { listPaymentsRepo } from '../../repositories/payments.repository.js';
 import {
   getPlatformSettings,
   savePlatformSettings,
 } from '../../repositories/system.repository.js';
+import { buildCurrentWeekBuckets } from '../../utils/weeklyStats.js';
+import {
+  addCatalogOption,
+  deleteCatalogOption,
+  getPlatformCatalog,
+  updateCatalogOption,
+} from './catalog.service.js';
+import { INTENTION_STATUS_LABELS } from '../intentions/intentions.service.js';
 
 export const superAdminRouter = Router();
 export const superAdminApiRouter = Router();
 
 async function buildSuperAdminStats() {
-  const [parishes, users, activeRoles, parishRequests, totalIntentions] = await Promise.all([
-    listAllParishesRepo(),
-    listAllUsers(),
-    listAllActiveRolesRepo(),
-    listParishRequestsRepo(),
-    countAllIntentionsRepo(),
-  ]);
+  const [parishes, users, activeRoles, parishRequests, allIntentions, allPayments] =
+    await Promise.all([
+      listAllParishesRepo(),
+      listAllUsers(),
+      listAllActiveRolesRepo(),
+      listParishRequestsRepo(),
+      listAllIntentionsRepo(),
+      listPaymentsRepo(),
+    ]);
 
   const parishAdmins = users.filter((u) =>
     activeRoles.some((mr) => mr.userId === u.id && mr.roleCode === 'PARISH_ADMIN')
   );
+  const totalFideles = users.filter((u) => !u.isSuperAdmin && u.accountType === 'FIDELE').length;
+  const totalParishStaff = users.filter(
+    (u) => !u.isSuperAdmin && u.accountType === 'PARISH_STAFF'
+  ).length;
+  const weeklyIntentions = buildCurrentWeekBuckets(allIntentions, (i) => i.requestedAt);
+
+  const intentionStatusCounts = {
+    PENDING: 0,
+    PROCESSING: 0,
+    ACCEPTED: 0,
+    SCHEDULED: 0,
+    CELEBRATED: 0,
+    REJECTED: 0,
+    CANCELLED: 0,
+  };
+  for (const item of allIntentions) {
+    if (item.status in intentionStatusCounts) {
+      intentionStatusCounts[item.status] += 1;
+    }
+  }
+
+  const paidPayments = allPayments.filter((p) => p.status === 'SUCCESS');
+  const collectedRevenueXof = paidPayments.reduce((sum, p) => sum + (p.amount || 0), 0);
+
+  const intentionsByParish = new Map<string, number>();
+  for (const it of allIntentions) {
+    intentionsByParish.set(it.parishId, (intentionsByParish.get(it.parishId) ?? 0) + 1);
+  }
+  const revenueByParish = new Map<string, number>();
+  for (const pay of paidPayments) {
+    revenueByParish.set(pay.parishId, (revenueByParish.get(pay.parishId) ?? 0) + (pay.amount || 0));
+  }
+  const fidelesByParish = new Map<string, number>();
+  for (const u of users) {
+    if (!u.isSuperAdmin && u.accountType === 'FIDELE' && u.preferredParishId) {
+      fidelesByParish.set(
+        u.preferredParishId,
+        (fidelesByParish.get(u.preferredParishId) ?? 0) + 1
+      );
+    }
+  }
+
+  const parishBreakdown = parishes
+    .map((p) => ({
+      id: p.id,
+      name: p.name,
+      dioceseName: p.dioceseName,
+      status: p.status,
+      intentionsCount: intentionsByParish.get(p.id) ?? 0,
+      fidelesCount: fidelesByParish.get(p.id) ?? 0,
+      collectedRevenueXof: revenueByParish.get(p.id) ?? 0,
+    }))
+    .sort((a, b) => b.intentionsCount - a.intentionsCount || b.collectedRevenueXof - a.collectedRevenueXof);
 
   return {
     totalParishes: parishes.length,
@@ -73,7 +142,17 @@ async function buildSuperAdminStats() {
     totalParishAdmins: parishAdmins.length,
     pendingAdmins: users.filter((u) => !u.isSuperAdmin && u.status === 'PENDING_ACTIVATION').length,
     totalUsers: users.length,
-    totalIntentions,
+    totalFideles,
+    totalParishStaff,
+    totalIntentions: allIntentions.length,
+    weeklyIntentionsCount: weeklyIntentions.totalCount,
+    weeklyIntentionsDays: weeklyIntentions.days,
+    weeklyRangeLabel: `${weeklyIntentions.weekStartIso} → ${weeklyIntentions.weekEndIso}`,
+    intentionStatusCounts,
+    intentionStatusLabels: INTENTION_STATUS_LABELS,
+    paidPaymentsCount: paidPayments.length,
+    collectedRevenueXof,
+    parishBreakdown,
     pendingParishRequests: parishRequests.filter((r) => r.status === 'PENDING').length,
   };
 }
@@ -135,6 +214,7 @@ superAdminRouter.get('/', requireSuperAdmin, async (req: Request, res: Response)
     recentAudit,
     notifications,
     settings,
+    catalog,
     paymentStats,
     paymentList,
   ] = await Promise.all([
@@ -147,6 +227,7 @@ superAdminRouter.get('/', requireSuperAdmin, async (req: Request, res: Response)
     listAuditLogs({ limit: 15 }),
     listNotificationsForSuperAdmin(),
     getPlatformSettings(),
+    getPlatformCatalog(),
     computePaymentStatistics({
       parishId: paymentParishFilter || undefined,
       dateFrom: paymentQuery.dateFrom,
@@ -169,6 +250,7 @@ superAdminRouter.get('/', requireSuperAdmin, async (req: Request, res: Response)
     recentAudit,
     notifications,
     settings,
+    catalog,
     paymentStats,
     paymentList,
     paymentFilters: paymentQuery,
@@ -514,4 +596,85 @@ superAdminApiRouter.post('/payments/:id/correction', async (req: Request, res: R
     return;
   }
   res.json({ success: true, payment: result.payment });
+});
+
+function parseCatalogCategory(raw: string): CatalogCategory | null {
+  if (raw === 'intentionTypes' || raw === 'messeTypes' || raw === 'annonceTypes') {
+    return raw;
+  }
+  return null;
+}
+
+superAdminApiRouter.get('/catalog', async (_req: Request, res: Response) => {
+  const catalog = await getPlatformCatalog();
+  res.json({ success: true, catalog });
+});
+
+superAdminApiRouter.post('/catalog/:category', async (req: Request, res: Response) => {
+  const category = parseCatalogCategory(String(req.params.category || ''));
+  if (!category) {
+    res.status(400).json({ success: false, error: 'Catégorie de catalogue invalide.' });
+    return;
+  }
+  const actor = req.authContext!.user;
+  const body = (req.body ?? {}) as Record<string, unknown>;
+  const result = await addCatalogOption({
+    actorUserId: actor.id,
+    actorEmail: actor.email,
+    category,
+    label: typeof body.label === 'string' ? body.label : '',
+    code: typeof body.code === 'string' ? body.code : undefined,
+    amount:
+      typeof body.amount === 'number' || typeof body.amount === 'string' ? body.amount : undefined,
+  });
+  if (!result.ok) {
+    res.status(result.status).json({ success: false, error: result.error });
+    return;
+  }
+  res.status(201).json({ success: true, item: result.item, catalog: result.catalog });
+});
+
+superAdminApiRouter.patch('/catalog/:category/:itemId', async (req: Request, res: Response) => {
+  const category = parseCatalogCategory(String(req.params.category || ''));
+  if (!category) {
+    res.status(400).json({ success: false, error: 'Catégorie de catalogue invalide.' });
+    return;
+  }
+  const actor = req.authContext!.user;
+  const body = (req.body ?? {}) as Record<string, unknown>;
+  const result = await updateCatalogOption({
+    actorUserId: actor.id,
+    actorEmail: actor.email,
+    category,
+    itemId: String(req.params.itemId || ''),
+    label: typeof body.label === 'string' ? body.label : undefined,
+    amount:
+      typeof body.amount === 'number' || typeof body.amount === 'string' ? body.amount : undefined,
+    isActive: typeof body.isActive === 'boolean' ? body.isActive : undefined,
+  });
+  if (!result.ok) {
+    res.status(result.status).json({ success: false, error: result.error });
+    return;
+  }
+  res.json({ success: true, item: result.item, catalog: result.catalog });
+});
+
+superAdminApiRouter.delete('/catalog/:category/:itemId', async (req: Request, res: Response) => {
+  const category = parseCatalogCategory(String(req.params.category || ''));
+  if (!category) {
+    res.status(400).json({ success: false, error: 'Catégorie de catalogue invalide.' });
+    return;
+  }
+  const actor = req.authContext!.user;
+  const result = await deleteCatalogOption({
+    actorUserId: actor.id,
+    actorEmail: actor.email,
+    category,
+    itemId: String(req.params.itemId || ''),
+  });
+  if (!result.ok) {
+    res.status(result.status).json({ success: false, error: result.error });
+    return;
+  }
+  res.json({ success: true, catalog: result.catalog });
 });

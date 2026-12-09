@@ -12,8 +12,8 @@ import {
   PAYMENT_PROVIDERS_META,
   PAYMENT_SIMULATION_CONFIG,
   PAYMENT_STATUS_LABELS,
-  resolveIntentionTariff,
 } from './payment.config.js';
+import { resolveIntentionTariffFromCatalog } from '../platform/catalog.service.js';
 import { getPaymentProvider, isValidPaymentProvider } from './providers/provider.registry.js';
 import type { PaymentSimulationStep } from './providers/payment-provider.interface.js';
 import { recordAuditLog } from '../audit/audit.service.js';
@@ -47,9 +47,10 @@ const FORBIDDEN_SENSITIVE_KEYS = [
 const activeIntentionLocks = new Set<string>();
 
 function generateTransactionReference(): string {
-  const year = new Date().getFullYear();
+  const now = new Date();
+  const yyyymmdd = now.toISOString().slice(0, 10).replace(/-/g, '');
   const token = crypto.randomBytes(4).toString('hex').toUpperCase();
-  return `TXN-${year}-${token}`;
+  return `TXN-${yyyymmdd}-${token}`;
 }
 
 export function normalizeMobileMoneyPhone(rawPhone: string): string | null {
@@ -322,6 +323,15 @@ export async function simulateIntentionPayment(input: {
     return { ok: false, status: 404, error: 'Intention de messe introuvable.' };
   }
 
+  const parish = await findParishByIdRepo(intention.parishId);
+  if (!parish || parish.status !== 'ACTIVE') {
+    return {
+      ok: false,
+      status: 403,
+      error: 'Paiement impossible : cette paroisse n’est pas active ou n’existe plus sur la plateforme.',
+    };
+  }
+
   if (intention.status === 'REJECTED' || intention.status === 'CANCELLED') {
     return {
       ok: false,
@@ -343,7 +353,7 @@ export async function simulateIntentionPayment(input: {
     const expectedAmount =
       typeof intention.amount === 'number' && intention.amount > 0
         ? intention.amount
-        : resolveIntentionTariff(intention.intentionType, intention.objet).amount;
+        : (await resolveIntentionTariffFromCatalog(intention.intentionType, intention.objet)).amount;
     const requestedAmount =
       input.amount !== undefined && input.amount !== '' ? Number(input.amount) : expectedAmount;
 
@@ -422,6 +432,15 @@ export async function retrySimulatedPayment(input: {
   const intention = await findIntentionByIdRepo(previousPayment.intentionId);
   if (!intention) {
     return { ok: false, status: 404, error: 'Intention associée introuvable.' };
+  }
+
+  const parish = await findParishByIdRepo(intention.parishId);
+  if (!parish || parish.status !== 'ACTIVE') {
+    return {
+      ok: false,
+      status: 403,
+      error: 'Paiement impossible : cette paroisse n’est pas active ou n’existe plus sur la plateforme.',
+    };
   }
 
   if (activeIntentionLocks.has(intention.id)) {

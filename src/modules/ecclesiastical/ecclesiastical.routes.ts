@@ -3,6 +3,9 @@ import {
   listDiocesesForProvince,
   listParishesForDiocese,
   listProvincesSummary,
+  listRegisteredDiocesesForProvince,
+  listRegisteredParishesForDiocese,
+  listRegisteredProvincesSummary,
   reviewParishRequest,
   submitMissingParishRequest,
   getParishRequests,
@@ -12,14 +15,22 @@ import type { ParishRequestStatus } from './ecclesiastical.types.js';
 
 export const ecclesiasticalRouter = Router();
 
-ecclesiasticalRouter.get('/provinces', (_req: Request, res: Response) => {
+ecclesiasticalRouter.get('/provinces', async (req: Request, res: Response) => {
+  const scope = String(req.query.scope || '').trim().toLowerCase();
+  if (scope === 'registered') {
+    res.json({
+      provinces: await listRegisteredProvincesSummary(),
+    });
+    return;
+  }
   res.json({
     provinces: listProvincesSummary(),
   });
 });
 
-ecclesiasticalRouter.get('/dioceses', (req: Request, res: Response) => {
+ecclesiasticalRouter.get('/dioceses', async (req: Request, res: Response) => {
   const provinceId = String(req.query.provinceId || '').trim();
+  const scope = String(req.query.scope || '').trim().toLowerCase();
   if (!provinceId) {
     res.status(400).json({
       error: 'Le paramètre provinceId est obligatoire.',
@@ -27,7 +38,10 @@ ecclesiasticalRouter.get('/dioceses', (req: Request, res: Response) => {
     return;
   }
 
-  const result = listDiocesesForProvince(provinceId);
+  const result =
+    scope === 'registered'
+      ? await listRegisteredDiocesesForProvince(provinceId)
+      : listDiocesesForProvince(provinceId);
   if (!result) {
     res.status(404).json({
       error: 'Province ecclésiastique introuvable.',
@@ -38,9 +52,10 @@ ecclesiasticalRouter.get('/dioceses', (req: Request, res: Response) => {
   res.json(result);
 });
 
-ecclesiasticalRouter.get('/parishes', (req: Request, res: Response) => {
+ecclesiasticalRouter.get('/parishes', async (req: Request, res: Response) => {
   const dioceseId = String(req.query.dioceseId || '').trim();
   const searchQuery = String(req.query.q || '').trim();
+  const scope = String(req.query.scope || '').trim().toLowerCase();
 
   if (!dioceseId) {
     res.status(400).json({
@@ -49,7 +64,10 @@ ecclesiasticalRouter.get('/parishes', (req: Request, res: Response) => {
     return;
   }
 
-  const result = listParishesForDiocese(dioceseId, searchQuery);
+  const result =
+    scope === 'registered'
+      ? await listRegisteredParishesForDiocese(dioceseId, searchQuery)
+      : listParishesForDiocese(dioceseId, searchQuery);
   if (!result) {
     res.status(404).json({
       error: 'Diocèse introuvable.',

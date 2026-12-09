@@ -5,6 +5,11 @@ import type {
 } from '../platform/platform.types.js';
 import { PAYMENT_PROVIDERS_META, PAYMENT_STATUS_LABELS } from './payment.config.js';
 import { listPaymentsRepo } from '../../repositories/payments.repository.js';
+import {
+  buildCurrentWeekBuckets,
+  getShortWeekdayFr,
+  toHeightBucket5,
+} from '../../utils/weeklyStats.js';
 
 export interface ProviderBreakdownItem {
   provider: PaymentProviderCode;
@@ -42,12 +47,6 @@ export interface PaymentStatistics {
   timelineDaily: TimelineBucket[];
   timelineMonthly: TimelineBucket[];
   latestTransactions: PaymentEntity[];
-}
-
-function toHeightBucket(value: number, maxVal: number): number {
-  if (maxVal <= 0 || value <= 0) return 0;
-  const pct = Math.round((value / maxVal) * 100);
-  return Math.max(10, Math.min(100, Math.round(pct / 5) * 5));
 }
 
 export async function computePaymentStatistics(filters?: {
@@ -134,18 +133,38 @@ export async function computePaymentStatistics(filters?: {
     monthlyMap.set(monthKey, monthAcc);
   }
 
-  const dailyEntries = Array.from(dailyMap.entries())
-    .sort(([a], [b]) => a.localeCompare(b))
-    .slice(-7);
-  const maxDailyCount = dailyEntries.reduce((max, [, v]) => Math.max(max, v.count), 0);
-  const timelineDaily: TimelineBucket[] = dailyEntries.map(([period, v]) => ({
-    period,
-    label: period.slice(5).split('-').reverse().join('/'),
-    count: v.count,
-    successCount: v.successCount,
-    collectedAmount: v.collectedAmount,
-    barHeightBucket: toHeightBucket(v.count, maxDailyCount),
-  }));
+  let timelineDaily: TimelineBucket[];
+  if (!filters?.dateFrom && !filters?.dateTo) {
+    const weekSummary = buildCurrentWeekBuckets(
+      rows,
+      (p) => p.createdAt,
+      (p) => (p.status === 'SUCCESS' ? p.amount : 0)
+    );
+    timelineDaily = weekSummary.days.map((day) => {
+      const acc = dailyMap.get(day.dateKey);
+      return {
+        period: day.dateKey,
+        label: day.shortDay,
+        count: day.count,
+        successCount: acc?.successCount ?? 0,
+        collectedAmount: day.amount,
+        barHeightBucket: day.barHeightBucket,
+      };
+    });
+  } else {
+    const dailyEntries = Array.from(dailyMap.entries())
+      .sort(([a], [b]) => a.localeCompare(b))
+      .slice(-7);
+    const maxDailyCount = dailyEntries.reduce((max, [, v]) => Math.max(max, v.count), 0);
+    timelineDaily = dailyEntries.map(([period, v]) => ({
+      period,
+      label: `${getShortWeekdayFr(period)} ${period.slice(8)}/${period.slice(5, 7)}`,
+      count: v.count,
+      successCount: v.successCount,
+      collectedAmount: v.collectedAmount,
+      barHeightBucket: toHeightBucket5(v.count, maxDailyCount),
+    }));
+  }
 
   const monthlyEntries = Array.from(monthlyMap.entries())
     .sort(([a], [b]) => a.localeCompare(b))
@@ -157,7 +176,7 @@ export async function computePaymentStatistics(filters?: {
     count: v.count,
     successCount: v.successCount,
     collectedAmount: v.collectedAmount,
-    barHeightBucket: toHeightBucket(v.count, maxMonthlyCount),
+    barHeightBucket: toHeightBucket5(v.count, maxMonthlyCount),
   }));
 
   return {

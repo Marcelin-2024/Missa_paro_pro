@@ -79,9 +79,9 @@
                         </div>
                     <% } %>
 
-                    <form action="/page/demande-intention" method="POST" data-ecclesiastical-picker="intention" data-loading-form>
+                    <form action="/page/demande-intention" method="POST" data-ecclesiastical-picker="intention-registered" data-loading-form>
                         <fieldset class="ecclesiastical-section">
-                            <legend class="ecclesiastical-section-title">Paroisse destinataire</legend>
+                            <legend class="ecclesiastical-section-title">Paroisse destinataire (enregistrée et active)</legend>
                             <div class="form-grid-2">
                                 <div class="form-group">
                                     <label for="provinceId" class="form-label">Province ecclésiastique</label>
@@ -105,12 +105,15 @@
                                 <label for="parishId" class="form-label">Paroisse</label>
                                 <div class="parish-search-wrap">
                                     <label for="parish-search-input" class="sr-only">Rechercher une paroisse</label>
-                                    <input id="parish-search-input" type="search" class="form-control" placeholder="Rechercher par nom ou ville..." disabled>
+                                    <input id="parish-search-input" type="search" class="form-control" placeholder="Rechercher une paroisse active (nom ou ville)..." disabled>
                                 </div>
                                 <select id="parishId" name="parishId" class="form-select" required disabled>
                                     <option value="">Sélectionnez votre paroisse</option>
                                 </select>
-                                <small id="parish-helper" class="form-helper">Choisissez d’abord un diocèse.</small>
+                                <small id="parish-helper" class="form-helper">Seules les paroisses actives sur Missa Paro peuvent recevoir des intentions.</small>
+                                <div id="parish-empty-state" class="alert alert-info parish-empty-box hidden" role="status">
+                                    <span id="parish-empty-text">Aucune paroisse active enregistrée dans ce diocèse.</span>
+                                </div>
                             </div>
                             <p id="ecclesiastical-error" class="alert alert-error mb-3 hidden" role="alert"></p>
                         </fieldset>
@@ -135,6 +138,14 @@
                                 <label for="desiredDate" class="form-label">Date souhaitée (optionnel)</label>
                                 <input id="desiredDate" name="desiredDate" type="date" class="form-control">
                             </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="messeId" class="form-label">Messe souhaitée (optionnel)</label>
+                            <select id="messeId" name="messeId" class="form-select" disabled>
+                                <option value="">Laisser la paroisse programmer la messe</option>
+                            </select>
+                            <small id="messe-helper" class="form-helper">Choisissez d’abord une paroisse pour voir les messes à venir disponibles.</small>
                         </div>
 
                         <div class="form-grid-2">

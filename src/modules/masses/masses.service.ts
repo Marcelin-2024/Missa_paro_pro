@@ -19,8 +19,37 @@ export const ALLOWED_MESSE_TYPES = [
   'Solennité / Fête',
 ] as const;
 
+export function normalizeMassStartTime(raw: string): string {
+  const value = String(raw || '').trim();
+  if (!value) return '';
+  const hhmmMatch = value.match(/(\d{1,2})\s*[hH:]\s*(\d{2})/);
+  if (hhmmMatch) {
+    const hours = Number(hhmmMatch[1]);
+    const mins = Number(hhmmMatch[2]);
+    if (hours >= 0 && hours <= 23 && mins >= 0 && mins <= 59) {
+      return `${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
+    }
+  }
+  const hourOnlyMatch = value.match(/^(\d{1,2})\s*[hH]$/);
+  if (hourOnlyMatch) {
+    const hours = Number(hourOnlyMatch[1]);
+    if (hours >= 0 && hours <= 23) {
+      return `${String(hours).padStart(2, '0')}:00`;
+    }
+  }
+  return value.slice(0, 40);
+}
+
+export function isValidStartTime(timeStr: string): boolean {
+  return /^([01]\d|2[0-3]):([0-5]\d)$/.test(timeStr);
+}
+
 export async function listMassesForParish(parishId: string): Promise<MesseEntity[]> {
-  return listMessesByParishRepo(parishId);
+  const rows = await listMessesByParishRepo(parishId);
+  return rows.map((m) => ({
+    ...m,
+    horaire: normalizeMassStartTime(m.horaire),
+  }));
 }
 
 export async function getMesseDetailsForParish(parishId: string, messeId: string) {
@@ -45,6 +74,7 @@ export async function getMesseDetailsForParish(parishId: string, messeId: string
   return {
     messe: {
       ...messe,
+      horaire: normalizeMassStartTime(messe.horaire),
       lieu: messe.lieu || 'Église paroissiale',
     },
     createdByName: creator ? creator.displayName : 'Secrétariat paroissial',
@@ -64,14 +94,25 @@ export async function createMesseForParish(input: {
   lieu?: string;
 }): Promise<{ ok: true; messe: MesseEntity } | { ok: false; status: number; error: string }> {
   const date = String(input.date || '').trim().slice(0, 40);
-  const horaire = String(input.horaire || '').trim().slice(0, 40);
+  const horaire = normalizeMassStartTime(input.horaire);
   const celebrant = String(input.celebrant || '').trim().slice(0, 120);
   const cleanType =
     String(input.type || 'Messe paroissiale').trim().slice(0, 80) || 'Messe paroissiale';
   const cleanLieu = String(input.lieu || '').trim().slice(0, 120) || 'Église paroissiale';
 
   if (!date || !horaire || !celebrant) {
-    return { ok: false, status: 400, error: 'Date, horaire et célébrant sont obligatoires.' };
+    return {
+      ok: false,
+      status: 400,
+      error: 'Date, heure de début et célébrant sont obligatoires.',
+    };
+  }
+  if (!isValidStartTime(horaire)) {
+    return {
+      ok: false,
+      status: 400,
+      error: 'Format d’heure de début invalide (attendu : HH:mm, ex. 08:00).',
+    };
   }
 
   const now = new Date().toISOString();
@@ -99,7 +140,7 @@ export async function createMesseForParish(input: {
     action: 'MESSE_CREATED',
     targetType: 'MESSE',
     targetId: messe.id,
-    summary: `Programmation d’une messe le ${messe.date} (${messe.horaire}) par ${messe.celebrant}.`,
+    summary: `Programmation d’une messe le ${messe.date} à ${messe.horaire} par ${messe.celebrant}.`,
   });
 
   return { ok: true, messe };
@@ -118,11 +159,22 @@ export async function updateMesseForParish(input: {
   statut?: MesseEntity['statut'];
 }): Promise<{ ok: true; messe: MesseEntity } | { ok: false; status: number; error: string }> {
   const date = String(input.date || '').trim().slice(0, 40);
-  const horaire = String(input.horaire || '').trim().slice(0, 40);
+  const horaire = normalizeMassStartTime(input.horaire);
   const celebrant = String(input.celebrant || '').trim().slice(0, 120);
 
   if (!date || !horaire || !celebrant) {
-    return { ok: false, status: 400, error: 'Date, horaire et célébrant sont obligatoires.' };
+    return {
+      ok: false,
+      status: 400,
+      error: 'Date, heure de début et célébrant sont obligatoires.',
+    };
+  }
+  if (!isValidStartTime(horaire)) {
+    return {
+      ok: false,
+      status: 400,
+      error: 'Format d’heure de début invalide (attendu : HH:mm, ex. 08:00).',
+    };
   }
 
   const messe = await findMesseByIdRepo(input.messeId);

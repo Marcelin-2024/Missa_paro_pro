@@ -270,6 +270,78 @@
         reqBtn.disabled = false;
         showFeedback(error instanceof Error ? error.message : 'Erreur traitement demande.', true);
       }
+      return;
+    }
+
+    const catSaveBtn = target.closest('[data-catalog-save]');
+    if (catSaveBtn instanceof HTMLButtonElement) {
+      const row = catSaveBtn.closest('[data-catalog-row]');
+      if (!row) return;
+      const category = row.getAttribute('data-category');
+      const itemId = row.getAttribute('data-item-id');
+      const labelEl = row.querySelector('[data-catalog-label]');
+      const amountEl = row.querySelector('[data-catalog-amount]');
+      if (!category || !itemId || !(labelEl instanceof HTMLInputElement)) return;
+      catSaveBtn.disabled = true;
+      try {
+        await apiJson(
+          `/api/super-admin/catalog/${encodeURIComponent(category)}/${encodeURIComponent(itemId)}`,
+          'PATCH',
+          {
+            label: labelEl.value.trim(),
+            ...(amountEl instanceof HTMLInputElement ? { amount: Number(amountEl.value) } : {}),
+          }
+        );
+        showFeedback('Option mise à jour avec succès.', false);
+      } catch (error) {
+        showFeedback(error instanceof Error ? error.message : 'Erreur mise à jour option.', true);
+      } finally {
+        catSaveBtn.disabled = false;
+      }
+      return;
+    }
+
+    const catToggleBtn = target.closest('[data-catalog-toggle]');
+    if (catToggleBtn instanceof HTMLButtonElement) {
+      const row = catToggleBtn.closest('[data-catalog-row]');
+      if (!row) return;
+      const category = row.getAttribute('data-category');
+      const itemId = row.getAttribute('data-item-id');
+      const nextActive = catToggleBtn.getAttribute('data-next-active') === 'true';
+      if (!category || !itemId) return;
+      catToggleBtn.disabled = true;
+      try {
+        await apiJson(
+          `/api/super-admin/catalog/${encodeURIComponent(category)}/${encodeURIComponent(itemId)}`,
+          'PATCH',
+          { isActive: nextActive }
+        );
+        window.location.reload();
+      } catch (error) {
+        catToggleBtn.disabled = false;
+        showFeedback(error instanceof Error ? error.message : 'Erreur changement statut.', true);
+      }
+      return;
+    }
+
+    const catDeleteBtn = target.closest('[data-catalog-delete]');
+    if (catDeleteBtn instanceof HTMLButtonElement) {
+      const row = catDeleteBtn.closest('[data-catalog-row]');
+      if (!row) return;
+      const category = row.getAttribute('data-category');
+      const itemId = row.getAttribute('data-item-id');
+      if (!category || !itemId) return;
+      catDeleteBtn.disabled = true;
+      try {
+        await apiJson(
+          `/api/super-admin/catalog/${encodeURIComponent(category)}/${encodeURIComponent(itemId)}`,
+          'DELETE'
+        );
+        window.location.reload();
+      } catch (error) {
+        catDeleteBtn.disabled = false;
+        showFeedback(error instanceof Error ? error.message : 'Suppression impossible.', true);
+      }
     }
   });
 
@@ -387,6 +459,22 @@
         showFeedback('Paramètres globaux mis à jour.', false);
       } catch (error) {
         showFeedback(error instanceof Error ? error.message : 'Erreur paramètres.', true);
+      }
+      return;
+    }
+
+    const catalogCategory = form.getAttribute('data-catalog-add-form');
+    if (catalogCategory) {
+      event.preventDefault();
+      const formData = new FormData(form);
+      try {
+        await apiJson(`/api/super-admin/catalog/${encodeURIComponent(catalogCategory)}`, 'POST', {
+          label: formData.get('label'),
+          ...(formData.get('amount') !== null ? { amount: Number(formData.get('amount')) } : {}),
+        });
+        window.location.reload();
+      } catch (error) {
+        showFeedback(error instanceof Error ? error.message : 'Erreur ajout option.', true);
       }
     }
   });

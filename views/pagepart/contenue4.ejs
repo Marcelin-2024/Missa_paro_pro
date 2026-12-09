@@ -7,6 +7,9 @@
     Communique: 'Communiqué',
     Solennite: 'Solennité',
   };
+  const typeOptions = (stats && Array.isArray(stats.annonceTypeOptions) && stats.annonceTypeOptions.length > 0)
+    ? stats.annonceTypeOptions
+    : Object.entries(typeLabels).map(([code, label]) => ({ code, label }));
   const canPublish = perms.includes('parish.announcements.publish');
   const canApprove = perms.includes('parish.announcements.approve');
 %>
@@ -50,10 +53,9 @@
                 data-cards-filter="annonces-cards-grid"
             >
                 <option value="">Tous les types</option>
-                <option value="evenement">Événement</option>
-                <option value="deces">Décès</option>
-                <option value="communique">Communiqué</option>
-                <option value="solennite">Solennité</option>
+                <% for (const opt of typeOptions) { %>
+                    <option value="<%= String(opt.code).toLowerCase() %>"><%= opt.label %></option>
+                <% } %>
             </select>
         </div>
     </div>
@@ -166,10 +168,9 @@
                     <div class="form-group">
                         <label for="ae-type" class="form-label">Type d’annonce</label>
                         <select id="ae-type" name="type" class="form-select" required>
-                            <option value="evenement">Événement</option>
-                            <option value="Deces">Décès</option>
-                            <option value="Communique">Communiqué</option>
-                            <option value="Solennite">Solennité</option>
+                            <% for (const opt of typeOptions) { %>
+                                <option value="<%= opt.code %>"><%= opt.label %></option>
+                            <% } %>
                         </select>
                     </div>
                     <div class="form-group">

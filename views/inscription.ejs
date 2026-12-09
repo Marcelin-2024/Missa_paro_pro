@@ -34,9 +34,9 @@
             </div>
         <% } %>
 
-        <form action="/page/valide" method="POST" data-loading-form data-validate-passwords>
+        <form action="/page/valide" method="POST" data-ecclesiastical-picker="registered" data-loading-form data-validate-passwords>
             <fieldset class="ecclesiastical-section">
-                <legend class="ecclesiastical-section-title">Paroisse habituelle de référence (Côte d’Ivoire)</legend>
+                <legend class="ecclesiastical-section-title">Paroisse active enregistrée (Côte d’Ivoire)</legend>
 
                 <div class="form-grid-2">
                     <div class="form-group">
@@ -61,14 +61,14 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="parishId" class="form-label">Paroisse</label>
+                    <label for="parishId" class="form-label">Paroisse enregistrée</label>
                     <div class="parish-search-wrap">
                         <label for="parish-search-input" class="sr-only">Rechercher une paroisse par nom ou localité</label>
                         <input
                             id="parish-search-input"
                             type="search"
                             class="form-control"
-                            placeholder="Rechercher une paroisse (nom, commune, ville)..."
+                            placeholder="Rechercher une paroisse active (nom, commune, ville)..."
                             autocomplete="off"
                             disabled
                         >
@@ -76,32 +76,11 @@
                     <select id="parishId" name="parishId" class="form-select" required disabled>
                         <option value="">Sélectionnez votre paroisse</option>
                     </select>
-                    <small id="parish-helper" class="form-helper">Choisissez d’abord un diocèse.</small>
+                    <small id="parish-helper" class="form-helper">Seules les paroisses actives créées par la Super Administration sont disponibles.</small>
 
                     <div id="parish-empty-state" class="alert alert-info parish-empty-box hidden" role="status">
-                        <span id="parish-empty-text">Aucune paroisse trouvée pour cette recherche.</span>
-                        <button id="use-missing-parish-btn" type="button" class="btn btn-secondary btn-sm">
-                            Je ne trouve pas ma paroisse
-                        </button>
+                        <span id="parish-empty-text">Aucune paroisse active enregistrée pour ce diocèse.</span>
                     </div>
-                </div>
-
-                <div id="missing-parish-box" class="card-soft card-soft-gold mb-4 hidden">
-                    <div class="form-group">
-                        <label for="missing_parish_name" class="form-label">Nom de votre paroisse</label>
-                        <input
-                            id="missing_parish_name"
-                            name="missing_parish_name"
-                            type="text"
-                            class="form-control"
-                            maxlength="120"
-                            placeholder="Ex. Paroisse Saint-Jean-Baptiste de..."
-                        >
-                        <small class="form-helper">
-                            Votre paroisse sera enregistrée comme demande en attente de validation par l’administrateur avant d’intégrer l’annuaire officiel.
-                        </small>
-                    </div>
-                    <input id="parish_request_id" name="parish_request_id" type="hidden" value="">
                 </div>
 
                 <p id="ecclesiastical-error" class="alert alert-error mb-3 hidden" role="alert"></p>

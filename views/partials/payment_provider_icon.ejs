@@ -1,15 +1,15 @@
 <%
   const prov = String(provider || 'WAVE').trim().toUpperCase();
   const map = {
-    WAVE: { cls: 'provider-badge-wave', short: 'W', label: 'Wave' },
-    ORANGE_MONEY: { cls: 'provider-badge-orange', short: 'OM', label: 'Orange Money' },
-    MTN_MONEY: { cls: 'provider-badge-mtn', short: 'MTN', label: 'MTN Mobile Money' },
-    MOOV_MONEY: { cls: 'provider-badge-moov', short: 'MOOV', label: 'Moov Money' },
+    WAVE: { cls: 'provider-badge-wave', icon: '/static/icon/wave.svg', label: 'Wave' },
+    ORANGE_MONEY: { cls: 'provider-badge-orange', icon: '/static/icon/orange-money.svg', label: 'Orange Money' },
+    MTN_MONEY: { cls: 'provider-badge-mtn', icon: '/static/icon/mtn-money.svg', label: 'MTN Mobile Money' },
+    MOOV_MONEY: { cls: 'provider-badge-moov', icon: '/static/icon/moov-money.svg', label: 'Moov Money' },
   };
   const info = map[prov] || map.WAVE;
 %>
 <span class="provider-pill <%= info.cls %>">
-    <span class="provider-emblem" aria-hidden="true"><%= info.short %></span>
+    <img src="<%= info.icon %>" alt="<%= info.label %>" class="provider-logo-img" width="28" height="28">
     <% if (typeof showName === 'undefined' || showName) { %>
         <span><%= info.label %></span>
     <% } %>

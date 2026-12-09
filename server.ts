@@ -28,11 +28,14 @@ import {
   activateAccountWithToken,
   claimInitialSuperAdminPassword,
 } from './src/modules/users/users.service.js';
-import { listProvincesSummary } from './src/modules/ecclesiastical/ecclesiastical.service.js';
+import {
+  listProvincesSummary,
+  listRegisteredProvincesSummary,
+} from './src/modules/ecclesiastical/ecclesiastical.service.js';
 import { getPublicIntentionTracking } from './src/modules/intentions/intentions.service.js';
+import { getActiveIntentionTariffs } from './src/modules/platform/catalog.service.js';
 import { paymentsApiRouter } from './src/modules/payments/payments.routes.js';
 import {
-  INTENTION_TARIFFS,
   PAYMENT_PROVIDERS_META,
   PAYMENT_SCENARIO_LABELS,
   PAYMENT_SIMULATION_CONFIG,
@@ -205,10 +208,14 @@ export function createApp() {
 
   app.get('/demande-intention', async (req: Request, res: Response) => {
     const ref = typeof req.query.ref === 'string' ? req.query.ref : '';
-    const trackingResult = ref ? await getPublicIntentionTracking(ref) : null;
+    const [trackingResult, provinces, tariffs] = await Promise.all([
+      ref ? getPublicIntentionTracking(ref) : Promise.resolve(null),
+      listRegisteredProvincesSummary(),
+      getActiveIntentionTariffs(),
+    ]);
     res.render('demande_intention', {
-      provinces: listProvincesSummary(),
-      tariffs: INTENTION_TARIFFS,
+      provinces,
+      tariffs,
       error: ref && !trackingResult ? `Aucune demande trouvée pour la référence « ${ref} ».` : null,
       confirmation: null,
       trackingResult,

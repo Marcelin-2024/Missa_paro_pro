@@ -80,11 +80,39 @@
   .btn-sm {
     min-height: 36px;
   }
+
+  .panel-soft,
+  .table-card,
+  .card-soft,
+  .kpi-card,
+  .beam-wrapper,
+  .beam-dom-slot {
+    min-width: 0;
+  }
+
+  .payment-filter-field {
+    min-width: 0;
+    flex: 1 1 160px;
+  }
+
+  .inline-role-assign-form .form-select,
+  .inline-role-assign-form .form-control {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .intention-workflow-box {
+    min-width: 190px;
+  }
 }
 
 /* Mobile */
 @media (max-width: 576px) {
   .app-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     height: auto;
     padding: var(--space-2) var(--space-3);
     gap: var(--space-2);
@@ -96,27 +124,35 @@
   }
 
   .header-parish {
+    order: 3;
+    flex: 1 1 100%;
+    width: 100%;
     min-width: 0;
   }
 
   .header-parish-title,
   .header-parish-welcome {
-    max-width: 140px;
+    max-width: none;
   }
 
   .kpi-grid {
     grid-template-columns: 1fr;
   }
 
-  .table-filters {
+  .table-filters,
+  .payment-filters-bar {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .table-search {
+  .table-search,
+  .payment-filter-field,
+  .payment-filter-search,
+  .payment-filter-actions {
     width: 100%;
     max-width: none;
     min-width: 0;
+    flex: 1 1 auto;
   }
 
   .page-actions {
@@ -131,12 +167,24 @@
     padding: var(--space-6) var(--space-4);
   }
 
-  .form-body {
+  .form-body,
+  .payment-stage-card,
+  .payment-result-card {
     padding: var(--space-4);
   }
 
   .table-card {
     padding: var(--space-3);
+  }
+
+  .payment-detail-dl div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .payment-detail-dl dd {
+    text-align: left;
   }
 
   .chart-bars {

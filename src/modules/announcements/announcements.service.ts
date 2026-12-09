@@ -9,25 +9,32 @@ import {
 } from '../../repositories/massesAnnouncements.repository.js';
 import { getPlatformSettings } from '../../repositories/system.repository.js';
 import { findUserById } from '../../repositories/users.repository.js';
+import {
+  getAnnonceTypeLabelsMap,
+  getPlatformCatalog,
+} from '../platform/catalog.service.js';
 
-export const ANNONCE_TYPE_LABELS: Record<AnnonceEntity['type'], string> = {
+export const ANNONCE_TYPE_LABELS: Record<string, string> = {
   evenement: 'Événement',
   Deces: 'Décès',
   Communique: 'Communiqué',
   Solennite: 'Solennité',
 };
 
-const VALID_ANNONCE_TYPES: AnnonceEntity['type'][] = [
+const VALID_ANNONCE_TYPES: string[] = [
   'evenement',
   'Deces',
   'Communique',
   'Solennite',
 ];
 
-export function normalizeAnnonceType(raw: string): AnnonceEntity['type'] {
+export function normalizeAnnonceType(
+  raw: string,
+  allowedCodes: string[] = VALID_ANNONCE_TYPES
+): string {
   const trimmed = String(raw || '').trim();
-  const found = VALID_ANNONCE_TYPES.find((t) => t.toLowerCase() === trimmed.toLowerCase());
-  return found ?? 'Communique';
+  const found = allowedCodes.find((t) => t.toLowerCase() === trimmed.toLowerCase());
+  return found ?? (allowedCodes[0] || 'Communique');
 }
 
 export async function listAnnouncementsForParish(parishId: string): Promise<AnnonceEntity[]> {
@@ -38,14 +45,15 @@ export async function getAnnouncementDetailsForParish(parishId: string, annonceI
   const annonce = await findAnnonceByIdRepo(annonceId);
   if (!annonce || annonce.parishId !== parishId) return null;
 
-  const [creator, approver] = await Promise.all([
+  const [creator, approver, typeLabels] = await Promise.all([
     findUserById(annonce.createdBy),
     annonce.approvedBy ? findUserById(annonce.approvedBy) : Promise.resolve(null),
+    getAnnonceTypeLabelsMap(),
   ]);
 
   return {
     annonce,
-    typeLabel: ANNONCE_TYPE_LABELS[annonce.type] || annonce.type,
+    typeLabel: typeLabels[annonce.type] || ANNONCE_TYPE_LABELS[annonce.type] || annonce.type,
     createdByName: creator ? creator.displayName : 'Secrétariat paroissial',
     approvedByName: approver ? approver.displayName : null,
   };
@@ -55,7 +63,7 @@ export async function createAnnouncementForParish(input: {
   actorUserId: string;
   actorEmail: string;
   parishId: string;
-  type: AnnonceEntity['type'];
+  type: string;
   titre: string;
   dateAnnonce: string;
   contenu: string;
@@ -72,13 +80,14 @@ export async function createAnnouncementForParish(input: {
   }
 
   const now = new Date().toISOString();
-  const settings = await getPlatformSettings();
+  const [settings, catalog] = await Promise.all([getPlatformSettings(), getPlatformCatalog()]);
+  const allowedCodes = catalog.annonceTypes.map((a) => a.code);
   const needsApproval = settings.requireCureAnnouncementApproval && !input.canApproveDirectly;
 
   const annonce: AnnonceEntity = {
     id: input.annonceId || `ann-${crypto.randomUUID().slice(0, 10)}`,
     parishId: input.parishId,
-    type: normalizeAnnonceType(input.type),
+    type: normalizeAnnonceType(input.type, allowedCodes),
     titre,
     dateAnnonce,
     contenu,
@@ -126,15 +135,17 @@ export async function updateAnnouncementForParish(input: {
     return { ok: false, status: 400, error: 'Titre, date et contenu de l’annonce requis.' };
   }
 
-  const [annonce, settings] = await Promise.all([
+  const [annonce, settings, catalog] = await Promise.all([
     findAnnonceByIdRepo(input.annonceId),
     getPlatformSettings(),
+    getPlatformCatalog(),
   ]);
   if (!annonce || annonce.parishId !== input.parishId) {
     return { ok: false, status: 404, error: 'Annonce introuvable.' };
   }
 
-  annonce.type = normalizeAnnonceType(input.type);
+  const allowedCodes = catalog.annonceTypes.map((a) => a.code);
+  annonce.type = normalizeAnnonceType(input.type, allowedCodes);
   annonce.titre = titre;
   annonce.dateAnnonce = dateAnnonce;
   annonce.contenu = contenu;

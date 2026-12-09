@@ -1,5 +1,5 @@
 import { Router, Request, Response } from 'express';
-import { validateEcclesiasticalRegistration } from '../modules/ecclesiastical/ecclesiastical.service.js';
+import { validateRegisteredActiveParishRegistration } from '../modules/ecclesiastical/ecclesiastical.service.js';
 import {
   authenticateWithCredentials,
   registerPublicFideleAccount,
@@ -17,9 +17,12 @@ import {
 import { findParishByIdOrDirectoryRepo } from '../repositories/parishes.repository.js';
 import {
   listAllMessesRepo,
-  listMessesByParishRepo,
   listPublishedAnnoncesRepo,
 } from '../repositories/massesAnnouncements.repository.js';
+import {
+  listMassesForParish,
+  normalizeMassStartTime,
+} from '../modules/masses/masses.service.js';
 import {
   listIntentionsByRequesterRepo,
   listValidatedPublicIntentionsRepo,
@@ -49,32 +52,18 @@ apiRouter.post('/fideles', async (req: Request, res: Response) => {
   const telephone = data.telephone ?? '';
   const nom_complet = data.nom_complet ? data.nom_complet.trim() : `${nom} ${prenoms}`.trim();
 
-  let provinceId = data.provinceId || 'province_abidjan';
-  let dioceseId = data.dioceseId || 'diocese_abidjan';
-  let parishId = data.parishId || undefined;
-  let ecclesiastical;
+  const validation = await validateRegisteredActiveParishRegistration({
+    provinceId: data.provinceId,
+    dioceseId: data.dioceseId,
+    parishId: data.parishId,
+  });
 
-  if (data.provinceId || data.dioceseId || data.parishId || data.missingParishName) {
-    const validation = await validateEcclesiasticalRegistration({
-      provinceId: data.provinceId,
-      dioceseId: data.dioceseId,
-      parishId: data.parishId,
-      missingParishName: data.missingParishName,
-      parishRequestId: data.parishRequestId,
+  if (!validation.valid) {
+    res.status(400).json({
+      success: false,
+      error: validation.error,
     });
-
-    if (!validation.valid) {
-      res.status(400).json({
-        success: false,
-        error: validation.error,
-      });
-      return;
-    }
-
-    provinceId = validation.province.id;
-    dioceseId = validation.diocese.id;
-    parishId = validation.registration.parishId ?? undefined;
-    ecclesiastical = validation.registration;
+    return;
   }
 
   const created = await registerPublicFideleAccount({
@@ -82,9 +71,9 @@ apiRouter.post('/fideles', async (req: Request, res: Response) => {
     email,
     phone: telephone,
     password,
-    provinceId,
-    dioceseId,
-    parishId,
+    provinceId: validation.province.id,
+    dioceseId: validation.diocese.id,
+    parishId: validation.registration.parishId ?? undefined,
   });
 
   if (!created.ok) {
@@ -99,7 +88,7 @@ apiRouter.post('/fideles', async (req: Request, res: Response) => {
     success: true,
     data: 'donnée envoyée',
     user: created.user,
-    ecclesiastical,
+    ecclesiastical: validation.registration,
   });
 });
 
@@ -176,7 +165,7 @@ apiRouter.get('/messes', async (req: Request, res: Response) => {
   if (!requestedParishId) {
     if (req.authContext?.user.isSuperAdmin) {
       const all = await listAllMessesRepo();
-      res.json(all);
+      res.json(all.map((m) => ({ ...m, horaire: normalizeMassStartTime(m.horaire) })));
       return;
     }
     res.status(400).json({
@@ -186,7 +175,7 @@ apiRouter.get('/messes', async (req: Request, res: Response) => {
     return;
   }
 
-  const rows = await listMessesByParishRepo(requestedParishId);
+  const rows = await listMassesForParish(requestedParishId);
   res.json(rows);
 });
 

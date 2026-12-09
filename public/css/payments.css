@@ -100,6 +100,15 @@
   color: var(--color-heading);
 }
 
+.provider-logo-img {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+
 .provider-emblem {
   display: inline-flex;
   align-items: center;
@@ -417,6 +426,7 @@
 }
 
 .payment-detail-card {
+  min-width: 0;
   background-color: var(--surface-elevated);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -438,8 +448,9 @@
 
 .payment-detail-dl div {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-2) var(--space-3);
   font-size: var(--font-sm);
   border-bottom: 1px dashed var(--color-border);
   padding-bottom: 4px;
@@ -454,6 +465,8 @@
   font-variant-numeric: tabular-nums;
   color: var(--color-heading);
   text-align: right;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .payment-events-list {

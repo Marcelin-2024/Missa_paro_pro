@@ -17,6 +17,26 @@
     }
   }
 
+  function ensureSelectVal(id, value) {
+    const el = document.getElementById(id);
+    if (!(el instanceof HTMLSelectElement)) return;
+    const str = value !== undefined && value !== null ? String(value).trim() : '';
+    if (str && !Array.from(el.options).some((opt) => opt.value === str)) {
+      const opt = document.createElement('option');
+      opt.value = str;
+      opt.textContent = str;
+      el.appendChild(opt);
+    }
+    el.value = str;
+  }
+
+  function normalizeStartTimeForInput(raw) {
+    const text = String(raw || '').trim();
+    const match = text.match(/(\d{1,2})\s*[h:]\s*(\d{2})/i);
+    if (!match) return text;
+    return `${String(Number(match[1])).padStart(2, '0')}:${match[2]}`;
+  }
+
   function formatDateFr(value, withTime = true, fallback = 'Non renseignée') {
     if (!value) return fallback;
     const dt = new Date(value);
@@ -130,7 +150,7 @@
         setInputVal('ie-requesterPhone', it.requesterPhone);
         setInputVal('ie-requesterEmail', it.requesterEmail || '');
         setInputVal('ie-desiredDate', it.desiredDate || '');
-        setInputVal('ie-intentionType', it.intentionType || 'MESSE_BASSE');
+        ensureSelectVal('ie-intentionType', it.intentionType || 'MESSE_BASSE');
         setInputVal('ie-messeId', it.messeId || '');
         setInputVal('ie-objet', it.objet);
         setInputVal('ie-details', it.details);
@@ -236,12 +256,12 @@
         const m = data.messe;
         showInlineError('messe-edit-error', '');
         setInputVal('mse-id', m.id);
-        setInputVal('mse-type', m.type || 'Messe paroissiale');
+        ensureSelectVal('mse-type', m.type || 'Messe paroissiale');
         setInputVal('mse-statut', m.statut || 'A venir');
         setInputVal('mse-celebrant', m.celebrant);
         setInputVal('mse-lieu', m.lieu || 'Église paroissiale');
         setInputVal('mse-date', m.date);
-        setInputVal('mse-horaire', m.horaire);
+        setInputVal('mse-horaire', normalizeStartTimeForInput(m.horaire));
         document.getElementById('messe-edit-modal')?.classList.remove('hidden');
       } catch (error) {
         showFeedback(
@@ -351,7 +371,7 @@
         const a = data.annonce;
         showInlineError('annonce-edit-error', '');
         setInputVal('ae-id', a.id);
-        setInputVal('ae-type', a.type || 'Communique');
+        ensureSelectVal('ae-type', a.type || 'Communique');
         setInputVal('ae-date', a.dateAnnonce);
         setInputVal('ae-titre', a.titre);
         setInputVal('ae-statut', a.statut || 'PUBLISHED');

@@ -1,5 +1,8 @@
 import { getAdminDb } from '../config/firebaseAdmin.js';
-import type { PlatformSettingsEntity } from '../modules/platform/platform.types.js';
+import type {
+  PlatformCatalogEntity,
+  PlatformSettingsEntity,
+} from '../modules/platform/platform.types.js';
 import { COLLECTIONS, stripUndefined } from './collections.js';
 
 export interface SystemBootstrapMetadata {
@@ -80,4 +83,26 @@ export async function savePlatformSettings(settings: PlatformSettingsEntity): Pr
     .collection(COLLECTIONS.PLATFORM_SETTINGS)
     .doc('global')
     .set(stripUndefined({ ...settings }), { merge: true });
+}
+
+export async function getRawPlatformCatalog(): Promise<Partial<PlatformCatalogEntity> | null> {
+  const db = getAdminDb();
+  const snap = await db.collection(COLLECTIONS.PLATFORM_SETTINGS).doc('catalog').get();
+  if (!snap.exists) return null;
+  return snap.data() as Partial<PlatformCatalogEntity>;
+}
+
+export async function savePlatformCatalog(catalog: PlatformCatalogEntity): Promise<void> {
+  const db = getAdminDb();
+  await db
+    .collection(COLLECTIONS.PLATFORM_SETTINGS)
+    .doc('catalog')
+    .set(
+      stripUndefined({
+        intentionTypes: catalog.intentionTypes.map((item) => stripUndefined({ ...item })),
+        messeTypes: catalog.messeTypes.map((item) => stripUndefined({ ...item })),
+        annonceTypes: catalog.annonceTypes.map((item) => stripUndefined({ ...item })),
+        updatedAt: catalog.updatedAt,
+      })
+    );
 }

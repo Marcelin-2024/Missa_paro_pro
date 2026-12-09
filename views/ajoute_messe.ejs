@@ -37,7 +37,12 @@
                 <% } %>
                 <% for (const champ of champs) { %>
                     <% if (champ.type === 'select') { %>
-                        <%- include('partials/select_field', { name: champ.name, label: champ.label, options: champ.options, requit: champ.required }) %>
+                        <%
+                          const selectOptions = (champ.name === 'type_messe' && typeof messeTypes !== 'undefined' && Array.isArray(messeTypes) && messeTypes.length > 0)
+                            ? messeTypes.map((m) => [m, m])
+                            : champ.options;
+                        %>
+                        <%- include('partials/select_field', { name: champ.name, label: champ.label, options: selectOptions, requit: champ.required }) %>
                     <% } else { %>
                         <%- include('partials/input_field', { name: champ.name, label: champ.label, placeholder: champ.placeholder, type: champ.type, value: '', requit: champ.required }) %>
                     <% } %>
@@ -50,7 +55,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="heure_messe" class="form-label">Heure de la messe</label>
+                        <label for="heure_messe" class="form-label">Heure de début</label>
                         <input id="heure_messe" type="time" name="heure_messe" class="form-control" required>
                     </div>
                 </div>

@@ -35,38 +35,25 @@
     >
         <div class="chart-header">
             <div>
-                <h2 class="section-title">Volume des intentions</h2>
-                <p class="text-muted">Répartition des demandes reçues par la paroisse</p>
+                <h2 class="section-title">Volume des intentions (Lundi–Dimanche)</h2>
+                <p class="text-muted">Semaine courante (<%= stats && stats.weeklyRangeLabel ? stats.weeklyRangeLabel : '' %>) · <%= stats && typeof stats.totalIntentionsCount !== 'undefined' ? stats.totalIntentionsCount : 0 %> au total</p>
             </div>
             <strong id="stat-weekly-total" class="kpi-value text-success"><%= stats ? stats.weeklyTotal : 0 %></strong>
         </div>
 
-        <div class="chart-bars" role="img" aria-label="Aperçu hebdomadaire des intentions">
-            <div class="chart-bar-col">
-                <span class="chart-bar-pct">40%</span>
-                <div class="chart-bar bar-h-40" title="Lundi : 40%"></div>
-                <span class="chart-day">Lun</span>
-            </div>
-            <div class="chart-bar-col">
-                <span class="chart-bar-pct">55%</span>
-                <div class="chart-bar bar-h-55" title="Mardi : 55%"></div>
-                <span class="chart-day">Mar</span>
-            </div>
-            <div class="chart-bar-col">
-                <span class="chart-bar-pct">80%</span>
-                <div class="chart-bar bar-h-80" title="Mercredi : 80%"></div>
-                <span class="chart-day">Mer</span>
-            </div>
-            <div class="chart-bar-col">
-                <span class="chart-bar-pct">25%</span>
-                <div class="chart-bar bar-h-25" title="Jeudi : 25%"></div>
-                <span class="chart-day">Jeu</span>
-            </div>
-            <div class="chart-bar-col">
-                <span class="chart-bar-pct">65%</span>
-                <div class="chart-bar bar-h-65" title="Vendredi : 65%"></div>
-                <span class="chart-day">Ven</span>
-            </div>
+        <div class="chart-bars" role="img" aria-label="Répartition hebdomadaire réelle des intentions du lundi au dimanche">
+            <% const weekDays = (stats && Array.isArray(stats.weeklyDays)) ? stats.weeklyDays : []; %>
+            <% if (weekDays.length > 0) { %>
+                <% for (const day of weekDays) { %>
+                    <div class="chart-bar-col" title="<%= day.fullDay %> (<%= day.dateKey %>) : <%= day.count %> intention(s) (<%= day.sharePct %>%)">
+                        <span class="chart-bar-pct"><%= day.count %></span>
+                        <div class="chart-bar pay-bar-h-<%= day.barHeightBucket %>"></div>
+                        <span class="chart-day"><%= day.shortDay %></span>
+                    </div>
+                <% } %>
+            <% } else { %>
+                <p class="text-muted">Aucune donnée cette semaine.</p>
+            <% } %>
         </div>
     </article>
 

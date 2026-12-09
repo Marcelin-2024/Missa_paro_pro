@@ -4,8 +4,8 @@ import multer from 'multer';
 import { loadFormConfig } from '../utils/formConfig.js';
 import { uploadAnnonceImage } from '../utils/storageHelper.js';
 import {
-  listProvincesSummary,
-  validateEcclesiasticalRegistration,
+  listRegisteredProvincesSummary,
+  validateRegisteredActiveParishRegistration,
 } from '../modules/ecclesiastical/ecclesiastical.service.js';
 import {
   checkLoginRateLimit,
@@ -24,12 +24,10 @@ import {
 } from '../modules/users/users.service.js';
 import { isSuperAdminSetupNeeded } from '../modules/platform/platform.repository.js';
 import {
-  ALLOWED_MESSE_TYPES,
   createMesseForParish,
   listMassesForParish,
 } from '../modules/masses/masses.service.js';
 import {
-  ANNONCE_TYPE_LABELS,
   createAnnouncementForParish,
   listAnnouncementsForParish,
 } from '../modules/announcements/announcements.service.js';
@@ -42,15 +40,20 @@ import { ALL_ROLE_CODES, PERMISSION_LABELS, ROLE_CATALOG } from '../modules/role
 import { listAuditLogs } from '../modules/audit/audit.service.js';
 import { listNotificationsForParish } from '../modules/notifications/notifications.service.js';
 import {
-  INTENTION_TARIFFS,
   PAYMENT_PROVIDERS_META,
   PAYMENT_STATUS_LABELS,
 } from '../modules/payments/payment.config.js';
 import { listPaymentsFiltered } from '../modules/payments/payments.service.js';
 import { computePaymentStatistics } from '../modules/payments/payments.stats.js';
+import {
+  getActiveAnnonceTypeOptions,
+  getActiveIntentionTariffs,
+  getActiveMesseTypes,
+  getAllIntentionTariffs,
+  getAnnonceTypeLabelsMap,
+} from '../modules/platform/catalog.service.js';
+import { buildCurrentWeekBuckets } from '../utils/weeklyStats.js';
 import type { AnnonceEntity } from '../modules/platform/platform.types.js';
-import { getAdminAuth } from '../config/firebaseAdmin.js';
-import { findUserByEmail, findUserById, saveUser } from '../repositories/users.repository.js';
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -60,12 +63,25 @@ const upload = multer({
 export const pageRouter = Router();
 
 export async function buildParishDashboardData(parishId: string) {
-  const [intentions, messes, annonces] = await Promise.all([
+  const [
+    intentions,
+    messes,
+    annonces,
+    messeTypes,
+    annonceTypeLabels,
+    annonceTypeOptions,
+    tariffs,
+  ] = await Promise.all([
     listEnrichedIntentionsForParish(parishId),
     listMassesForParish(parishId),
     listAnnouncementsForParish(parishId),
+    getActiveMesseTypes(),
+    getAnnonceTypeLabelsMap(),
+    getActiveAnnonceTypeOptions(),
+    getAllIntentionTariffs(),
   ]);
 
+  const currentWeek = buildCurrentWeekBuckets(intentions, (i) => i.requestedAt);
   const pendingCount = intentions.filter(
     (i) => i.status === 'PENDING' || i.status === 'PROCESSING'
   ).length;
@@ -83,23 +99,28 @@ export async function buildParishDashboardData(parishId: string) {
     validatedCount: acceptedCount + celebratedCount,
     messesCount,
     annoncesCount,
-    weeklyTotal: intentions.length,
+    weeklyTotal: currentWeek.totalCount,
+    totalIntentionsCount: intentions.length,
+    weeklyDays: currentWeek.days,
+    weeklyRangeLabel: `${currentWeek.weekStartIso} → ${currentWeek.weekEndIso}`,
     recentIntentions: intentions.slice(0, 5),
     allIntentions: intentions,
     allMesses: messes,
     allAnnonces: annonces,
     statusLabels: INTENTION_STATUS_LABELS,
-    annonceTypeLabels: ANNONCE_TYPE_LABELS,
-    messeTypes: ALLOWED_MESSE_TYPES,
-    tariffs: INTENTION_TARIFFS,
+    annonceTypeLabels,
+    annonceTypeOptions,
+    messeTypes,
+    tariffs,
   };
 }
 
-pageRouter.get('/inscription', (_req: Request, res: Response) => {
+pageRouter.get('/inscription', async (_req: Request, res: Response) => {
   const formData = loadFormConfig();
+  const provinces = await listRegisteredProvincesSummary();
   res.render('inscription', {
     champs: formData.inscription_champs,
-    provinces: listProvincesSummary(),
+    provinces,
     error: null,
   });
 });
@@ -109,8 +130,6 @@ pageRouter.post('/valide', async (req: Request, res: Response) => {
     provinceId = '',
     dioceseId = '',
     parishId = '',
-    missing_parish_name = '',
-    parish_request_id = '',
     nom_complet = '',
     telephone = '',
     gmail = '',
@@ -123,24 +142,22 @@ pageRouter.post('/valide', async (req: Request, res: Response) => {
   if (confirmationmotdepasse && motdepasse !== confirmationmotdepasse) {
     res.status(400).render('inscription', {
       champs: formData.inscription_champs,
-      provinces: listProvincesSummary(),
+      provinces: await listRegisteredProvincesSummary(),
       error: 'Les mots de passe ne correspondent pas.',
     });
     return;
   }
 
-  const validation = await validateEcclesiasticalRegistration({
+  const validation = await validateRegisteredActiveParishRegistration({
     provinceId,
     dioceseId,
     parishId,
-    missingParishName: missing_parish_name,
-    parishRequestId: parish_request_id,
   });
 
   if (!validation.valid) {
     res.status(400).render('inscription', {
       champs: formData.inscription_champs,
-      provinces: listProvincesSummary(),
+      provinces: await listRegisteredProvincesSummary(),
       error: validation.error,
     });
     return;
@@ -159,7 +176,7 @@ pageRouter.post('/valide', async (req: Request, res: Response) => {
   if (!regResult.ok) {
     res.status(regResult.status).render('inscription', {
       champs: formData.inscription_champs,
-      provinces: listProvincesSummary(),
+      provinces: await listRegisteredProvincesSummary(),
       error: regResult.error,
     });
     return;
@@ -365,9 +382,12 @@ pageRouter.get('/tableau_bords', requireAuth, async (req: Request, res: Response
 pageRouter.get(
   '/messes',
   requireParishPermission('parish.masses.manage'),
-  (_req: Request, res: Response) => {
-    const formData = loadFormConfig();
-    res.render('ajoute_messe', { champs: formData.messes, error: null });
+  async (_req: Request, res: Response) => {
+    const [formData, messeTypes] = await Promise.all([
+      Promise.resolve(loadFormConfig()),
+      getActiveMesseTypes(),
+    ]);
+    res.render('ajoute_messe', { champs: formData.messes, messeTypes, error: null });
   }
 );
 
@@ -396,9 +416,13 @@ pageRouter.post(
       lieu: lieu_messe,
     });
     if (!result.ok) {
-      const formData = loadFormConfig();
+      const [formData, messeTypes] = await Promise.all([
+        Promise.resolve(loadFormConfig()),
+        getActiveMesseTypes(),
+      ]);
       res.status(result.status).render('ajoute_messe', {
         champs: formData.messes,
+        messeTypes,
         error: result.error,
       });
       return;
@@ -410,9 +434,12 @@ pageRouter.post(
 pageRouter.get(
   '/annonces',
   requireParishPermission('parish.announcements.publish'),
-  (_req: Request, res: Response) => {
-    const formData = loadFormConfig();
-    res.render('annonces', { champs: formData.annonces, error: null });
+  async (_req: Request, res: Response) => {
+    const [formData, annonceTypes] = await Promise.all([
+      Promise.resolve(loadFormConfig()),
+      getActiveAnnonceTypeOptions(),
+    ]);
+    res.render('annonces', { champs: formData.annonces, annonceTypes, error: null });
   }
 );
 
@@ -433,9 +460,13 @@ pageRouter.post(
     const annonceId = `ann-${crypto.randomUUID().slice(0, 10)}`;
     const uploadResult = await uploadAnnonceImage(req.file, ctx.activeParish!.id, annonceId);
     if (!uploadResult.ok) {
-      const formData = loadFormConfig();
+      const [formData, annonceTypes] = await Promise.all([
+        Promise.resolve(loadFormConfig()),
+        getActiveAnnonceTypeOptions(),
+      ]);
       res.status(uploadResult.status).render('annonces', {
         champs: formData.annonces,
+        annonceTypes,
         error: uploadResult.error,
       });
       return;
@@ -455,9 +486,13 @@ pageRouter.post(
     });
 
     if (!result.ok) {
-      const formData = loadFormConfig();
+      const [formData, annonceTypes] = await Promise.all([
+        Promise.resolve(loadFormConfig()),
+        getActiveAnnonceTypeOptions(),
+      ]);
       res.status(result.status).render('annonces', {
         champs: formData.annonces,
+        annonceTypes,
         error: result.error,
       });
       return;
@@ -488,10 +523,15 @@ pageRouter.post('/demande-intention', async (req: Request, res: Response) => {
     messeId: body.messeId || null,
   });
 
+  const [provinces, tariffs] = await Promise.all([
+    listRegisteredProvincesSummary(),
+    getActiveIntentionTariffs(),
+  ]);
+
   if (!result.ok) {
     res.status(result.status).render('demande_intention', {
-      provinces: listProvincesSummary(),
-      tariffs: INTENTION_TARIFFS,
+      provinces,
+      tariffs,
       error: result.error,
       confirmation: null,
       trackingResult: null,
@@ -500,8 +540,8 @@ pageRouter.post('/demande-intention', async (req: Request, res: Response) => {
   }
 
   res.status(201).render('demande_intention', {
-    provinces: listProvincesSummary(),
-    tariffs: INTENTION_TARIFFS,
+    provinces,
+    tariffs,
     error: null,
     confirmation: {
       id: result.intention.id,
@@ -513,87 +553,6 @@ pageRouter.post('/demande-intention', async (req: Request, res: Response) => {
       statusLabel: INTENTION_STATUS_LABELS[result.intention.status],
     },
     trackingResult: null,
-  });
-});
-
-pageRouter.post('/firebase-session', async (req: Request, res: Response) => {
-  const { idToken = '' } = (req.body ?? {}) as Record<string, string>;
-
-  if (!idToken || typeof idToken !== 'string') {
-    res.status(400).json({ error: 'Jeton d’authentification Firebase (idToken) manquant.' });
-    return;
-  }
-
-  let decoded;
-  try {
-    decoded = await getAdminAuth().verifyIdToken(idToken);
-  } catch {
-    res.status(401).json({ error: 'Jeton Firebase invalide ou expiré.' });
-    return;
-  }
-
-  const cleanEmail = String(decoded.email || '').trim().toLowerCase();
-  if (!cleanEmail || decoded.email_verified !== true) {
-    res.status(403).json({ error: 'Adresse e-mail Google non vérifiée.' });
-    return;
-  }
-
-  const superAdminEmail = (process.env.SUPER_ADMIN_EMAIL || 'settaocram@gmail.com')
-    .trim()
-    .toLowerCase();
-
-  let user = (await findUserByEmail(cleanEmail)) ?? (await findUserById(decoded.uid));
-
-  if (!user) {
-    const now = new Date().toISOString();
-    user = {
-      id: decoded.uid,
-      email: cleanEmail,
-      displayName: String(decoded.name || cleanEmail).trim().slice(0, 120),
-      phone: decoded.phone_number ? String(decoded.phone_number).slice(0, 40) : '',
-      passwordHash: null,
-      accountType: cleanEmail === superAdminEmail ? 'SUPER_ADMIN' : 'FIDELE',
-      isSuperAdmin: cleanEmail === superAdminEmail,
-      status: 'ACTIVE',
-      mustChangePassword: false,
-      tempPasswordExpiresAt: null,
-      activationTokenHash: null,
-      activationExpiresAt: null,
-      createdAt: now,
-      updatedAt: now,
-      lastLoginAt: now,
-    };
-    await saveUser(user);
-  } else {
-    if (user.status === 'SUSPENDED' || user.status === 'DISABLED') {
-      res.status(403).json({ error: 'Compte suspendu ou désactivé.' });
-      return;
-    }
-    user.lastLoginAt = new Date().toISOString();
-    user.updatedAt = user.lastLoginAt;
-    await saveUser(user);
-  }
-
-  req.session.uid = user.id;
-  req.session.user = {
-    uid: user.id,
-    nom_complet: user.displayName,
-    paroisse: 'Espace Missa Paro',
-    email: user.email,
-  };
-
-  const redirectTo = user.isSuperAdmin
-    ? '/super-admin'
-    : user.accountType === 'PARISH_STAFF'
-      ? '/page/tableau_bords'
-      : '/demande-intention';
-
-  req.session.save((err) => {
-    if (err) {
-      res.status(500).json({ error: 'Erreur lors de la création de session.' });
-      return;
-    }
-    res.json({ success: true, redirectTo, id: crypto.randomUUID().slice(0, 8) });
   });
 });
 

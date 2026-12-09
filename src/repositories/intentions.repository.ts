@@ -38,6 +38,13 @@ export async function countAllIntentionsRepo(): Promise<number> {
   return agg.data().count;
 }
 
+export async function listAllIntentionsRepo(): Promise<IntentionEntity[]> {
+  const snap = await col().get();
+  return snap.docs
+    .map((d) => d.data() as IntentionEntity)
+    .sort((a, b) => b.requestedAt.localeCompare(a.requestedAt));
+}
+
 export async function countIntentionsByParishRepo(parishId: string): Promise<number> {
   const agg = await col().where('parishId', '==', parishId).count().get();
   return agg.data().count;

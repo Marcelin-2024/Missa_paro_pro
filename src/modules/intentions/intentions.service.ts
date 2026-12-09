@@ -1,14 +1,16 @@
 import crypto from 'crypto';
 import type { IntentionEntity, IntentionStatus } from '../platform/platform.types.js';
-import { ensureDirectoryParishTenant, getParishById } from '../parishes/parishes.service.js';
-import { findParishById } from '../ecclesiastical/ecclesiastical.repository.js';
 import { recordAuditLog } from '../audit/audit.service.js';
 import { createNotification } from '../notifications/notifications.service.js';
 import {
   PAYMENT_PROVIDERS_META,
   PAYMENT_STATUS_LABELS,
-  resolveIntentionTariff,
 } from '../payments/payment.config.js';
+import {
+  getAllIntentionTariffs,
+  resolveIntentionTariffFromCatalog,
+} from '../platform/catalog.service.js';
+import { normalizeMassStartTime } from '../masses/masses.service.js';
 import { getLatestPaymentForIntention } from '../payments/payments.service.js';
 import {
   findIntentionByIdRepo,
@@ -16,6 +18,7 @@ import {
   listIntentionsByParishRepo,
   saveIntentionRepo,
 } from '../../repositories/intentions.repository.js';
+import { findParishByIdOrDirectoryRepo } from '../../repositories/parishes.repository.js';
 import {
   findMesseByIdRepo,
   listMessesByParishRepo,
@@ -65,7 +68,7 @@ export async function submitPublicIntention(input: {
 }): Promise<{ ok: true; intention: IntentionEntity } | { ok: false; status: number; error: string }> {
   const cleanName = String(input.requesterName || '').trim().slice(0, 120);
   const cleanPhone = String(input.requesterPhone || '').trim().slice(0, 40);
-  const tariff = resolveIntentionTariff(input.intentionType, input.objet);
+  const tariff = await resolveIntentionTariffFromCatalog(input.intentionType, input.objet);
   const cleanObjet = String(input.objet || tariff.label || '').trim().slice(0, 150);
   const cleanDetails = String(input.details || '').trim().slice(0, 1000);
 
@@ -77,20 +80,21 @@ export async function submitPublicIntention(input: {
     };
   }
 
-  let parish = await getParishById(String(input.parishId || '').trim());
+  const parish = await findParishByIdOrDirectoryRepo(String(input.parishId || '').trim());
   if (!parish) {
-    const dirMatch = findParishById(String(input.parishId || '').trim());
-    if (
-      dirMatch &&
-      dirMatch.province.id === String(input.provinceId || '').trim() &&
-      dirMatch.diocese.id === String(input.dioceseId || '').trim()
-    ) {
-      parish = (await ensureDirectoryParishTenant(dirMatch.parish.id)) ?? undefined;
-    }
+    return {
+      ok: false,
+      status: 404,
+      error: 'Paroisse introuvable. Seules les paroisses enregistrées et actives sont autorisées.',
+    };
   }
 
-  if (!parish) {
-    return { ok: false, status: 404, error: 'Paroisse introuvable dans l’annuaire.' };
+  if (parish.status !== 'ACTIVE') {
+    return {
+      ok: false,
+      status: 403,
+      error: 'Cette paroisse n’est pas active et ne peut pas recevoir d’intentions pour le moment.',
+    };
   }
 
   if (
@@ -102,6 +106,20 @@ export async function submitPublicIntention(input: {
       status: 400,
       error: 'La paroisse sélectionnée ne correspond pas à la province ou au diocèse choisi.',
     };
+  }
+
+  let linkedMesseId: string | null = null;
+  if (input.messeId && String(input.messeId).trim()) {
+    const cleanMesseId = String(input.messeId).trim().slice(0, 80);
+    const validMesse = await findMesseByIdRepo(cleanMesseId);
+    if (!validMesse || validMesse.parishId !== parish.id || validMesse.statut === 'Annulée') {
+      return {
+        ok: false,
+        status: 400,
+        error: 'La messe sélectionnée est invalide ou n’appartient pas à cette paroisse.',
+      };
+    }
+    linkedMesseId = validMesse.id;
   }
 
   const now = new Date().toISOString();
@@ -123,7 +141,7 @@ export async function submitPublicIntention(input: {
     details: cleanDetails,
     requestedAt: now,
     desiredDate: input.desiredDate ? String(input.desiredDate).trim().slice(0, 40) : null,
-    messeId: input.messeId ? String(input.messeId).trim().slice(0, 80) : null,
+    messeId: linkedMesseId,
     status: 'PENDING',
     internalComment: '',
     processedAt: null,
@@ -359,7 +377,7 @@ export async function updateIntentionDetailsByParish(input: {
   }
 
   if (typeof input.intentionType === 'string' && input.intentionType.trim()) {
-    const tariff = resolveIntentionTariff(input.intentionType, intention.objet);
+    const tariff = await resolveIntentionTariffFromCatalog(input.intentionType, intention.objet);
     intention.intentionType = tariff.code;
     const paymentsForIntention = await listPaymentsByIntentionRepo(intention.id);
     const hasPaidTx = paymentsForIntention.some((p) => p.status === 'SUCCESS');
@@ -407,8 +425,8 @@ export async function getIntentionDetailsForParish(parishId: string, intentionId
   const item = await findIntentionByIdRepo(intentionId);
   if (!item || item.parishId !== parishId) return null;
 
-  const tariff = resolveIntentionTariff(item.intentionType, item.objet);
-  const [linkedMesse, latestPayment, processedByUser, celebratedByUser] = await Promise.all([
+  const [tariff, linkedMesse, latestPayment, processedByUser, celebratedByUser] = await Promise.all([
+    resolveIntentionTariffFromCatalog(item.intentionType, item.objet),
     item.messeId ? findMesseByIdRepo(item.messeId) : Promise.resolve(null),
     getLatestPaymentForIntention(item.id),
     item.processedBy ? findUserById(item.processedBy) : Promise.resolve(null),
@@ -430,7 +448,7 @@ export async function getIntentionDetailsForParish(parishId: string, intentionId
       ? {
           id: validMesse.id,
           date: validMesse.date,
-          horaire: validMesse.horaire,
+          horaire: normalizeMassStartTime(validMesse.horaire),
           celebrant: validMesse.celebrant,
           type: validMesse.type || 'Messe paroissiale',
           lieu: validMesse.lieu || 'Église paroissiale',
@@ -454,12 +472,14 @@ export async function getIntentionDetailsForParish(parishId: string, intentionId
 }
 
 export async function listEnrichedIntentionsForParish(parishId: string) {
-  const [rows, parishMesses, parishPayments] = await Promise.all([
+  const [rows, parishMesses, parishPayments, allTariffs] = await Promise.all([
     listIntentionsByParishRepo(parishId),
     listMessesByParishRepo(parishId),
     listPaymentsRepo(parishId),
+    getAllIntentionTariffs(),
   ]);
 
+  const tariffByCode = new Map(allTariffs.map((t) => [t.code.toUpperCase(), t]));
   const messeMap = new Map(parishMesses.map((m) => [m.id, m]));
   const paymentsByIntention = new Map<string, typeof parishPayments>();
   for (const pay of parishPayments) {
@@ -469,7 +489,8 @@ export async function listEnrichedIntentionsForParish(parishId: string) {
   }
 
   return rows.map((item) => {
-    const tariff = resolveIntentionTariff(item.intentionType, item.objet);
+    const cleanCode = String(item.intentionType || '').trim().toUpperCase();
+    const tariff = tariffByCode.get(cleanCode) || allTariffs[0];
     const linkedMesse = item.messeId ? messeMap.get(item.messeId) ?? null : null;
     const candidates = (paymentsByIntention.get(item.id) ?? []).sort((a, b) => {
       if (a.status === 'SUCCESS' && b.status !== 'SUCCESS') return -1;
@@ -480,15 +501,17 @@ export async function listEnrichedIntentionsForParish(parishId: string) {
 
     return {
       ...item,
-      intentionTypeLabel: tariff.label,
+      intentionTypeLabel: tariff ? tariff.label : item.intentionType || 'Intention',
       effectiveAmount:
-        typeof item.amount === 'number' && item.amount > 0 ? item.amount : tariff.amount,
+        typeof item.amount === 'number' && item.amount > 0
+          ? item.amount
+          : (tariff ? tariff.amount : 2000),
       currency: item.currency || 'XOF',
       linkedMesse: linkedMesse
         ? {
             id: linkedMesse.id,
             date: linkedMesse.date,
-            horaire: linkedMesse.horaire,
+            horaire: normalizeMassStartTime(linkedMesse.horaire),
             celebrant: linkedMesse.celebrant,
           }
         : null,
@@ -508,9 +531,10 @@ export async function getPublicIntentionTracking(trackingRef: string) {
   const item = await findIntentionByTrackingRefRepo(trackingRef);
   if (!item) return null;
 
-  const [linkedMesse, latestPayment] = await Promise.all([
+  const [linkedMesse, latestPayment, resolvedTariff] = await Promise.all([
     item.messeId ? findMesseByIdRepo(item.messeId) : Promise.resolve(null),
     getLatestPaymentForIntention(item.id),
+    resolveIntentionTariffFromCatalog(item.intentionType, item.objet),
   ]);
 
   const validMesse =
@@ -519,7 +543,7 @@ export async function getPublicIntentionTracking(trackingRef: string) {
   const amount =
     typeof item.amount === 'number' && item.amount > 0
       ? item.amount
-      : resolveIntentionTariff(item.intentionType, item.objet).amount;
+      : resolvedTariff.amount;
 
   return {
     id: item.id,
@@ -538,7 +562,11 @@ export async function getPublicIntentionTracking(trackingRef: string) {
     statusLabel: INTENTION_STATUS_LABELS[item.status],
     celebratedAt: item.celebratedAt,
     messe: validMesse
-      ? { date: validMesse.date, horaire: validMesse.horaire, celebrant: validMesse.celebrant }
+      ? {
+          date: validMesse.date,
+          horaire: normalizeMassStartTime(validMesse.horaire),
+          celebrant: validMesse.celebrant,
+        }
       : null,
     payment: latestPayment
       ? {

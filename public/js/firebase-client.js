@@ -2053,19 +2053,6 @@ function _errorWithCustomMessage(auth2, code, message) {
 function _serverAppCurrentUserOperationNotSupportedError(auth2) {
   return _errorWithCustomMessage(auth2, "operation-not-supported-in-this-environment", "Operations that alter the current user are not supported in conjunction with FirebaseServerApp");
 }
-function _assertInstanceOf(auth2, object, instance) {
-  const constructorInstance = instance;
-  if (!(object instanceof constructorInstance)) {
-    if (constructorInstance.name !== object.constructor.name) {
-      _fail(
-        auth2,
-        "argument-error"
-        /* AuthErrorCode.ARGUMENT_ERROR */
-      );
-    }
-    throw _errorWithCustomMessage(auth2, "argument-error", `Type of ${object.constructor.name} does not match expected instance.Did you pass a reference from a different Auth SDK?`);
-  }
-}
 function createErrorInternal(authOrCode, ...rest) {
   if (typeof authOrCode !== "string") {
     const code = rest[0];
@@ -7134,20 +7121,6 @@ var AbstractPopupRedirectOperation = class {
   }
 };
 var _POLL_WINDOW_CLOSE_TIMEOUT = new Delay(2e3, 1e4);
-async function signInWithPopup(auth2, provider, resolver) {
-  if (_isFirebaseServerApp(auth2.app)) {
-    return Promise.reject(_createError(
-      auth2,
-      "operation-not-supported-in-this-environment"
-      /* AuthErrorCode.OPERATION_NOT_SUPPORTED */
-    ));
-  }
-  const authInternal = _castAuth(auth2);
-  _assertInstanceOf(auth2, provider, FederatedAuthProvider);
-  const resolverInternal = _withDefaultResolver(authInternal, resolver);
-  const action = new PopupOperation(authInternal, "signInViaPopup", provider, resolverInternal);
-  return action.executeNotNull();
-}
 var PopupOperation = class _PopupOperation extends AbstractPopupRedirectOperation {
   constructor(auth2, filter, provider, resolver, user) {
     super(auth2, filter, resolver, user);
@@ -32483,29 +32456,10 @@ async function testConnection() {
   }
 }
 void testConnection();
-async function signInWithGoogle(redirectAfter = false) {
-  const provider = new GoogleAuthProvider();
-  const result = await signInWithPopup(auth, provider);
-  const idToken = await result.user.getIdToken();
-  const res = await fetch("/page/firebase-session", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ idToken })
-  });
-  const payload = await res.json().catch(() => ({}));
-  if (!res.ok || !payload.success) {
-    throw new Error(payload.error || "Impossible d\u2019ouvrir la session Missa Paro.");
-  }
-  if (redirectAfter) {
-    window.location.href = payload.redirectTo || "/demande-intention";
-  }
-  return result.user;
-}
 async function signOutFirebase() {
   await signOut(auth);
 }
 window.missaFirebase = {
-  signInWithGoogle,
   signOutFirebase
 };
 export {
@@ -32513,7 +32467,6 @@ export {
   auth,
   db,
   handleFirestoreError,
-  signInWithGoogle,
   signOutFirebase
 };
 /*! Bundled license information:
@@ -32684,6 +32637,7 @@ export {
 
 @firebase/util/dist/index.esm.js:
 firebase/app/dist/esm/index.esm.js:
+@firebase/auth/dist/esm/index-CI-XZ6Oy.js:
 @firebase/auth/dist/esm/index-CI-XZ6Oy.js:
 @firebase/auth/dist/esm/index-CI-XZ6Oy.js:
 @firebase/auth/dist/esm/index-CI-XZ6Oy.js:

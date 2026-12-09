@@ -1,13 +1,18 @@
-(function initEcclesiasticalSelector() {
+function initEcclesiasticalSelector() {
   const MISSING_PARISH_VALUE = '__missing__';
 
   const pickerContainer =
     document.querySelector('[data-ecclesiastical-picker]') ||
     document.querySelector('form[action="/page/valide"]');
 
-  if (!pickerContainer) {
+  if (!(pickerContainer instanceof HTMLElement)) {
     return;
   }
+
+  if (pickerContainer.dataset.ecclBound === '1') {
+    return;
+  }
+  pickerContainer.dataset.ecclBound = '1';
 
   const form =
     pickerContainer instanceof HTMLFormElement
@@ -27,9 +32,17 @@
   const parishRequestIdInput = pickerContainer.querySelector('#parish_request_id');
   const ecclesiasticalError = pickerContainer.querySelector('#ecclesiastical-error');
 
-  const supportsMissingOption = Boolean(missingParishBox);
+  const pickerMode = pickerContainer.getAttribute('data-ecclesiastical-picker') || '';
+  const isRegisteredScope =
+    pickerMode === 'registered' || pickerMode === 'intention-registered';
+  const scopeQuery = isRegisteredScope ? '&scope=registered' : '';
+  const supportsMissingOption = Boolean(missingParishBox) && !isRegisteredScope;
   const isPublicRegistrationForm =
-    form instanceof HTMLFormElement && form.getAttribute('action') === '/page/valide';
+    form instanceof HTMLFormElement &&
+    (form.getAttribute('action') === '/page/valide' ||
+      form.getAttribute('action') === '/page/demande-intention');
+  const messeSelect = form ? form.querySelector('#messeId') : null;
+  const messeHelper = form ? form.querySelector('#messe-helper') : null;
 
   if (
     !(provinceSelect instanceof HTMLSelectElement) ||
@@ -126,9 +139,21 @@
     }
   }
 
+  function resetMesseControls() {
+    if (!(messeSelect instanceof HTMLSelectElement)) return;
+    messeSelect.innerHTML = '<option value="">Laisser la paroisse programmer la messe</option>';
+    messeSelect.value = '';
+    messeSelect.disabled = true;
+    if (messeHelper) {
+      messeHelper.textContent =
+        'Choisissez d’abord une paroisse pour voir les messes à venir disponibles.';
+    }
+  }
+
   function resetParishControls(placeholderText) {
     loadedParishes = [];
     currentDioceseMeta = null;
+    resetMesseControls();
     if (parishSearchInput instanceof HTMLInputElement) {
       parishSearchInput.value = '';
       parishSearchInput.disabled = true;
@@ -212,9 +237,16 @@
     }
 
     if (loadedParishes.length === 0) {
+      if (isRegisteredScope || !supportsMissingOption) {
+        parishSelect.disabled = true;
+      } else {
+        parishSelect.disabled = false;
+      }
       setEmptyState(
         true,
-        'Aucune paroisse officielle n’est encore répertoriée pour ce diocèse.'
+        isRegisteredScope
+          ? 'Aucune paroisse active enregistrée par la Super Administration pour ce diocèse.'
+          : 'Aucune paroisse officielle n’est encore répertoriée pour ce diocèse.'
       );
     } else if (filtered.length === 0) {
       setEmptyState(
@@ -222,6 +254,7 @@
         'Aucune paroisse ne correspond à votre recherche dans ce diocèse.'
       );
     } else {
+      parishSelect.disabled = false;
       setEmptyState(false);
     }
 
@@ -257,7 +290,7 @@
 
     try {
       const response = await fetch(
-        `/api/ecclesiastical/dioceses?provinceId=${encodeURIComponent(provinceId)}`,
+        `/api/ecclesiastical/dioceses?provinceId=${encodeURIComponent(provinceId)}${scopeQuery}`,
         { headers: { Accept: 'application/json' } }
       );
       if (requestToken !== activeDioceseRequestToken) return;
@@ -316,7 +349,7 @@
 
     try {
       const response = await fetch(
-        `/api/ecclesiastical/parishes?dioceseId=${encodeURIComponent(dioceseId)}`,
+        `/api/ecclesiastical/parishes?dioceseId=${encodeURIComponent(dioceseId)}${scopeQuery}`,
         { headers: { Accept: 'application/json' } }
       );
       if (requestToken !== activeParishRequestToken) return;
@@ -330,9 +363,9 @@
       currentDioceseMeta = payload.diocese || null;
 
       if (parishSearchInput instanceof HTMLInputElement) {
-        parishSearchInput.disabled = false;
+        parishSearchInput.disabled = loadedParishes.length === 0;
       }
-      parishSelect.disabled = false;
+      parishSelect.disabled = loadedParishes.length === 0 && !supportsMissingOption;
       renderParishOptions('');
     } catch (error) {
       if (requestToken !== activeParishRequestToken) return;
@@ -346,6 +379,43 @@
     }
   }
 
+  async function loadParishMasses(parishId) {
+    if (!(messeSelect instanceof HTMLSelectElement)) return;
+    resetMesseControls();
+    if (!parishId || parishId === MISSING_PARISH_VALUE) return;
+
+    if (messeHelper) {
+      messeHelper.textContent = 'Chargement des messes à venir...';
+    }
+    try {
+      const res = await fetch(`/api/messes?parishId=${encodeURIComponent(parishId)}`, {
+        headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) return;
+      const rows = await res.json();
+      const upcoming = Array.isArray(rows)
+        ? rows.filter((m) => m && m.statut === 'A venir')
+        : [];
+      upcoming.forEach((m) => {
+        const opt = document.createElement('option');
+        opt.value = m.id;
+        opt.textContent = `${m.date} · ${m.horaire} — ${m.type || 'Messe'} (${m.celebrant})`;
+        messeSelect.appendChild(opt);
+      });
+      messeSelect.disabled = false;
+      if (messeHelper) {
+        messeHelper.textContent =
+          upcoming.length > 0
+            ? `${upcoming.length} messe(s) à venir disponible(s) dans cette paroisse.`
+            : 'Aucune messe à venir planifiée : la paroisse assignera une messe après validation.';
+      }
+    } catch {
+      if (messeHelper) {
+        messeHelper.textContent = 'Impossible de charger les messes pour le moment.';
+      }
+    }
+  }
+
   function handleParishChange() {
     clearError();
     if (supportsMissingOption && parishSelect.value === MISSING_PARISH_VALUE) {
@@ -353,6 +423,7 @@
     } else {
       hideMissingParishBox();
     }
+    void loadParishMasses(parishSelect.value.trim());
   }
 
   provinceSelect.addEventListener('change', handleProvinceChange);
@@ -369,6 +440,7 @@
   if (useMissingParishBtn instanceof HTMLButtonElement && supportsMissingOption) {
     useMissingParishBtn.addEventListener('click', () => {
       clearError();
+      parishSelect.disabled = false;
       parishSelect.value = MISSING_PARISH_VALUE;
       showMissingParishBox(true);
       if (
@@ -415,10 +487,12 @@
         return;
       }
 
-      if (!parishId) {
+      if (!parishId || (!supportsMissingOption && parishId === MISSING_PARISH_VALUE)) {
         event.preventDefault();
         showError(
-          'Veuillez sélectionner votre paroisse ou choisir « Je ne trouve pas ma paroisse ».',
+          supportsMissingOption
+            ? 'Veuillez sélectionner votre paroisse ou choisir « Je ne trouve pas ma paroisse ».'
+            : 'Veuillez sélectionner une paroisse active enregistrée sur la plateforme.',
           parishSelect
         );
         return;
@@ -455,6 +529,9 @@
           event.preventDefault();
           const submitBtn = form.querySelector('button[type="submit"]');
           if (submitBtn instanceof HTMLButtonElement) {
+            if (!submitBtn.dataset.originalLabel) {
+              submitBtn.dataset.originalLabel = submitBtn.textContent ? submitBtn.textContent.trim() : '';
+            }
             submitBtn.classList.add('is-loading');
             submitBtn.disabled = true;
             submitBtn.textContent = 'Enregistrement...';
@@ -486,12 +563,19 @@
             }
 
             isSubmittingPendingRequest = true;
-            form.submit();
+            if (window.missaValidationWave?.submitForm) {
+              await window.missaValidationWave.submitForm(
+                form,
+                submitBtn instanceof HTMLElement ? submitBtn : null
+              );
+            } else {
+              form.submit();
+            }
           } catch (error) {
             if (submitBtn instanceof HTMLButtonElement) {
               submitBtn.classList.remove('is-loading');
               submitBtn.disabled = false;
-              submitBtn.textContent = 'Créer mon compte fidèle';
+              submitBtn.textContent = submitBtn.dataset.originalLabel || 'Créer mon compte fidèle';
             }
             showError(
               error instanceof Error
@@ -504,4 +588,7 @@
       }
     });
   }
-})();
+}
+
+window.missaInitEcclesiasticalSelector = initEcclesiasticalSelector;
+initEcclesiasticalSelector();

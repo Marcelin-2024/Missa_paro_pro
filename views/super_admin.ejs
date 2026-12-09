@@ -245,6 +245,13 @@
                         </div>
                     </div>
 
+                    <div id="parish-empty-state" class="alert alert-info hidden mb-3">
+                        <p id="parish-empty-text" class="mb-2">Aucune paroisse trouvée dans l’annuaire pour ce critère.</p>
+                        <button id="use-missing-parish-btn" type="button" class="btn btn-outline btn-sm">
+                            Saisir une paroisse manuellement
+                        </button>
+                    </div>
+
                     <div id="missing-parish-box" class="form-grid-2 hidden">
                         <div class="form-group">
                             <label for="missing_parish_name" class="form-label">Nom personnalisé de la paroisse</label>
@@ -532,6 +539,13 @@
                         </div>
                     </div>
 
+                    <div id="parish-empty-state" class="alert alert-info hidden mb-3">
+                        <p id="parish-empty-text" class="mb-2">Aucune paroisse trouvée dans l’annuaire pour ce critère.</p>
+                        <button id="use-missing-parish-btn" type="button" class="btn btn-outline btn-sm">
+                            Saisir une paroisse manuellement
+                        </button>
+                    </div>
+
                     <div id="missing-parish-box" class="form-group hidden">
                         <label for="missing_parish_name" class="form-label">Nom de la paroisse (hors annuaire)</label>
                         <input id="missing_parish_name" name="customParishName" type="text" class="form-control" placeholder="Nom complet de la paroisse">
@@ -789,14 +803,109 @@
             <% if (section === 'stats') { %>
                 <%- include('partials/page_header', {
                     title: 'Statistiques globales',
-                    subtitle: 'Indicateurs agrégés multi-paroisses (sans ingérence dans les intentions internes)',
+                    subtitle: 'Indicateurs réels agrégés multi-paroisses (semaine courante Lundi–Dimanche)',
                     actions: []
                 }) %>
-                <section class="kpi-grid">
-                    <%- include('partials/stat_card', { label: 'Total paroisses', value: stats.totalParishes, meta: `${stats.suspendedParishes} suspendue(s)` }) %>
-                    <%- include('partials/stat_card', { label: 'Comptes utilisateurs', value: stats.totalUsers, meta: 'Admins, clergé, secrétaires, fidèles' }) %>
-                    <%- include('partials/stat_card', { label: 'Intentions déposées', value: stats.totalIntentions, meta: 'Volume national' }) %>
-                    <%- include('partials/stat_card', { label: 'Paroisses en attente', value: stats.pendingParishes, meta: 'À activer' }) %>
+                <section class="kpi-grid mb-5">
+                    <%- include('partials/stat_card', { label: 'Paroisses actives', value: stats.activeParishes, meta: `Sur ${stats.totalParishes} espace(s) · ${stats.suspendedParishes} suspendue(s)`, icon: 'church' }) %>
+                    <%- include('partials/stat_card', { label: 'Fidèles & Staff', value: stats.totalUsers, meta: `${stats.totalFideles} fidèle(s) · ${stats.totalParishStaff} staff`, icon: 'group' }) %>
+                    <%- include('partials/stat_card', { label: 'Intentions (semaine)', value: stats.weeklyIntentionsCount, meta: `${stats.totalIntentions} au total · ${stats.weeklyRangeLabel}`, icon: 'description' }) %>
+                    <%- include('partials/stat_card', { label: 'Offrandes encaissées', value: `${Number(stats.collectedRevenueXof || 0).toLocaleString('fr-FR')} XOF`, meta: `${stats.paidPaymentsCount} paiement(s) confirmé(s)`, icon: 'payments' }) %>
+                </section>
+
+                <section class="dashboard-grid mb-5">
+                    <article
+                        class="panel-soft"
+                        data-border-beam
+                        data-beam-size="md"
+                        data-beam-variant="ocean"
+                        data-beam-strength="0.45"
+                        data-beam-theme="dark"
+                    >
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <h2 class="section-title">Activité hebdomadaire nationale</h2>
+                                <p class="text-muted">Intentions reçues du Lundi au Dimanche (<%= stats.weeklyRangeLabel %>)</p>
+                            </div>
+                            <span class="badge badge-info"><%= stats.weeklyIntentionsCount %> cette semaine</span>
+                        </div>
+                        <div class="chart-bars" role="img" aria-label="Intentions nationales du lundi au dimanche">
+                            <% for (const day of stats.weeklyIntentionsDays) { %>
+                                <div class="chart-bar-col" title="<%= day.fullDay %> (<%= day.dateKey %>) : <%= day.count %> intention(s)">
+                                    <span class="chart-bar-pct"><%= day.count %></span>
+                                    <div class="chart-bar pay-bar-h-<%= day.barHeightBucket %>"></div>
+                                    <span class="chart-day"><%= day.shortDay %></span>
+                                </div>
+                            <% } %>
+                        </div>
+                    </article>
+
+                    <article
+                        class="panel-soft"
+                        data-border-beam
+                        data-beam-size="md"
+                        data-beam-variant="gold"
+                        data-beam-strength="0.45"
+                        data-beam-theme="dark"
+                    >
+                        <h2 class="section-title mb-3">Répartition par statut d’intention</h2>
+                        <ul class="status-breakdown-list">
+                            <% for (const [stKey, stCount] of Object.entries(stats.intentionStatusCounts)) { %>
+                                <li class="status-breakdown-item">
+                                    <%- include('partials/status_badge', { statut: stKey, label: stats.intentionStatusLabels[stKey] || stKey }) %>
+                                    <strong><%= stCount %></strong>
+                                </li>
+                            <% } %>
+                        </ul>
+                    </article>
+                </section>
+
+                <section
+                    class="table-card"
+                    data-border-beam
+                    data-beam-size="line"
+                    data-beam-variant="ocean"
+                    data-beam-strength="0.45"
+                    data-beam-theme="dark"
+                >
+                    <div class="table-toolbar">
+                        <div>
+                            <h2 class="section-title">Performance réelle par paroisse</h2>
+                            <p class="text-muted">Données calculées à partir des inscriptions, intentions et offrandes encaissées</p>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Paroisse</th>
+                                    <th>Diocèse</th>
+                                    <th>Statut</th>
+                                    <th>Fidèles</th>
+                                    <th>Intentions</th>
+                                    <th>Offrandes encaissées</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% if (stats.parishBreakdown && stats.parishBreakdown.length > 0) { %>
+                                    <% for (const row of stats.parishBreakdown) { %>
+                                        <tr>
+                                            <td><strong><%= row.name %></strong></td>
+                                            <td><%= row.dioceseName %></td>
+                                            <td><%- include('partials/status_badge', { statut: row.status }) %></td>
+                                            <td><%= row.fidelesCount %></td>
+                                            <td><strong><%= row.intentionsCount %></strong></td>
+                                            <td><strong><%= Number(row.collectedRevenueXof).toLocaleString('fr-FR') %> XOF</strong></td>
+                                        </tr>
+                                    <% } %>
+                                <% } else { %>
+                                    <tr>
+                                        <td colspan="6" class="empty-state">Aucune paroisse provisionnée pour le moment.</td>
+                                    </tr>
+                                <% } %>
+                            </tbody>
+                        </table>
+                    </div>
                 </section>
             <% } %>
 
@@ -921,19 +1030,20 @@
 
             <% if (section === 'settings') { %>
                 <%- include('partials/page_header', {
-                    title: 'Paramètres globaux de la plateforme',
-                    subtitle: 'Politique de sécurité et gouvernance Missa Paro',
+                    title: 'Paramètres & listes configurables',
+                    subtitle: 'Politique globale et référentiels dynamiques des intentions, messes et annonces',
                     actions: []
                 }) %>
                 <form
                     id="sa-settings-form"
-                    class="card-soft"
+                    class="card-soft mb-5"
                     data-border-beam
                     data-beam-size="md"
                     data-beam-variant="gold"
                     data-beam-strength="0.55"
                     data-beam-theme="dark"
                 >
+                    <h2 class="section-title mb-3">Paramètres généraux de la plateforme</h2>
                     <div class="form-grid-2">
                         <div class="form-group">
                             <label for="sa-platform-name" class="form-label">Nom de la plateforme</label>
@@ -964,6 +1074,167 @@
                         <button type="submit" class="btn btn-primary">Enregistrer les paramètres</button>
                     </div>
                 </form>
+
+                <div id="sa-catalog-section" class="catalog-admin-grid">
+                    <section
+                        class="panel-soft mb-4"
+                        data-border-beam
+                        data-beam-size="line"
+                        data-beam-variant="ocean"
+                        data-beam-strength="0.45"
+                        data-beam-theme="dark"
+                    >
+                        <h2 class="section-title mb-1">Types d’intentions &amp; Offrandes (XOF)</h2>
+                        <p class="text-muted mb-3">Ces choix apparaissent immédiatement dans la demande d’intention publique et l’édition paroissiale.</p>
+                        <form class="catalog-add-form mb-4" data-catalog-add-form="intentionTypes">
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="cat-add-int-label" class="form-label">Libellé du type d’intention</label>
+                                    <input id="cat-add-int-label" name="label" type="text" class="form-control" required maxlength="120" placeholder="Ex. Messe d’anniversaire">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cat-add-int-amount" class="form-label">Offrande (XOF)</label>
+                                    <input id="cat-add-int-amount" name="amount" type="number" min="100" max="500000" step="100" value="2000" class="form-control" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-sm">Ajouter un type d’intention</button>
+                        </form>
+                        <div class="table-responsive">
+                            <table class="data-table data-table-compact">
+                                <thead>
+                                    <tr>
+                                        <th>Libellé</th>
+                                        <th>Offrande (XOF)</th>
+                                        <th>Statut</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% for (const opt of catalog.intentionTypes) { %>
+                                        <tr data-catalog-row data-category="intentionTypes" data-item-id="<%= opt.id %>">
+                                            <td>
+                                                <input type="text" class="form-control form-control-sm" data-catalog-label value="<%= opt.label %>" maxlength="120" aria-label="Libellé">
+                                            </td>
+                                            <td>
+                                                <input type="number" class="form-control form-control-sm" data-catalog-amount value="<%= opt.amount || 2000 %>" min="100" max="500000" step="100" aria-label="Montant XOF">
+                                            </td>
+                                            <td><%- include('partials/status_badge', { statut: opt.isActive ? 'ACTIVE' : 'INACTIVE', label: opt.isActive ? 'Actif' : 'Inactif' }) %></td>
+                                            <td>
+                                                <div class="table-actions">
+                                                    <button type="button" class="btn btn-outline btn-sm" data-catalog-save>Enregistrer</button>
+                                                    <button type="button" class="btn btn-ghost btn-sm" data-catalog-toggle data-next-active="<%= opt.isActive ? 'false' : 'true' %>"><%= opt.isActive ? 'Désactiver' : 'Activer' %></button>
+                                                    <button type="button" class="btn btn-danger btn-sm" data-catalog-delete>Supprimer</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    <% } %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section
+                        class="panel-soft mb-4"
+                        data-border-beam
+                        data-beam-size="line"
+                        data-beam-variant="gold"
+                        data-beam-strength="0.45"
+                        data-beam-theme="dark"
+                    >
+                        <h2 class="section-title mb-1">Types de messes</h2>
+                        <p class="text-muted mb-3">Utilisés lors de la création et modification des messes par les paroisses.</p>
+                        <form class="catalog-add-form mb-4" data-catalog-add-form="messeTypes">
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="cat-add-mes-label" class="form-label">Libellé du type de messe</label>
+                                    <input id="cat-add-mes-label" name="label" type="text" class="form-control" required maxlength="120" placeholder="Ex. Messe des jeunes">
+                                </div>
+                                <div class="form-group flex items-end">
+                                    <button type="submit" class="btn btn-primary btn-sm">Ajouter un type de messe</button>
+                                </div>
+                            </div>
+                        </form>
+                        <div class="table-responsive">
+                            <table class="data-table data-table-compact">
+                                <thead>
+                                    <tr>
+                                        <th>Libellé</th>
+                                        <th>Statut</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% for (const opt of catalog.messeTypes) { %>
+                                        <tr data-catalog-row data-category="messeTypes" data-item-id="<%= opt.id %>">
+                                            <td>
+                                                <input type="text" class="form-control form-control-sm" data-catalog-label value="<%= opt.label %>" maxlength="120" aria-label="Libellé">
+                                            </td>
+                                            <td><%- include('partials/status_badge', { statut: opt.isActive ? 'ACTIVE' : 'INACTIVE', label: opt.isActive ? 'Actif' : 'Inactif' }) %></td>
+                                            <td>
+                                                <div class="table-actions">
+                                                    <button type="button" class="btn btn-outline btn-sm" data-catalog-save>Enregistrer</button>
+                                                    <button type="button" class="btn btn-ghost btn-sm" data-catalog-toggle data-next-active="<%= opt.isActive ? 'false' : 'true' %>"><%= opt.isActive ? 'Désactiver' : 'Activer' %></button>
+                                                    <button type="button" class="btn btn-danger btn-sm" data-catalog-delete>Supprimer</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    <% } %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section
+                        class="panel-soft"
+                        data-border-beam
+                        data-beam-size="line"
+                        data-beam-variant="ocean"
+                        data-beam-strength="0.45"
+                        data-beam-theme="dark"
+                    >
+                        <h2 class="section-title mb-1">Types d’annonces</h2>
+                        <p class="text-muted mb-3">Utilisés pour publier, filtrer et modifier les annonces paroissiales.</p>
+                        <form class="catalog-add-form mb-4" data-catalog-add-form="annonceTypes">
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="cat-add-ann-label" class="form-label">Libellé du type d’annonce</label>
+                                    <input id="cat-add-ann-label" name="label" type="text" class="form-control" required maxlength="120" placeholder="Ex. Catéchèse / Pèlerinage">
+                                </div>
+                                <div class="form-group flex items-end">
+                                    <button type="submit" class="btn btn-primary btn-sm">Ajouter un type d’annonce</button>
+                                </div>
+                            </div>
+                        </form>
+                        <div class="table-responsive">
+                            <table class="data-table data-table-compact">
+                                <thead>
+                                    <tr>
+                                        <th>Libellé</th>
+                                        <th>Statut</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% for (const opt of catalog.annonceTypes) { %>
+                                        <tr data-catalog-row data-category="annonceTypes" data-item-id="<%= opt.id %>">
+                                            <td>
+                                                <input type="text" class="form-control form-control-sm" data-catalog-label value="<%= opt.label %>" maxlength="120" aria-label="Libellé">
+                                            </td>
+                                            <td><%- include('partials/status_badge', { statut: opt.isActive ? 'ACTIVE' : 'INACTIVE', label: opt.isActive ? 'Actif' : 'Inactif' }) %></td>
+                                            <td>
+                                                <div class="table-actions">
+                                                    <button type="button" class="btn btn-outline btn-sm" data-catalog-save>Enregistrer</button>
+                                                    <button type="button" class="btn btn-ghost btn-sm" data-catalog-toggle data-next-active="<%= opt.isActive ? 'false' : 'true' %>"><%= opt.isActive ? 'Désactiver' : 'Activer' %></button>
+                                                    <button type="button" class="btn btn-danger btn-sm" data-catalog-delete>Supprimer</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    <% } %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
             <% } %>
         </main>
     </div>

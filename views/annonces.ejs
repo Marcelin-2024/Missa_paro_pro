@@ -44,7 +44,12 @@
                 <% } %>
                 <% for (const champ of champs) { %>
                     <% if (champ.type === 'select') { %>
-                        <%- include('partials/select_field', { name: champ.name, label: champ.label, options: champ.options, requit: champ.required }) %>
+                        <%
+                          const selectOptions = (champ.name === 'type_annonces' && typeof annonceTypes !== 'undefined' && Array.isArray(annonceTypes) && annonceTypes.length > 0)
+                            ? annonceTypes.map((a) => [a.code, a.label])
+                            : champ.options;
+                        %>
+                        <%- include('partials/select_field', { name: champ.name, label: champ.label, options: selectOptions, requit: champ.required }) %>
                     <% } else { %>
                         <%- include('partials/input_field', { name: champ.name, label: champ.label, placeholder: champ.placeholder, type: champ.type, value: '', requit: champ.required }) %>
                     <% } %>

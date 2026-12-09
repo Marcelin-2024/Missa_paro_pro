@@ -4,12 +4,12 @@ import {
   verifyCsrfForSessionMutation,
 } from '../auth/auth.middleware.js';
 import {
-  INTENTION_TARIFFS,
   PAYMENT_PROVIDERS_META,
   PAYMENT_SCENARIO_LABELS,
   PAYMENT_SIMULATION_CONFIG,
   PAYMENT_STATUS_LABELS,
 } from './payment.config.js';
+import { getActiveIntentionTariffs } from '../platform/catalog.service.js';
 import {
   getPaymentDetailsForStaff,
   getPublicPaymentByReference,
@@ -23,12 +23,13 @@ export const paymentsApiRouter = Router();
 
 paymentsApiRouter.use(verifyCsrfForSessionMutation);
 
-paymentsApiRouter.get('/providers', (_req: Request, res: Response) => {
+paymentsApiRouter.get('/providers', async (_req: Request, res: Response) => {
+  const tariffs = await getActiveIntentionTariffs();
   res.json({
     simulationMode: PAYMENT_SIMULATION_CONFIG.simulationMode,
     currency: PAYMENT_SIMULATION_CONFIG.currency,
     providers: Object.values(PAYMENT_PROVIDERS_META),
-    tariffs: INTENTION_TARIFFS,
+    tariffs,
     scenarios: PAYMENT_SCENARIO_LABELS,
   });
 });

@@ -43,9 +43,13 @@
             </thead>
             <tbody>
                 <tr><td>Total des intentions reçues</td><td><strong><%= intentions.length %></strong></td></tr>
+                <tr><td>Intentions cette semaine (Lun–Dim)</td><td><strong><%= stats.weeklyTotal || 0 %></strong></td></tr>
                 <tr><td>Messes à venir</td><td><strong><%= stats.messesCount %></strong></td></tr>
                 <tr><td>Total des messes enregistrées</td><td><strong><%= (stats.allMesses || []).length %></strong></td></tr>
                 <tr><td>Annonces paroissiales</td><td><strong><%= stats.annoncesCount %></strong></td></tr>
+                <% if (typeof paymentStats !== 'undefined' && paymentStats) { %>
+                    <tr><td>Offrandes simulées encaissées</td><td><strong><%= Number(paymentStats.collectedAmount || 0).toLocaleString('fr-FR') %> XOF</strong> (<%= paymentStats.successCount || 0 %> paiement(s))</td></tr>
+                <% } %>
             </tbody>
         </table>
     </div>

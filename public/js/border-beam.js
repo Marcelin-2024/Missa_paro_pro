@@ -1362,7 +1362,7 @@ var require_react_dom_development = __commonJS({
         return dispatcher;
       }
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var React2 = require_react(), Internals = {
+      var React3 = require_react(), Internals = {
         d: {
           f: noop,
           r: function() {
@@ -1380,7 +1380,7 @@ var require_react_dom_development = __commonJS({
         },
         p: 0,
         findDOMNode: null
-      }, REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable"), REACT_OPTIMISTIC_KEY = /* @__PURE__ */ Symbol.for("react.optimistic_key"), ReactSharedInternals = React2.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+      }, REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable"), REACT_OPTIMISTIC_KEY = /* @__PURE__ */ Symbol.for("react.optimistic_key"), ReactSharedInternals = React3.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
       "function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error(
         "React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://reactjs.org/link/react-polyfills"
       );
@@ -2337,9 +2337,9 @@ var require_react_dom_client_development = __commonJS({
                 if ("string" === typeof entry.name) {
                   var JSCompiler_temp_const = info;
                   a: {
-                    var name = entry.name, env = entry.env, location = entry.debugLocation;
-                    if (null != location) {
-                      var childStack = formatOwnerStack(location), idx = childStack.lastIndexOf("\n"), lastLine = -1 === idx ? childStack : childStack.slice(idx + 1);
+                    var name = entry.name, env = entry.env, location2 = entry.debugLocation;
+                    if (null != location2) {
+                      var childStack = formatOwnerStack(location2), idx = childStack.lastIndexOf("\n"), lastLine = -1 === idx ? childStack : childStack.slice(idx + 1);
                       if (-1 !== lastLine.indexOf(name)) {
                         var JSCompiler_inline_result = "\n" + lastLine;
                         break a;
@@ -3066,7 +3066,7 @@ var require_react_dom_client_development = __commonJS({
         node.defaultValue !== "" + value && (node.defaultValue = "" + value);
       }
       function validateOptionProps(element, props) {
-        null == props.value && ("object" === typeof props.children && null !== props.children ? React2.Children.forEach(props.children, function(child) {
+        null == props.value && ("object" === typeof props.children && null !== props.children ? React3.Children.forEach(props.children, function(child) {
           null == child || "string" === typeof child || "number" === typeof child || "bigint" === typeof child || didWarnInvalidChild || (didWarnInvalidChild = true, console.error(
             "Cannot infer the option value of complex children. Pass a `value` prop or use a plain string as children to <option>."
           ));
@@ -12579,8 +12579,8 @@ var require_react_dom_client_development = __commonJS({
           case 14:
           case 15:
             if (flags & 4 && (current2 = finishedWork.updateQueue, current2 = null !== current2 ? current2.events : null, null !== current2))
-              for (var ii = 0; ii < current2.length; ii++) {
-                var _eventPayloads$ii2 = current2[ii];
+              for (var ii2 = 0; ii2 < current2.length; ii2++) {
+                var _eventPayloads$ii2 = current2[ii2];
                 _eventPayloads$ii2.ref.impl = _eventPayloads$ii2.nextImpl;
               }
             recursivelyTraverseMutationEffects(root2, finishedWork, lanes);
@@ -12602,7 +12602,7 @@ var require_react_dom_client_development = __commonJS({
             flags & 64 && offscreenSubtreeIsHidden && (root2 = finishedWork.updateQueue, null !== root2 && (lanes = root2.callbacks, null !== lanes && (flags = root2.shared.hiddenCallbacks, root2.shared.hiddenCallbacks = null === flags ? lanes : flags.concat(lanes))));
             break;
           case 26:
-            ii = currentHoistableRoot;
+            ii2 = currentHoistableRoot;
             recursivelyTraverseMutationEffects(root2, finishedWork, lanes);
             commitReconciliationEffects(finishedWork);
             flags & 512 && (offscreenSubtreeWasHidden || null === current2 || safelyDetachRef(current2, current2.return));
@@ -12621,7 +12621,7 @@ var require_react_dom_client_development = __commonJS({
                       a: {
                         root2 = finishedWork.type;
                         lanes = finishedWork.memoizedProps;
-                        flags = ii.ownerDocument || ii;
+                        flags = ii2.ownerDocument || ii2;
                         b: switch (root2) {
                           case "title":
                             current2 = flags.getElementsByTagName("title")[0];
@@ -12636,14 +12636,14 @@ var require_react_dom_client_development = __commonJS({
                             root2 = current2;
                             break a;
                           case "link":
-                            if (ii = getHydratableHoistableCache(
+                            if (ii2 = getHydratableHoistableCache(
                               "link",
                               "href",
                               flags
                             ).get(root2 + (lanes.href || ""))) {
-                              for (_eventPayloads$ii2 = 0; _eventPayloads$ii2 < ii.length; _eventPayloads$ii2++)
-                                if (current2 = ii[_eventPayloads$ii2], current2.getAttribute("href") === (null == lanes.href || "" === lanes.href ? null : lanes.href) && current2.getAttribute("rel") === (null == lanes.rel ? null : lanes.rel) && current2.getAttribute("title") === (null == lanes.title ? null : lanes.title) && current2.getAttribute("crossorigin") === (null == lanes.crossOrigin ? null : lanes.crossOrigin)) {
-                                  ii.splice(_eventPayloads$ii2, 1);
+                              for (_eventPayloads$ii2 = 0; _eventPayloads$ii2 < ii2.length; _eventPayloads$ii2++)
+                                if (current2 = ii2[_eventPayloads$ii2], current2.getAttribute("href") === (null == lanes.href || "" === lanes.href ? null : lanes.href) && current2.getAttribute("rel") === (null == lanes.rel ? null : lanes.rel) && current2.getAttribute("title") === (null == lanes.title ? null : lanes.title) && current2.getAttribute("crossorigin") === (null == lanes.crossOrigin ? null : lanes.crossOrigin)) {
+                                  ii2.splice(_eventPayloads$ii2, 1);
                                   break b;
                                 }
                             }
@@ -12652,17 +12652,17 @@ var require_react_dom_client_development = __commonJS({
                             flags.head.appendChild(current2);
                             break;
                           case "meta":
-                            if (ii = getHydratableHoistableCache(
+                            if (ii2 = getHydratableHoistableCache(
                               "meta",
                               "content",
                               flags
                             ).get(root2 + (lanes.content || ""))) {
-                              for (_eventPayloads$ii2 = 0; _eventPayloads$ii2 < ii.length; _eventPayloads$ii2++)
-                                if (current2 = ii[_eventPayloads$ii2], checkAttributeStringCoercion(
+                              for (_eventPayloads$ii2 = 0; _eventPayloads$ii2 < ii2.length; _eventPayloads$ii2++)
+                                if (current2 = ii2[_eventPayloads$ii2], checkAttributeStringCoercion(
                                   lanes.content,
                                   "content"
                                 ), current2.getAttribute("content") === (null == lanes.content ? null : "" + lanes.content) && current2.getAttribute("name") === (null == lanes.name ? null : lanes.name) && current2.getAttribute("property") === (null == lanes.property ? null : lanes.property) && current2.getAttribute("http-equiv") === (null == lanes.httpEquiv ? null : lanes.httpEquiv) && current2.getAttribute("charset") === (null == lanes.charSet ? null : lanes.charSet)) {
-                                  ii.splice(_eventPayloads$ii2, 1);
+                                  ii2.splice(_eventPayloads$ii2, 1);
                                   break b;
                                 }
                             }
@@ -12683,22 +12683,22 @@ var require_react_dom_client_development = __commonJS({
                     }
                   else
                     offscreenSubtreeIsHidden || mountHoistable(
-                      ii,
+                      ii2,
                       finishedWork.type,
                       finishedWork.stateNode
                     );
                 else
                   finishedWork.stateNode = acquireResource(
-                    ii,
+                    ii2,
                     lanes,
                     finishedWork.memoizedProps
                   );
               else
                 flags !== lanes ? (null === flags ? (root2 = current2.stateNode, null === root2 || offscreenSubtreeWasHidden || root2.parentNode.removeChild(root2)) : flags.count--, null === lanes ? offscreenSubtreeIsHidden || mountHoistable(
-                  ii,
+                  ii2,
                   finishedWork.type,
                   finishedWork.stateNode
-                ) : acquireResource(ii, lanes, finishedWork.memoizedProps)) : null === lanes && null !== finishedWork.stateNode && commitHostUpdate(
+                ) : acquireResource(ii2, lanes, finishedWork.memoizedProps)) : null === lanes && null !== finishedWork.stateNode && commitHostUpdate(
                   finishedWork,
                   finishedWork.memoizedProps,
                   current2.memoizedProps
@@ -12715,10 +12715,10 @@ var require_react_dom_client_development = __commonJS({
             );
             break;
           case 5:
-            ii = offscreenDirectParentIsHidden;
+            ii2 = offscreenDirectParentIsHidden;
             offscreenDirectParentIsHidden = false;
             recursivelyTraverseMutationEffects(root2, finishedWork, lanes);
-            offscreenDirectParentIsHidden = ii;
+            offscreenDirectParentIsHidden = ii2;
             commitReconciliationEffects(finishedWork);
             flags & 512 && (offscreenSubtreeWasHidden || null === current2 || safelyDetachRef(current2, current2.return));
             if (finishedWork.flags & 32) {
@@ -12763,7 +12763,7 @@ var require_react_dom_client_development = __commonJS({
             }
             break;
           case 3:
-            ii = pushNestedEffectDurations();
+            ii2 = pushNestedEffectDurations();
             viewTransitionMutationContext = false;
             tagCaches = null;
             _eventPayloads$ii2 = currentHoistableRoot;
@@ -12782,20 +12782,20 @@ var require_react_dom_client_development = __commonJS({
                 captureCommitPhaseError(finishedWork, finishedWork.return, error);
               }
             needsFormReset && (needsFormReset = false, recursivelyResetForms(finishedWork));
-            root2.effectDuration += popNestedEffectDurations(ii);
+            root2.effectDuration += popNestedEffectDurations(ii2);
             viewTransitionMutationContext = false;
             break;
           case 4:
             flags = offscreenDirectParentIsHidden;
             offscreenDirectParentIsHidden = offscreenSubtreeIsHidden;
             current2 = pushMutationContext();
-            ii = currentHoistableRoot;
+            ii2 = currentHoistableRoot;
             currentHoistableRoot = getHoistableRoot(
               finishedWork.stateNode.containerInfo
             );
             recursivelyTraverseMutationEffects(root2, finishedWork, lanes);
             commitReconciliationEffects(finishedWork);
-            currentHoistableRoot = ii;
+            currentHoistableRoot = ii2;
             viewTransitionMutationContext && inUpdateViewTransition && (rootViewTransitionAffected = true);
             viewTransitionMutationContext = current2;
             offscreenDirectParentIsHidden = flags;
@@ -12818,28 +12818,28 @@ var require_react_dom_client_development = __commonJS({
             flags & 4 && (root2 = finishedWork.updateQueue, null !== root2 && (finishedWork.updateQueue = null, attachSuspenseRetryListeners(finishedWork, root2)));
             break;
           case 22:
-            ii = null !== finishedWork.memoizedState;
+            ii2 = null !== finishedWork.memoizedState;
             _eventPayloads$ii2 = null !== current2 && null !== current2.memoizedState;
             var prevOffscreenSubtreeIsHidden = offscreenSubtreeIsHidden, prevOffscreenSubtreeWasHidden = offscreenSubtreeWasHidden, _prevOffscreenDirectParentIsHidden2 = offscreenDirectParentIsHidden;
-            offscreenSubtreeIsHidden = prevOffscreenSubtreeIsHidden || ii;
-            offscreenDirectParentIsHidden = _prevOffscreenDirectParentIsHidden2 || ii;
+            offscreenSubtreeIsHidden = prevOffscreenSubtreeIsHidden || ii2;
+            offscreenDirectParentIsHidden = _prevOffscreenDirectParentIsHidden2 || ii2;
             offscreenSubtreeWasHidden = prevOffscreenSubtreeWasHidden || _eventPayloads$ii2;
             recursivelyTraverseMutationEffects(root2, finishedWork, lanes);
             offscreenSubtreeWasHidden = prevOffscreenSubtreeWasHidden;
             offscreenDirectParentIsHidden = _prevOffscreenDirectParentIsHidden2;
             offscreenSubtreeIsHidden = prevOffscreenSubtreeIsHidden;
-            _eventPayloads$ii2 && !ii && !prevOffscreenSubtreeIsHidden && !prevOffscreenSubtreeWasHidden && (finishedWork.mode & ProfileMode) !== NoMode && 0 <= componentEffectStartTime && 0 <= componentEffectEndTime && 0.05 < componentEffectEndTime - componentEffectStartTime && logComponentReappeared(
+            _eventPayloads$ii2 && !ii2 && !prevOffscreenSubtreeIsHidden && !prevOffscreenSubtreeWasHidden && (finishedWork.mode & ProfileMode) !== NoMode && 0 <= componentEffectStartTime && 0 <= componentEffectEndTime && 0.05 < componentEffectEndTime - componentEffectStartTime && logComponentReappeared(
               finishedWork,
               componentEffectStartTime,
               componentEffectEndTime
             );
             commitReconciliationEffects(finishedWork);
-            flags & 8192 && (root2 = finishedWork.stateNode, root2._visibility = ii ? root2._visibility & ~OffscreenVisible : root2._visibility | OffscreenVisible, !ii || null === current2 || _eventPayloads$ii2 || offscreenSubtreeIsHidden || offscreenSubtreeWasHidden || (root2 = IncludeHostSingletons, lanes = _eventPayloads$ii2 || offscreenSubtreeWasHidden, current2 = offscreenSubtreeIsHidden, _eventPayloads$ii2 = offscreenSubtreeWasHidden, offscreenSubtreeIsHidden = ii || offscreenSubtreeIsHidden, offscreenSubtreeWasHidden = lanes, recursivelyTraverseDisappearLayoutEffects(finishedWork, root2), (finishedWork.mode & ProfileMode) !== NoMode && 0 <= componentEffectStartTime && 0 <= componentEffectEndTime && 0.05 < componentEffectEndTime - componentEffectStartTime && logComponentTrigger(
+            flags & 8192 && (root2 = finishedWork.stateNode, root2._visibility = ii2 ? root2._visibility & ~OffscreenVisible : root2._visibility | OffscreenVisible, !ii2 || null === current2 || _eventPayloads$ii2 || offscreenSubtreeIsHidden || offscreenSubtreeWasHidden || (root2 = IncludeHostSingletons, lanes = _eventPayloads$ii2 || offscreenSubtreeWasHidden, current2 = offscreenSubtreeIsHidden, _eventPayloads$ii2 = offscreenSubtreeWasHidden, offscreenSubtreeIsHidden = ii2 || offscreenSubtreeIsHidden, offscreenSubtreeWasHidden = lanes, recursivelyTraverseDisappearLayoutEffects(finishedWork, root2), (finishedWork.mode & ProfileMode) !== NoMode && 0 <= componentEffectStartTime && 0 <= componentEffectEndTime && 0.05 < componentEffectEndTime - componentEffectStartTime && logComponentTrigger(
               finishedWork,
               componentEffectStartTime,
               componentEffectEndTime,
               "Disconnect"
-            ), offscreenSubtreeIsHidden = current2, offscreenSubtreeWasHidden = _eventPayloads$ii2), !ii && offscreenDirectParentIsHidden || hideOrUnhideAllChildren(finishedWork, ii));
+            ), offscreenSubtreeIsHidden = current2, offscreenSubtreeWasHidden = _eventPayloads$ii2), !ii2 && offscreenDirectParentIsHidden || hideOrUnhideAllChildren(finishedWork, ii2));
             flags & 4 && (root2 = finishedWork.updateQueue, null !== root2 && (lanes = root2.retryQueue, null !== lanes && (root2.retryQueue = null, attachSuspenseRetryListeners(finishedWork, lanes))));
             break;
           case 19:
@@ -12850,7 +12850,7 @@ var require_react_dom_client_development = __commonJS({
           case 30:
             flags & 512 && (offscreenSubtreeWasHidden || null === current2 || safelyDetachRef(current2, current2.return));
             flags = pushMutationContext();
-            ii = inUpdateViewTransition;
+            ii2 = inUpdateViewTransition;
             _eventPayloads$ii2 = (lanes & 335544064) === lanes;
             prevOffscreenSubtreeIsHidden = finishedWork.memoizedProps;
             inUpdateViewTransition = _eventPayloads$ii2 && "none" !== getViewTransitionClassName(
@@ -12860,7 +12860,7 @@ var require_react_dom_client_development = __commonJS({
             recursivelyTraverseMutationEffects(root2, finishedWork, lanes);
             commitReconciliationEffects(finishedWork);
             _eventPayloads$ii2 && null !== current2 && viewTransitionMutationContext && (finishedWork.flags |= 4);
-            inUpdateViewTransition = ii;
+            inUpdateViewTransition = ii2;
             viewTransitionMutationContext = flags;
             break;
           case 21:
@@ -20214,11 +20214,11 @@ var require_react_dom_client_development = __commonJS({
         ));
       }
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var Scheduler = require_scheduler(), React2 = require_react(), ReactDOM = require_react_dom(), searchTarget = null, searchBoundary = null, assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.element"), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy");
+      var Scheduler = require_scheduler(), React3 = require_react(), ReactDOM = require_react_dom(), searchTarget = null, searchBoundary = null, assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.element"), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy");
       /* @__PURE__ */ Symbol.for("react.scope");
       var REACT_ACTIVITY_TYPE = /* @__PURE__ */ Symbol.for("react.activity"), REACT_LEGACY_HIDDEN_TYPE = /* @__PURE__ */ Symbol.for("react.legacy_hidden");
       /* @__PURE__ */ Symbol.for("react.tracing_marker");
-      var REACT_MEMO_CACHE_SENTINEL = /* @__PURE__ */ Symbol.for("react.memo_cache_sentinel"), REACT_VIEW_TRANSITION_TYPE = /* @__PURE__ */ Symbol.for("react.view_transition"), REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React2.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
+      var REACT_MEMO_CACHE_SENTINEL = /* @__PURE__ */ Symbol.for("react.memo_cache_sentinel"), REACT_VIEW_TRANSITION_TYPE = /* @__PURE__ */ Symbol.for("react.view_transition"), REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React3.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
         pending: false,
         data: null,
         method: null,
@@ -23410,7 +23410,7 @@ var require_react_dom_client_development = __commonJS({
         }
       };
       (function() {
-        var isomorphicReactPackageVersion = React2.version;
+        var isomorphicReactPackageVersion = React3.version;
         if ("19.3.1" !== isomorphicReactPackageVersion)
           throw Error(
             'Incompatible React versions: The "react" and "react-dom" packages must have the exact same version. Instead got:\n  - react:      ' + (isomorphicReactPackageVersion + "\n  - react-dom:  19.3.1\nLearn more: https://react.dev/warnings/version-mismatch")
@@ -23766,18 +23766,18 @@ var require_react_jsx_runtime_development = __commonJS({
       function isValidElement(object) {
         return "object" === typeof object && null !== object && object.$$typeof === REACT_ELEMENT_TYPE;
       }
-      var React2 = require_react(), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = /* @__PURE__ */ Symbol.for("react.activity"), REACT_VIEW_TRANSITION_TYPE = /* @__PURE__ */ Symbol.for("react.view_transition"), REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), ReactSharedInternals = React2.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
+      var React3 = require_react(), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = /* @__PURE__ */ Symbol.for("react.activity"), REACT_VIEW_TRANSITION_TYPE = /* @__PURE__ */ Symbol.for("react.view_transition"), REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), ReactSharedInternals = React3.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
         return null;
       };
-      React2 = {
+      React3 = {
         react_stack_bottom_frame: function(callStackForError) {
           return callStackForError();
         }
       };
       var specialPropKeyWarningShown;
       var didWarnAboutElementRef = {};
-      var unknownOwnerDebugStack = React2.react_stack_bottom_frame.bind(
-        React2,
+      var unknownOwnerDebugStack = React3.react_stack_bottom_frame.bind(
+        React3,
         UnknownOwner
       )();
       var unknownOwnerDebugTask = createTask(getTaskName(UnknownOwner));
@@ -24776,16 +24776,16 @@ function q(a, e) {
 function Ze(a, e, o) {
   const r = Ne(a, e), t = Qe[a][e ? "dark" : "light"], s = a === "mono", i = s ? 0.14 : 1, c = s ? q(r.primary, 0.14) : r.primary, p = s ? q(r.primary, 0.09) : r.primary, b = s ? q(r.secondary, 0.12) : r.secondary, g = s ? J(r.secondary, 0.06) : J(r.secondary, 0.49), n = t.spikes.map(
     (k) => s ? { color1: q(k.color1, i), color2: q(k.color2, i * 0.7) } : k
-  ), l = s ? "12px" : "0.8px", f = s ? "14px" : "2px", W = s ? "12px" : "1.2px", y = s ? "10px" : "0.6px", d = s ? "42px" : "92px", m = s ? "38px" : "72px", H = s ? "40px" : "85px", X = s ? "32px" : "60px", O = s ? "12px" : "1px", $ = s ? "rgba(255, 255, 255, 0.5)" : "rgba(255, 255, 255, 1)", Y = s ? "rgba(255, 255, 255, 0.45)" : "rgba(255, 255, 255, 0.9)", x = s ? "rgba(255, 255, 255, 0.25)" : "rgba(255, 255, 255, 0.5)", w = s ? "rgba(255, 255, 255, 0.15)" : "rgba(255, 255, 255, 0.3)", v = s ? "rgba(255, 255, 255, 0.06)" : "rgba(255, 255, 255, 0.12)", u = s ? "rgba(255, 255, 255, 0.015)" : "rgba(255, 255, 255, 0.03)";
+  ), l = s ? "12px" : "0.8px", f = s ? "14px" : "2px", W2 = s ? "12px" : "1.2px", y = s ? "10px" : "0.6px", d = s ? "42px" : "92px", m = s ? "38px" : "72px", H2 = s ? "40px" : "85px", X2 = s ? "32px" : "60px", O = s ? "12px" : "1px", $ = s ? "rgba(255, 255, 255, 0.5)" : "rgba(255, 255, 255, 1)", Y2 = s ? "rgba(255, 255, 255, 0.45)" : "rgba(255, 255, 255, 0.9)", x = s ? "rgba(255, 255, 255, 0.25)" : "rgba(255, 255, 255, 0.5)", w = s ? "rgba(255, 255, 255, 0.15)" : "rgba(255, 255, 255, 0.3)", v = s ? "rgba(255, 255, 255, 0.06)" : "rgba(255, 255, 255, 0.12)", u = s ? "rgba(255, 255, 255, 0.015)" : "rgba(255, 255, 255, 0.03)";
   if (e)
     return `radial-gradient(ellipse calc(${l} * var(--beam-spike-${o}) * var(--beam-spike-mul, 1)) calc(${d} * var(--beam-h-${o}) * var(--beam-spike-mul, 1)) at 8% calc(100% - 2px), ${c}, ${p} 30%, transparent 88%),
        radial-gradient(ellipse calc(10px * var(--beam-spike2-${o}) * var(--beam-spike-mul, 1)) calc(35px * var(--beam-h-${o}) * var(--beam-spike-mul, 1)) at 22% calc(100% - 4px), ${b}, ${g} 50%, transparent 95%),
        radial-gradient(ellipse calc(${f} * (2 - var(--beam-spike-${o})) * var(--beam-spike-mul, 1)) calc(${m} * var(--beam-h-${o}) * var(--beam-spike-mul, 1)) at 36% calc(100% - 3px), ${n[0].color1}, ${n[0].color2} 40%, transparent 90%),
        radial-gradient(ellipse calc(14px * var(--beam-spike2-${o}) * var(--beam-spike-mul, 1)) calc(28px * var(--beam-h-${o}) * var(--beam-spike-mul, 1)) at 50% calc(100% - 2px), ${n[1].color1}, ${n[1].color2} 55%, transparent 96%),
-       radial-gradient(ellipse calc(${W} * (2 - var(--beam-spike2-${o})) * var(--beam-spike-mul, 1)) calc(${H} * var(--beam-h-${o}) * var(--beam-spike-mul, 1)) at 64% calc(100% - 4px), ${n[2].color1}, ${n[2].color2} 35%, transparent 89%),
+       radial-gradient(ellipse calc(${W2} * (2 - var(--beam-spike2-${o})) * var(--beam-spike-mul, 1)) calc(${H2} * var(--beam-h-${o}) * var(--beam-spike-mul, 1)) at 64% calc(100% - 4px), ${n[2].color1}, ${n[2].color2} 35%, transparent 89%),
        radial-gradient(ellipse calc(7px * var(--beam-spike-${o}) * var(--beam-spike-mul, 1)) calc(45px * var(--beam-h-${o}) * var(--beam-spike-mul, 1)) at 78% calc(100% - 2px), ${n[3].color1}, ${n[3].color2} 48%, transparent 94%),
-       radial-gradient(ellipse calc(${y} * (2 - var(--beam-spike-${o})) * var(--beam-spike-mul, 1)) calc(${X} * var(--beam-h-${o}) * var(--beam-spike-mul, 1)) at 92% calc(100% - 3px), ${n[4].color1}, ${n[4].color2} 42%, transparent 91%),
-       radial-gradient(ellipse calc(21px * var(--beam-spike-${o})) calc(15px * var(--beam-spike2-${o})) at calc(var(--beam-x-${o}) * 100%) calc(100% + 1px), ${$} 0%, ${Y} 20%, ${x} 50%, transparent 100%),
+       radial-gradient(ellipse calc(${y} * (2 - var(--beam-spike-${o})) * var(--beam-spike-mul, 1)) calc(${X2} * var(--beam-h-${o}) * var(--beam-spike-mul, 1)) at 92% calc(100% - 3px), ${n[4].color1}, ${n[4].color2} 42%, transparent 91%),
+       radial-gradient(ellipse calc(21px * var(--beam-spike-${o})) calc(15px * var(--beam-spike2-${o})) at calc(var(--beam-x-${o}) * 100%) calc(100% + 1px), ${$} 0%, ${Y2} 20%, ${x} 50%, transparent 100%),
        radial-gradient(ellipse calc(42px * var(--beam-w-${o})) calc(40px * var(--beam-h-${o})) at calc(var(--beam-x-${o}) * 100%) 100%, ${w} 0%, ${v} 25%, ${u} 55%, transparent 80%)`;
   {
     const k = s ? q(r.primary, 0.11) : J(r.primary, 0.85), z = s ? q(r.secondary, 0.09) : J(r.secondary, 0.7);
@@ -24793,9 +24793,9 @@ function Ze(a, e, o) {
        radial-gradient(ellipse calc(10px * var(--beam-spike2-${o}) * var(--beam-spike-mul, 1)) calc(35px * var(--beam-h-${o}) * var(--beam-spike-mul, 1)) at 22% calc(100% - 4px), ${b}, ${z} 50%, transparent 95%),
        radial-gradient(ellipse calc(${f} * (2 - var(--beam-spike-${o})) * var(--beam-spike-mul, 1)) calc(${m} * var(--beam-h-${o}) * var(--beam-spike-mul, 1)) at 36% calc(100% - 3px), ${n[0].color1}, ${n[0].color2} 40%, transparent 90%),
        radial-gradient(ellipse calc(14px * var(--beam-spike2-${o}) * var(--beam-spike-mul, 1)) calc(28px * var(--beam-h-${o}) * var(--beam-spike-mul, 1)) at 50% calc(100% - 2px), ${n[1].color1}, ${n[1].color2} 55%, transparent 96%),
-       radial-gradient(ellipse calc(${W} * (2 - var(--beam-spike2-${o})) * var(--beam-spike-mul, 1)) calc(${H} * var(--beam-h-${o}) * var(--beam-spike-mul, 1)) at 64% calc(100% - 4px), ${n[2].color1}, ${n[2].color2} 35%, transparent 89%),
+       radial-gradient(ellipse calc(${W2} * (2 - var(--beam-spike2-${o})) * var(--beam-spike-mul, 1)) calc(${H2} * var(--beam-h-${o}) * var(--beam-spike-mul, 1)) at 64% calc(100% - 4px), ${n[2].color1}, ${n[2].color2} 35%, transparent 89%),
        radial-gradient(ellipse calc(7px * var(--beam-spike-${o}) * var(--beam-spike-mul, 1)) calc(45px * var(--beam-h-${o}) * var(--beam-spike-mul, 1)) at 78% calc(100% - 2px), ${n[3].color1}, ${n[3].color2} 48%, transparent 94%),
-       radial-gradient(ellipse calc(${O} * (2 - var(--beam-spike-${o})) * var(--beam-spike-mul, 1)) calc(${X} * var(--beam-h-${o}) * var(--beam-spike-mul, 1)) at 92% calc(100% - 3px), ${n[4].color1}, ${n[4].color2} 42%, transparent 91%),
+       radial-gradient(ellipse calc(${O} * (2 - var(--beam-spike-${o})) * var(--beam-spike-mul, 1)) calc(${X2} * var(--beam-h-${o}) * var(--beam-spike-mul, 1)) at 92% calc(100% - 3px), ${n[4].color1}, ${n[4].color2} 42%, transparent 91%),
        radial-gradient(ellipse calc(50px * var(--beam-w-${o})) calc(32px * var(--beam-h-${o})) at calc(var(--beam-x-${o}) * 100%) calc(100%), rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.18) 30%, rgba(0, 0, 0, 0.03) 60%, transparent 85%)`;
   }
 }
@@ -24865,8 +24865,8 @@ function ao(a, e) {
 }
 function to(a, e, o) {
   const t = G[a].border.map((b, g) => {
-    const { region: n, quad: l } = Fe[g], [f, W] = b.pos.split(" "), [y, d] = Je[g];
-    return fe(b.color, y, d, n, l, f, W, e);
+    const { region: n, quad: l } = Fe[g], [f, W2] = b.pos.split(" "), [y, d] = Je[g];
+    return fe(b.color, y, d, n, l, f, W2, e);
   }), s = o ? "255, 255, 255" : "0, 0, 0", i = o ? 0.18 : 0.08, p = [
     ["0%", "0%", "tl"],
     ["100%", "0%", "tr"],
@@ -25018,14 +25018,14 @@ function co(a) {
     brightness: n,
     saturation: l,
     hueRange: f,
-    theme: W,
+    theme: W2,
     glowSize: y = 1
-  } = a, d = Math.max(0, o - r), m = b === "mono" ? 0.5 : 1, H = s * m, X = i * m, O = c * m, $ = g ? "" : `animation: beam-hue-shift-${e} 12s ease-in-out infinite;`, Y = g ? "" : `
+  } = a, d = Math.max(0, o - r), m = b === "mono" ? 0.5 : 1, H2 = s * m, X2 = i * m, O = c * m, $ = g ? "" : `animation: beam-hue-shift-${e} 12s ease-in-out infinite;`, Y2 = g ? "" : `
 @keyframes beam-hue-shift-${e} {
   0% { filter: hue-rotate(calc(var(--beam-hue-base, 0deg) - ${f}deg)) brightness(${n.toFixed(2)}) saturate(${l.toFixed(2)}); }
   50% { filter: hue-rotate(calc(var(--beam-hue-base, 0deg) + ${f}deg)) brightness(${n.toFixed(2)}) saturate(${l.toFixed(2)}); }
   100% { filter: hue-rotate(calc(var(--beam-hue-base, 0deg) - ${f}deg)) brightness(${n.toFixed(2)}) saturate(${l.toFixed(2)}); }
-}`, x = W === "dark", w = x ? `conic-gradient(
+}`, x = W2 === "dark", w = x ? `conic-gradient(
         from var(--beam-angle-${e}),
         transparent 0%, transparent 54%,
         rgba(255, 255, 255, 0.1) 57%,
@@ -25149,7 +25149,7 @@ function co(a) {
   mask-composite: intersect, exclude;
   pointer-events: none;
   z-index: 2;
-  opacity: calc(var(--beam-opacity-${e}) * ${H.toFixed(2)} * var(--beam-stroke-opacity, 1) * var(--beam-strength, 1));
+  opacity: calc(var(--beam-opacity-${e}) * ${H2.toFixed(2)} * var(--beam-stroke-opacity, 1) * var(--beam-strength, 1));
   ${$}
 }
 
@@ -25168,7 +25168,7 @@ function co(a) {
   mask-composite: add;
   pointer-events: none;
   z-index: 1;
-  opacity: calc(var(--beam-opacity-${e}) * ${X.toFixed(2)} * var(--beam-inner-opacity, 1) * var(--beam-strength, 1));
+  opacity: calc(var(--beam-opacity-${e}) * ${X2.toFixed(2)} * var(--beam-inner-opacity, 1) * var(--beam-strength, 1));
   ${$}
 }
 
@@ -25208,7 +25208,7 @@ function co(a) {
   from { --beam-opacity-${e}: 1; }
   to { --beam-opacity-${e}: 0; }
 }
-${Y}
+${Y2}
 ${N(e)}
 `;
 }
@@ -25227,14 +25227,14 @@ function bo(a) {
     brightness: n,
     saturation: l,
     hueRange: f,
-    theme: W,
+    theme: W2,
     glowSize: y = 1
-  } = a, d = Math.max(0, o - r), m = b === "mono" ? 0.5 : 1, H = s * m, X = i * m, O = c * m, $ = g ? "" : `animation: beam-hue-shift-${e} 12s ease-in-out infinite;`, Y = g ? "" : `
+  } = a, d = Math.max(0, o - r), m = b === "mono" ? 0.5 : 1, H2 = s * m, X2 = i * m, O = c * m, $ = g ? "" : `animation: beam-hue-shift-${e} 12s ease-in-out infinite;`, Y2 = g ? "" : `
 @keyframes beam-hue-shift-${e} {
   0% { filter: hue-rotate(calc(var(--beam-hue-base, 0deg) - ${f}deg)) brightness(${n.toFixed(2)}) saturate(${l.toFixed(2)}); }
   50% { filter: hue-rotate(calc(var(--beam-hue-base, 0deg) + ${f}deg)) brightness(${n.toFixed(2)}) saturate(${l.toFixed(2)}); }
   100% { filter: hue-rotate(calc(var(--beam-hue-base, 0deg) - ${f}deg)) brightness(${n.toFixed(2)}) saturate(${l.toFixed(2)}); }
-}`, x = W === "dark", w = x ? `conic-gradient(
+}`, x = W2 === "dark", w = x ? `conic-gradient(
         from var(--beam-angle-${e}),
         transparent 0%, transparent 54%,
         rgba(255, 255, 255, 0.1) 57%,
@@ -25351,7 +25351,7 @@ function bo(a) {
   mask-composite: intersect, exclude;
   pointer-events: none;
   z-index: 2;
-  opacity: calc(var(--beam-opacity-${e}) * ${H.toFixed(2)} * var(--beam-stroke-opacity, 1) * var(--beam-strength, 1));
+  opacity: calc(var(--beam-opacity-${e}) * ${H2.toFixed(2)} * var(--beam-stroke-opacity, 1) * var(--beam-strength, 1));
   ${$}
 }
 
@@ -25389,7 +25389,7 @@ function bo(a) {
   mask-composite: intersect, add;
   pointer-events: none;
   z-index: 1;
-  opacity: calc(var(--beam-opacity-${e}) * ${X.toFixed(2)} * var(--beam-inner-opacity, 1) * var(--beam-strength, 1));
+  opacity: calc(var(--beam-opacity-${e}) * ${X2.toFixed(2)} * var(--beam-inner-opacity, 1) * var(--beam-strength, 1));
   clip-path: inset(0 round ${o}px);
   ${$}
 }
@@ -25430,7 +25430,7 @@ function bo(a) {
   from { --beam-opacity-${e}: 1; }
   to { --beam-opacity-${e}: 0; }
 }
-${Y}
+${Y2}
 ${N(e)}
 `;
 }
@@ -25449,8 +25449,8 @@ function po(a) {
     saturation: n,
     hueRange: l,
     theme: f,
-    glowSize: W = 1
-  } = a, y = f === "dark", d = p === "mono" ? 0.5 : 1, m = (s * d).toFixed(2), H = (i * d).toFixed(2), X = (c * d).toFixed(2), { op: O } = ge("pulse-inner", f, t), $ = R(8, W), Y = g.toFixed(2), x = n.toFixed(2), w = b ? `filter: brightness(${Y}) saturate(${x});` : `filter: hue-rotate(calc(var(--beam-hue-base, 0deg) + var(--beam-hue-${e}))) brightness(${Y}) saturate(${x});`, v = b ? `filter: blur(${$}px) brightness(${Y}) saturate(${x});` : `filter: blur(${$}px) hue-rotate(calc(var(--beam-hue-base, 0deg) + var(--beam-hue-${e}))) brightness(${Y}) saturate(${x});`, u = ao(p, e), k = to(p, e, y), z = Re(eo, p, 1 - O * 0.5);
+    glowSize: W2 = 1
+  } = a, y = f === "dark", d = p === "mono" ? 0.5 : 1, m = (s * d).toFixed(2), H2 = (i * d).toFixed(2), X2 = (c * d).toFixed(2), { op: O } = ge("pulse-inner", f, t), $ = R(8, W2), Y2 = g.toFixed(2), x = n.toFixed(2), w = b ? `filter: brightness(${Y2}) saturate(${x});` : `filter: hue-rotate(calc(var(--beam-hue-base, 0deg) + var(--beam-hue-${e}))) brightness(${Y2}) saturate(${x});`, v = b ? `filter: blur(${$}px) brightness(${Y2}) saturate(${x});` : `filter: blur(${$}px) hue-rotate(calc(var(--beam-hue-base, 0deg) + var(--beam-hue-${e}))) brightness(${Y2}) saturate(${x});`, u = ao(p, e), k = to(p, e, y), z = Re(eo, p, 1 - O * 0.5);
   return `
 ${Me(e)}
 
@@ -25508,7 +25508,7 @@ ${ee(e, "beam-fade-out", 0.5)}
   pointer-events: none;
   z-index: 1;
   will-change: opacity, filter;
-  opacity: calc(var(--beam-opacity-${e}) * ${H} * var(--beam-inner-opacity, 1) * var(--beam-strength, 1));
+  opacity: calc(var(--beam-opacity-${e}) * ${H2} * var(--beam-inner-opacity, 1) * var(--beam-strength, 1));
   ${w}
 }
 
@@ -25533,7 +25533,7 @@ ${ee(e, "beam-fade-out", 0.5)}
 [data-beam="${e}"][data-active] [data-beam-bloom],
 [data-beam="${e}"][data-fading] [data-beam-bloom] {
   display: block;
-  opacity: calc(var(--beam-opacity-${e}) * ${X} * var(--beam-bloom-opacity, 1) * var(--beam-strength, 1));
+  opacity: calc(var(--beam-opacity-${e}) * ${X2} * var(--beam-bloom-opacity, 1) * var(--beam-strength, 1));
   ${v}
 }
 
@@ -25570,9 +25570,9 @@ function lo(a) {
     hueRange: n,
     theme: l,
     hairlineOpacity: f = 0,
-    glowSize: W = 1
-  } = a, y = l === "dark", d = c === "mono" ? 0.5 : 1, m = (t * d).toFixed(2), H = (s * d).toFixed(2), X = (i * d).toFixed(2), O = y ? "70, 70, 70" : "0, 0, 0", $ = f.toFixed(2), Y = `linear-gradient(rgba(${O}, ${$}), rgba(${O}, ${$}))`, { op: x } = ge("pulse-outside", l, r), w = 0.95, v = 0.9, u = R(y ? 3 : 6, W), k = R(y ? 22.5 : 15, W), z = b.toFixed(2), C = g.toFixed(2), j = p ? `filter: brightness(${z}) saturate(${C});` : `filter: hue-rotate(calc(var(--beam-hue-base, 0deg) + var(--beam-hue-${e}))) brightness(${z}) saturate(${C});`, I = `brightness(var(--beam-glow-brightness, ${z})) saturate(var(--beam-glow-saturate, ${C}))`, re = p ? `filter: blur(var(--beam-core-blur, ${u}px)) ${I};` : `filter: blur(var(--beam-core-blur, ${u}px)) hue-rotate(calc(var(--beam-hue-base, 0deg) + var(--beam-hue-${e}))) ${I};`, ae = p ? `filter: blur(var(--beam-bloom-blur, ${k}px)) ${I};` : `filter: blur(var(--beam-bloom-blur, ${k}px)) hue-rotate(calc(var(--beam-hue-base, 0deg) + var(--beam-hue-${e}))) ${I};`, T = we(Ye, c, e), V = we(Ye, c, e), te = Re(oo, c, 1 - x * 0.5), M = f > 0 ? `${T},
-    ${Y}` : T;
+    glowSize: W2 = 1
+  } = a, y = l === "dark", d = c === "mono" ? 0.5 : 1, m = (t * d).toFixed(2), H2 = (s * d).toFixed(2), X2 = (i * d).toFixed(2), O = y ? "70, 70, 70" : "0, 0, 0", $ = f.toFixed(2), Y2 = `linear-gradient(rgba(${O}, ${$}), rgba(${O}, ${$}))`, { op: x } = ge("pulse-outside", l, r), w = 0.95, v = 0.9, u = R(y ? 3 : 6, W2), k = R(y ? 22.5 : 15, W2), z = b.toFixed(2), C = g.toFixed(2), j = p ? `filter: brightness(${z}) saturate(${C});` : `filter: hue-rotate(calc(var(--beam-hue-base, 0deg) + var(--beam-hue-${e}))) brightness(${z}) saturate(${C});`, I2 = `brightness(var(--beam-glow-brightness, ${z})) saturate(var(--beam-glow-saturate, ${C}))`, re2 = p ? `filter: blur(var(--beam-core-blur, ${u}px)) ${I2};` : `filter: blur(var(--beam-core-blur, ${u}px)) hue-rotate(calc(var(--beam-hue-base, 0deg) + var(--beam-hue-${e}))) ${I2};`, ae2 = p ? `filter: blur(var(--beam-bloom-blur, ${k}px)) ${I2};` : `filter: blur(var(--beam-bloom-blur, ${k}px)) hue-rotate(calc(var(--beam-hue-base, 0deg) + var(--beam-hue-${e}))) ${I2};`, T = we(Ye, c, e), V2 = we(Ye, c, e), te2 = Re(oo, c, 1 - x * 0.5), M = f > 0 ? `${T},
+    ${Y2}` : T;
   return `
 ${Me(e)}
 
@@ -25600,7 +25600,7 @@ ${f > 0 ? `
   border-radius: ${o}px;
   padding: 1px;
   clip-path: inset(0 round ${o}px);
-  background: ${Y};
+  background: ${Y2};
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -25636,12 +25636,12 @@ ${f > 0 ? `
   inset: -10px;
   z-index: -1;
   border-radius: ${o + 10}px;
-  background: ${V};
+  background: ${V2};
   transform: scale(${w}, ${v});
   pointer-events: none;
   will-change: opacity, filter;
-  opacity: calc(var(--beam-opacity-${e}) * ${H} * var(--beam-inner-opacity, 1) * var(--beam-strength, 1));
-  ${re}
+  opacity: calc(var(--beam-opacity-${e}) * ${H2} * var(--beam-inner-opacity, 1) * var(--beam-strength, 1));
+  ${re2}
 }
 
 [data-beam="${e}"] [data-beam-bloom] {
@@ -25650,7 +25650,7 @@ ${f > 0 ? `
   inset: -30px;
   z-index: -1;
   border-radius: ${o + 30}px;
-  background: ${te};
+  background: ${te2};
   transform: scale(${w}, ${v});
   pointer-events: none;
   will-change: transform;
@@ -25660,8 +25660,8 @@ ${f > 0 ? `
 [data-beam="${e}"][data-active] [data-beam-bloom],
 [data-beam="${e}"][data-fading] [data-beam-bloom] {
   display: block;
-  opacity: calc(var(--beam-opacity-${e}) * ${X} * var(--beam-bloom-opacity, 1) * var(--beam-strength, 1));
-  ${ae}
+  opacity: calc(var(--beam-opacity-${e}) * ${X2} * var(--beam-bloom-opacity, 1) * var(--beam-strength, 1));
+  ${ae2}
 }
 
 @keyframes beam-fade-in-${e} { to { --beam-opacity-${e}: 1; } }
@@ -25697,9 +25697,9 @@ function fo(a) {
     brightness: n,
     saturation: l,
     hueRange: f,
-    theme: W,
+    theme: W2,
     glowSize: y = 1
-  } = a, d = Math.max(0, o - r), m = W === "dark", H = s, X = i, O = c, $ = g ? "" : `animation: beam-hue-shift-${e} 12s ease-in-out infinite;`, Y = g ? "" : `animation: beam-hue-shift-bloom-${e} 8s ease-in-out infinite;`, x = g ? "" : `
+  } = a, d = Math.max(0, o - r), m = W2 === "dark", H2 = s, X2 = i, O = c, $ = g ? "" : `animation: beam-hue-shift-${e} 12s ease-in-out infinite;`, Y2 = g ? "" : `animation: beam-hue-shift-bloom-${e} 8s ease-in-out infinite;`, x = g ? "" : `
 @keyframes beam-hue-shift-${e} {
   0% { filter: hue-rotate(calc(var(--beam-hue-base, 0deg) - ${f}deg)) brightness(${n.toFixed(2)}) saturate(${l.toFixed(2)}); }
   50% { filter: hue-rotate(calc(var(--beam-hue-base, 0deg) + ${f}deg)) brightness(${n.toFixed(2)}) saturate(${l.toFixed(2)}); }
@@ -25817,7 +25817,7 @@ function fo(a) {
   mask-composite: intersect, exclude;
   pointer-events: none;
   z-index: 2;
-  opacity: calc(var(--beam-opacity-${e}) * var(--beam-edge-${e}) * ${H.toFixed(2)} * var(--beam-stroke-opacity, 1) * var(--beam-strength, 1));
+  opacity: calc(var(--beam-opacity-${e}) * var(--beam-edge-${e}) * ${H2.toFixed(2)} * var(--beam-stroke-opacity, 1) * var(--beam-strength, 1));
   ${$}
 }
 
@@ -25847,7 +25847,7 @@ function fo(a) {
   mask-composite: intersect, add;
   pointer-events: none;
   z-index: 1;
-  opacity: calc(var(--beam-opacity-${e}) * var(--beam-edge-${e}) * ${X.toFixed(2)} * var(--beam-inner-opacity, 1) * var(--beam-strength, 1));
+  opacity: calc(var(--beam-opacity-${e}) * var(--beam-edge-${e}) * ${X2.toFixed(2)} * var(--beam-inner-opacity, 1) * var(--beam-strength, 1));
   clip-path: inset(0 round ${o}px);
   ${$}
 }
@@ -25880,7 +25880,7 @@ function fo(a) {
 [data-beam="${e}"][data-fading] [data-beam-bloom] {
   display: block;
   opacity: calc(var(--beam-opacity-${e}) * var(--beam-edge-${e}) * ${O.toFixed(2)} * var(--beam-bloom-opacity, 1) * var(--beam-strength, 1));
-  ${Y}
+  ${Y2}
 }
 
 @keyframes beam-travel-${e} {
@@ -26007,15 +26007,15 @@ var Wo = (0, import_react.forwardRef)(
     hueRange: n = 30,
     glowSize: l = 1,
     strength: f = 1,
-    className: W,
+    className: W2,
     style: y,
     css: d,
     onActivate: m,
-    onDeactivate: H,
-    onAnimationEnd: X,
+    onDeactivate: H2,
+    onAnimationEnd: X2,
     ...O
   }, $) {
-    const x = (0, import_react.useId)().replace(/:/g, "-"), w = uo(), v = (0, import_react.useRef)(null), [u, k] = (0, import_react.useState)(c), [z, C] = (0, import_react.useState)(false), [j, I] = (0, import_react.useState)(true), [re, ae] = (0, import_react.useState)(null), [T, V] = (0, import_react.useState)({ x: 1, y: 1 });
+    const x = (0, import_react.useId)().replace(/:/g, "-"), w = uo(), v = (0, import_react.useRef)(null), [u, k] = (0, import_react.useState)(c), [z, C] = (0, import_react.useState)(false), [j, I2] = (0, import_react.useState)(true), [re2, ae2] = (0, import_react.useState)(null), [T, V2] = (0, import_react.useState)({ x: 1, y: 1 });
     (0, import_react.useEffect)(() => {
       if (p != null) return;
       const h = v.current;
@@ -26023,8 +26023,8 @@ var Wo = (0, import_react.forwardRef)(
       const S = () => {
         const B = h.firstElementChild;
         if (!B) return;
-        const ce = getComputedStyle(B), P = parseFloat(ce.borderTopLeftRadius);
-        !isNaN(P) && P > 0 && ae(P);
+        const ce2 = getComputedStyle(B), P = parseFloat(ce2.borderTopLeftRadius);
+        !isNaN(P) && P > 0 && ae2(P);
       };
       S();
       const L = new MutationObserver(S);
@@ -26036,7 +26036,7 @@ var Wo = (0, import_react.forwardRef)(
       if (!h || typeof IntersectionObserver > "u") return;
       const S = new IntersectionObserver(
         (L) => {
-          for (const B of L) I(B.isIntersecting);
+          for (const B of L) I2(B.isIntersecting);
         },
         // Start animating slightly before the element scrolls into view.
         { rootMargin: "256px" }
@@ -26044,36 +26044,36 @@ var Wo = (0, import_react.forwardRef)(
       return S.observe(h), () => S.disconnect();
     }, []), (0, import_react.useEffect)(() => {
       if (o !== "pulse-outside") {
-        V({ x: 1, y: 1 });
+        V2({ x: 1, y: 1 });
         return;
       }
       const h = v.current;
       if (!h) return;
-      const S = 350, L = 140, B = 0.35, ce = 4, P = (Q) => Math.max(B, Math.min(ce, Q)), ze = () => {
+      const S = 350, L = 140, B = 0.35, ce2 = 4, P = (Q) => Math.max(B, Math.min(ce2, Q)), ze2 = () => {
         const Q = h.firstElementChild;
         if (!Q) return;
-        const Z = Q.getBoundingClientRect();
-        if (!Z.width || !Z.height) return;
-        const ye = +P(Z.width / S).toFixed(3), ke = +P(Z.height / L).toFixed(3);
-        V((be) => be.x === ye && be.y === ke ? be : { x: ye, y: ke });
+        const Z2 = Q.getBoundingClientRect();
+        if (!Z2.width || !Z2.height) return;
+        const ye2 = +P(Z2.width / S).toFixed(3), ke2 = +P(Z2.height / L).toFixed(3);
+        V2((be2) => be2.x === ye2 && be2.y === ke2 ? be2 : { x: ye2, y: ke2 });
       };
-      if (ze(), typeof ResizeObserver > "u") return;
-      const ue = h.firstElementChild;
-      if (!ue) return;
-      const he = new ResizeObserver(ze);
-      return he.observe(ue), () => he.disconnect();
+      if (ze2(), typeof ResizeObserver > "u") return;
+      const ue2 = h.firstElementChild;
+      if (!ue2) return;
+      const he2 = new ResizeObserver(ze2);
+      return he2.observe(ue2), () => he2.disconnect();
     }, [o, e]);
-    const te = (0, import_react.useCallback)(
+    const te2 = (0, import_react.useCallback)(
       (h) => {
         const S = h.animationName;
-        S.includes("fade-out") ? (k(false), C(false), H == null || H()) : S.includes("fade-in") && (m == null || m()), X == null || X(h);
+        S.includes("fade-out") ? (k(false), C(false), H2 == null || H2()) : S.includes("fade-in") && (m == null || m()), X2 == null || X2(h);
       },
-      [m, H, X]
-    ), M = ho(t, w), F = pe[o][M], se = Ee[o], ie = o === "pulse-inner" || o === "pulse-outside", de = p ?? re ?? se.borderRadius, D = i ?? (o === "line" ? 3.1 : ie ? 2.3 : 1.96), me = g ?? F.saturation, xe = b ?? F.brightness ?? 1.3, U = o === "line" ? Math.min(n, 13) : n, K = r === "mono" ? true : s, $e = (0, import_react.useMemo)(
+      [m, H2, X2]
+    ), M = ho(t, w), F = pe[o][M], se2 = Ee[o], ie2 = o === "pulse-inner" || o === "pulse-outside", de2 = p ?? re2 ?? se2.borderRadius, D = i ?? (o === "line" ? 3.1 : ie2 ? 2.3 : 1.96), me2 = g ?? F.saturation, xe2 = b ?? F.brightness ?? 1.3, U2 = o === "line" ? Math.min(n, 13) : n, K2 = r === "mono" ? true : s, $e2 = (0, import_react.useMemo)(
       () => no({
         id: x,
-        borderRadius: de,
-        borderWidth: se.borderWidth,
+        borderRadius: de2,
+        borderWidth: se2.borderWidth,
         duration: D,
         strokeOpacity: F.strokeOpacity,
         innerOpacity: F.innerOpacity,
@@ -26081,18 +26081,18 @@ var Wo = (0, import_react.forwardRef)(
         innerShadow: F.innerShadow,
         size: o,
         colorVariant: r,
-        staticColors: K,
-        brightness: xe,
-        saturation: me,
-        hueRange: U,
+        staticColors: K2,
+        brightness: xe2,
+        saturation: me2,
+        hueRange: U2,
         theme: M,
         hairlineOpacity: F.hairlineOpacity,
         glowSize: l
       }),
       [
         x,
-        de,
-        se.borderWidth,
+        de2,
+        se2.borderWidth,
         D,
         F.strokeOpacity,
         F.innerOpacity,
@@ -26101,49 +26101,49 @@ var Wo = (0, import_react.forwardRef)(
         F.hairlineOpacity,
         o,
         r,
-        K,
-        xe,
-        me,
-        U,
+        K2,
+        xe2,
+        me2,
+        U2,
         l,
         M
       ]
-    ), ne = (0, import_react.useMemo)(
-      () => ie ? io(o, M, D, U, K, x) : null,
-      [ie, o, M, D, U, K, x]
+    ), ne2 = (0, import_react.useMemo)(
+      () => ie2 ? io(o, M, D, U2, K2, x) : null,
+      [ie2, o, M, D, U2, K2, x]
     );
     (0, import_react.useEffect)(() => {
       var S;
-      if (!ne || !(u || z) || !j) return;
+      if (!ne2 || !(u || z) || !j) return;
       const h = v.current;
       if (h && !(typeof window < "u" && ((S = window.matchMedia) != null && S.call(window, "(prefers-reduced-motion: reduce)").matches)))
-        return zo(h, ne);
-    }, [ne, u, z, j]);
-    const Ge = (0, import_react.useCallback)(
+        return zo(h, ne2);
+    }, [ne2, u, z, j]);
+    const Ge2 = (0, import_react.useCallback)(
       (h) => {
         v.current = h, typeof $ == "function" ? $(h) : $ && ($.current = h);
       },
       [$]
-    ), Ce = {
+    ), Ce2 = {
       ...y ?? {},
       "--beam-strength": Math.max(0, Math.min(1, f)),
       ...o === "pulse-outside" ? { "--pulse-glow-sx": T.x, "--pulse-glow-sy": T.y } : {}
     };
     return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("style", { children: d ? `${$e}
-${d.split("{id}").join(x)}` : $e }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("style", { children: d ? `${$e2}
+${d.split("{id}").join(x)}` : $e2 }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
         "div",
         {
           ...O,
-          ref: Ge,
+          ref: Ge2,
           "data-beam": x,
           "data-active": u && !z ? "" : void 0,
           "data-fading": z ? "" : void 0,
           "data-paused": u && !z && !j ? "" : void 0,
-          className: W,
-          style: Ce,
-          onAnimationEnd: te,
+          className: W2,
+          style: Ce2,
+          onAnimationEnd: te2,
           children: [
             e,
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { "data-beam-bloom": true })
@@ -26343,8 +26343,3110 @@ function DomBorderBeam({
   );
 }
 
-// src/client/borderBeamMounts.tsx
+// src/client/components/ValidationTransitionProvider.tsx
+var import_react4 = __toESM(require_react(), 1);
+
+// node_modules/distortion-waves/dist/index.es.js
 var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
+var import_react3 = __toESM(require_react(), 1);
+var ct = {
+  colorful: {
+    colors: [[255, 201, 21], [126, 196, 255], [180, 40, 230], [235, 100, 160], [255, 176, 122], [154, 160, 255], [127, 217, 238]],
+    ahead: [255, 122, 182],
+    behind: [90, 190, 255]
+  },
+  green: {
+    colors: [[53, 186, 0], [140, 235, 90], [0, 196, 110], [190, 250, 130], [40, 160, 60], [110, 225, 160], [90, 210, 40]],
+    ahead: [196, 255, 120],
+    behind: [0, 150, 70]
+  },
+  ocean: {
+    colors: [[40, 120, 255], [90, 200, 255], [20, 80, 200], [120, 230, 240], [60, 150, 255], [150, 180, 255], [0, 180, 220]],
+    ahead: [150, 230, 255],
+    behind: [30, 70, 220]
+  },
+  sunset: {
+    colors: [[255, 140, 60], [255, 90, 120], [255, 200, 80], [240, 70, 90], [255, 170, 120], [220, 90, 200], [255, 120, 80]],
+    ahead: [255, 220, 120],
+    behind: [200, 60, 160]
+  },
+  mono: {
+    colors: [[240, 240, 245], [200, 205, 215], [255, 255, 255], [170, 175, 190], [225, 228, 235], [190, 195, 205], [245, 245, 250]],
+    ahead: [255, 255, 255],
+    behind: [160, 165, 180]
+  }
+};
+var nt = (s, t, e) => [s[0] + (t[0] - s[0]) * e, s[1] + (t[1] - s[1]) * e, s[2] + (t[2] - s[2]) * e];
+function ge2(s) {
+  return {
+    colors: [s, nt(s, [255, 255, 255], 0.25), s, nt(s, [0, 0, 0], 0.15)],
+    ahead: nt(s, [255, 255, 255], 0.45),
+    behind: nt(s, [0, 0, 0], 0.3)
+  };
+}
+function ve2(s) {
+  const t = parseInt(s.replace("#", ""), 16);
+  return [t >> 16 & 255, t >> 8 & 255, t & 255];
+}
+function Ct(s) {
+  const t = {
+    type: s,
+    anticipation: 0.5,
+    travel: 2.28,
+    launchGap: 0,
+    linger: -0.35,
+    rimFade: 3.03,
+    returnSpeed: 1.45,
+    pull: 24,
+    inhale: 56,
+    gatherGlow: 0.33,
+    gatherDots: 1,
+    amplitude: 34,
+    lensWidth: 150,
+    aberration: 0.78,
+    swell: 22,
+    blur: 18,
+    blurAhead: 90,
+    blurBehind: 240,
+    lead: 130,
+    tail: 300,
+    strength: 0.92,
+    rimWidth: 14,
+    rimUnevenness: 1,
+    rimStrength: 0.82,
+    rimSoftness: 343,
+    cornerRadius: 62,
+    rimPulse: 0.6,
+    hairlineWidth: 1.5,
+    hairlineOpacity: 0.9,
+    hairlineWhite: 0.95,
+    hairlineLinger: 0.47,
+    hairlineFade: 3,
+    orientation: 0.5,
+    particleCount: 64,
+    particleSize: 1.8,
+    particleReach: 150,
+    particleFlight: 30,
+    particleGap: 24,
+    particleLife: 2.19,
+    particleSpread: 1,
+    palette: ct.colorful
+  };
+  return s !== "center" ? t : {
+    ...t,
+    anticipation: 0.25,
+    travel: 3.43,
+    rimFade: 2.51,
+    hairlineLinger: 0.96,
+    strength: 0.6,
+    rimStrength: 0.6,
+    aberration: 0,
+    gatherGlow: 0,
+    gatherDots: 0,
+    particleCount: 89,
+    particleLife: 3.93,
+    particleSpread: 0.64,
+    palette: ct.green,
+    cornerRadius: 48,
+    pull: 14.4,
+    inhale: 33.6,
+    amplitude: 20.4,
+    lensWidth: 90,
+    swell: 13.2,
+    blur: 10.8,
+    blurAhead: 54,
+    blurBehind: 144,
+    lead: 78,
+    tail: 180,
+    rimSoftness: 205.8,
+    particleReach: 90,
+    particleFlight: 18,
+    particleGap: 11
+  };
+}
+function tt(s) {
+  return s.anticipation + Math.max(s.travel * 0.6, s.linger + s.rimFade, s.linger + s.hairlineLinger + s.hairlineFade, s.particleLife);
+}
+function ut(s, t, e, i) {
+  const n = (o, a, l) => {
+    const r = 1 - o;
+    return 3 * r * r * o * a + 3 * r * o * o * l + o * o * o;
+  };
+  return (o) => {
+    if (o <= 0) return 0;
+    if (o >= 1) return 1;
+    let a = 0, l = 1;
+    for (let r = 0; r < 24; r++) {
+      const c = (a + l) / 2;
+      n(c, s, e) < o ? a = c : l = c;
+    }
+    return n((a + l) / 2, t, i);
+  };
+}
+var Zt = ut(0.22, 1, 0.36, 1);
+var J2 = [0.22, 1, 0.36, 1];
+var _t = Zt;
+function we2(s) {
+  const t = s.easeX1 ?? 0.22, e = s.easeY1 ?? 1, i = s.easeX2 ?? 0.36, n = s.easeY2 ?? 1;
+  return t === 0.22 && e === 1 && i === 0.36 && n === 1 ? Zt : ((t !== J2[0] || e !== J2[1] || i !== J2[2] || n !== J2[3]) && (J2 = [t, e, i, n], _t = ut(Math.min(Math.max(t, 0), 1), e, Math.min(Math.max(i, 0), 1), n)), _t);
+}
+var $t = ut(0.42, 0, 0.58, 1);
+var I = (s, t, e) => {
+  const i = Math.min(Math.max((e - s) / (t - s), 0), 1);
+  return i * i * (3 - 2 * i);
+};
+function yt() {
+  return {
+    ox: 0,
+    oy: 0,
+    tilt: 0,
+    spine: 0,
+    radius: 0,
+    moved: 0,
+    squash: 1,
+    time: 0,
+    energy: 0,
+    swell: 0,
+    width: 0,
+    height: 0,
+    gravity: 0,
+    glow: 0,
+    clearRadius: 0,
+    hairClearRadius: 0,
+    rim: 0,
+    sparkle: 0,
+    flying: 0,
+    launched: false,
+    hasCleared: false,
+    ring: false,
+    sideways: false,
+    hold: 0
+  };
+}
+var Qt = 60;
+var be = 1.4;
+var ye = 0.22;
+var xe = 0.5;
+var Re2 = 100;
+var Ee2 = 0.45;
+var Ae2 = 0.2;
+var Se2 = 0.55;
+function dt(s, t, e, i, n, o, a) {
+  const l = tt(n), r = Math.min(Math.max(s, 0), 1) * l, c = r - n.anticipation, u = I(0, Math.max(n.anticipation, 1e-3), r), h = Math.min(Math.max(c / n.travel, 0), 1), f = we2(n)(h), w = n.type === "center", x = n.type === "horizontal", d = w ? 1 : be, v = t.x + t.w / 2, g = t.y + t.h / 2, A2 = Math.min(t.w, t.h) / 2, b = x ? t.h : t.w, m = w ? 0 : Math.max(0, b / 2 - A2), y = x ? Math.PI / 2 : 0, C = Math.cos(y), _2 = Math.sin(y);
+  let F = 0;
+  if (!w && o) {
+    const q2 = x ? o.y - g : o.x - v;
+    F = Math.min(Math.max(q2 / Math.max(b / 2, 1), -1), 1);
+  }
+  const k = F * b / 2 * n.orientation, L = F * n.orientation * Ee2, z = y + L, B = I(0, 0.45, f), S = Math.cos(z), M = Math.sin(z);
+  let O = 0;
+  for (let q2 = 0; q2 < 4; q2++) {
+    const Q = (q2 & 1 ? e : 0) - v - k * C, Lt = (q2 & 2 ? i : 0) - g - k * _2;
+    O = Math.max(O, Math.hypot((S * Q + M * Lt) * d, -M * Q + S * Lt));
+  }
+  const N2 = O + (n.swell + Qt) * d, p = 1 - I(Ae2, Se2, h), R2 = A2 + Math.max(n.launchGap, 0), T = c < 0 ? R2 + n.inhale * (1 - u) : R2 + (N2 + Re2 - R2) * f, $ = Math.min(xe * Math.max(n.gatherGlow, 0), 1), P = A2 - n.rimSoftness, D = O + (n.rimSoftness + n.swell) * d, E2 = a ?? yt(), j = I(0, 0.1, f);
+  return E2.ox = v + k * j * C, E2.oy = g + k * j * _2, E2.tilt = y + L * j, E2.spine = m * (1 - B), E2.radius = T, E2.moved = f, E2.squash = 1 + (d - 1) * I(0, 0.5, f), E2.time = r, E2.energy = I(0, 0.05, h) * p, E2.swell = n.swell * I(0, 0.3, f), E2.width = e, E2.height = i, E2.gravity = n.pull * u * (1 - I(0, ye, c)), E2.glow = c < 0 ? $ * u : ($ + (1 - $) * I(0, 0.07, h)) * p, E2.clearRadius = P + (D - P) * $t((c - n.linger) / Math.max(n.rimFade, 0.01)), E2.hairClearRadius = P + (D - P) * $t((c - n.linger - n.hairlineLinger) / Math.max(n.hairlineFade, 0.01)), E2.rim = n.rimStrength * I(0, 0.1, h) * (1 - I(0.9, 1, r / l)), E2.sparkle = I(0, Math.max(n.anticipation, 1e-3) * 0.35, r), E2.flying = Math.max(c, 0), E2.launched = c > 0, E2.hasCleared = T > N2, E2.ring = w, E2.sideways = x, E2.hold = w ? A2 : 0, E2;
+}
+var Y = 7;
+var Te2 = new Float32Array(Y * 3);
+var mt = (s, t, e) => {
+  const i = Math.sin(s * t + e) * 43758.5453;
+  return i - Math.floor(i);
+};
+function Dt(s, t, e, i, n) {
+  const o = Math.max(t / 2 - i, 0), a = Math.max(e / 2 - i, 0), l = 4 * (o + a + 0.5 * Math.PI * i), r = Te2;
+  for (let c = 0; c < Y; c++) {
+    const u = mt(c, 12.9898, 1.3), h = mt(c, 78.233, 4.1), f = mt(c, 39.425, 2.7), w = l * (c + 0.35 * u) / Y + s * (-22 + 44 * h) * (1 + 2 * n), x = l / Y * (0.2 + 0.25 * f), d = (0.25 + 0.3 * n) * Math.sin(s * (1.1 + 1.2 * u) * (1 + n) + c * 2.4);
+    r[c * 3] = w, r[c * 3 + 1] = x, r[c * 3 + 2] = (0.2 + 2.6 * h) * (1 + d);
+  }
+  return r;
+}
+var ke = 0.22;
+var Me2 = 0.3;
+var rt = (s, t, e) => {
+  const i = Math.sin(s * 12.9898 + t * 78.233 + e * 37.719) * 43758.5453;
+  return i - Math.floor(i);
+};
+function Fe2(s) {
+  const t = [];
+  for (let e = 0; e < Math.round(s.particleCount); e++) {
+    const i = e + 1, n = (a) => i * a % 1, o = n(0.5497004779);
+    t.push({
+      index: i,
+      column: (n(0.7548776662) * 2 - 1) * 0.92,
+      heading: n(0.7548776662) * 2 * Math.PI,
+      pace: 0.35 + 0.72 * Math.sqrt(n(0.8191725134)),
+      drift: 15 + 50 * n(0.6710436067),
+      sway: 3 + 11 * n(0.4142135624),
+      swayRate: 2.5 + 3.5 * n(0.7320508076),
+      twinkleRate: 8 + 12 * n(0.2360679775),
+      phase: n(0.6180339887) * 2 * Math.PI,
+      life: s.particleLife * (0.4 + 0.6 * n(0.6457513111)),
+      size: s.particleSize * (0.55 + 0.45 * o * o),
+      brightness: 0.3 + 0.7 * n(0.6055512755),
+      hop: 0.16 + 0.14 * n(0.1231056256),
+      hopOffset: n(0.472135955)
+    });
+  }
+  return t;
+}
+function Le2(s, t, e, i, n = { x: 0, y: 0, a: 0 }) {
+  const o = 0.5 + 0.5 * Math.sin(t.time * s.twinkleRate + s.phase), a = s.brightness * (0.7 + 0.3 * o), l = Math.min(Math.max(i.particleSpread, 0), 1), r = e.x + e.w / 2, c = e.y + e.h / 2;
+  if (!t.launched) {
+    const b = t.time / s.hop + s.hopOffset, m = Math.floor(b), y = b - m, C = I(0, 0.25, y) * (1 - I(0.55, 1, y)), _2 = 1 - I(i.anticipation * 0.75, i.anticipation, t.time), F = t.sparkle * C * _2 * a * i.gatherDots;
+    if (t.ring) {
+      const E2 = rt(s.index, m, 1) * 2 * Math.PI, j = Math.min(e.w, e.h) / 2 + i.particleGap + i.particleFlight, Q = j + Math.max(i.particleReach - j, 0) * rt(s.index, m, 2) - i.particleFlight * y * y;
+      return n.x = r + Math.cos(E2) * Q, n.y = c + Math.sin(E2) * Q, n.a = F, n;
+    }
+    const k = (t.sideways ? e.h : e.w) / 2, L = (t.sideways ? e.w : e.h) / 2, z = (rt(s.index, m, 1) * 2 - 1) * (k + 24), B = i.particleGap + i.particleFlight, S = B + Math.max(i.particleReach - B, 0) * rt(s.index, m, 2), M = Math.min(e.w, e.h) / 2, O = L + S, N2 = Math.min(Math.max(z, -k + M), k - M), p = t.sideways ? r + O : r + z, R2 = t.sideways ? c + z : c - O, T = (t.sideways ? r + L : r + N2) - p, $ = (t.sideways ? c + N2 : c - L) - R2, P = Math.max(Math.hypot(T, $), 1), D = i.particleFlight * y * y;
+    return n.x = p + T / P * D, n.y = R2 + $ / P * D, n.a = F, n;
+  }
+  const h = (1 - I(s.life * 0.55, s.life, t.flying)) * a, f = s.sway * Math.sin(s.swayRate * t.flying + s.phase) * Math.min(t.flying / 0.25, 1);
+  if (t.ring) {
+    const b = Math.min(e.w, e.h) / 2, m = b + ((t.radius - b) * s.pace + s.drift * t.flying) * l, y = Math.cos(s.heading), C = Math.sin(s.heading);
+    return n.x = t.ox + y * m - C * f, n.y = t.oy + C * m + y * f, n.a = h, n;
+  }
+  const w = Math.min(e.w, e.h) / 2, x = 1 + ke * t.moved * s.pace * l, d = s.column * (t.sideways ? e.h : e.w) / 2 * x + f, v = (w + (t.radius - w) * s.pace * l) * (1 - Me2 * s.column * s.column) + s.drift * t.flying * l, g = Math.cos(t.tilt), A2 = Math.sin(t.tilt);
+  return n.x = t.ox + g * d + A2 * v, n.y = t.oy + A2 * d - g * v, n.a = h, n;
+}
+function pt(s) {
+  const t = (r) => {
+    const c = r / 255;
+    return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  }, [e, i, n] = [t(s[0]), t(s[1]), t(s[2])], o = Math.cbrt(0.4122214708 * e + 0.5363325363 * i + 0.0514459929 * n), a = Math.cbrt(0.2119034982 * e + 0.6806995451 * i + 0.1073969566 * n), l = Math.cbrt(0.0883024619 * e + 0.2817188376 * i + 0.6299787005 * n);
+  return [
+    0.2104542553 * o + 0.793617785 * a - 0.0040720468 * l,
+    1.9779984951 * o - 2.428592205 * a + 0.4505937099 * l,
+    0.0259040371 * o + 0.7827717662 * a - 0.808675766 * l
+  ];
+}
+var gt = `#version 300 es
+in vec2 aPos;
+out vec2 vUv;
+void main() {
+  vUv = aPos * 0.5 + 0.5;
+  gl_Position = vec4(aPos, 0.0, 1.0);
+}`;
+var Pe2 = `#version 300 es
+precision highp float;
+in vec2 vUv;
+uniform sampler2D uTex;
+uniform vec2 uStep;
+uniform float uSigma;
+out vec4 outColor;
+void main() {
+  float r = ceil(uSigma * 3.0);
+  vec4 acc = vec4(0.0);
+  float wsum = 0.0;
+  for (float i = -48.0; i <= 48.0; i += 1.0) {
+    if (abs(i) > r) continue;
+    float w = exp(-0.5 * i * i / (uSigma * uSigma));
+    acc += texture(uTex, vUv + uStep * i) * w;
+    wsum += w;
+  }
+  outColor = acc / wsum;
+}`;
+var Ce = `#version 300 es
+precision highp float;
+in vec2 vUv;
+uniform sampler2D uTex;
+uniform float uLod;
+out vec4 outColor;
+void main() { outColor = textureLod(uTex, vUv, uLod); }`;
+var _e2 = `#version 300 es
+precision highp float;
+uniform vec2 uSize;
+uniform vec2 uPx;
+uniform float uF[19];
+uniform sampler2D uC0;
+uniform sampler2D uC1;
+uniform sampler2D uC2;
+uniform sampler2D uR0;
+uniform sampler2D uR1;
+uniform sampler2D uR2;
+uniform int uContent;
+uniform int uRevealed;
+uniform int uLens;
+uniform int uLive;
+uniform int uSame;
+uniform int uRound;
+uniform float uFloor;
+uniform float uAmplitude;
+uniform float uLensWidth;
+uniform float uAberration;
+uniform float uBlur;
+uniform float uBlurAhead;
+uniform float uBlurBehind;
+uniform float uNear;
+uniform vec3 uPal[9];
+uniform int uPalCount;
+uniform vec3 uAhead;
+uniform vec3 uBehind;
+uniform float uLead;
+uniform float uTail;
+uniform float uStrength;
+uniform float uRimWidth;
+uniform float uRimSoftness;
+uniform float uCorner;
+uniform float uUneven;
+uniform float uPulse;
+uniform float uHairW;
+uniform float uHairO;
+uniform float uHairWhite;
+uniform vec3 uLumps[${Y}];
+out vec4 outColor;
+
+const float coverZone = ${Qt.toFixed(1)};
+const float PI = 3.14159265;
+
+struct Field { float d; vec2 n; vec2 q; vec2 raw; float g; };
+
+float heldAt(vec2 p) {
+  if (uF[16] <= 0.0) return 1.0;
+  return smoothstep(uF[16] * 0.9, uF[16] * 1.8, length(p - vec2(uF[0], uF[1])));
+}
+
+Field fieldAt(vec2 p) {
+  vec2 raw = p - vec2(uF[0], uF[1]);
+  float cs = cos(uF[14]), sn = sin(uF[14]);
+  vec2 q = vec2(cs * raw.x + sn * raw.y, -sn * raw.x + cs * raw.y);
+  float spine = uF[2], radius = uF[3], squash = uF[4], time = uF[5], swell = uF[7];
+  float mx = q.x * squash;
+  vec2 v = vec2(max(abs(mx) - spine, 0.0), q.y);
+  float l = max(length(v), 1e-3);
+  vec2 grad = vec2(v.x * sign(q.x) * squash, v.y) / l;
+  float g = max(length(grad), 1e-3);
+  float bend;
+  if (uF[15] > 0.5) {
+    float a = atan(q.y, q.x);
+    bend = 0.62 * sin(2.0 * a + time * 1.1) + 0.38 * sin(3.0 * a - time * 1.5 + 1.7);
+  } else {
+    float s = mx * 0.0058;
+    bend = 0.62 * sin(s + time * 1.1) + 0.38 * sin(s * 2.1 - time * 1.5 + 1.7);
+  }
+  vec2 n = grad / g;
+  Field o;
+  o.d = (l - radius) / g + swell * bend;
+  o.n = vec2(cs * n.x - sn * n.y, sn * n.x + cs * n.y);
+  o.q = q;
+  o.raw = raw;
+  o.g = g;
+  return o;
+}
+
+/* The progressive blur, as the stacked blurred copies: near over sharp, far
+   over that, each taking over where the last ends.
+
+   Every read names its level. These calls sit inside branches that differ
+   from one pixel to the next, where the derivatives a plain texture() picks
+   its mip level from are undefined: along each branch's boundary it would
+   read a far smaller level, and draw the boundary as a thin dotted line. */
+vec3 side(sampler2D a, sampler2D b, sampler2D c, vec2 s, float tn, float tf) {
+  vec2 uv = clamp(s, vec2(0.5), uSize - 0.5) / uSize;
+  vec3 col = textureLod(a, uv, 0.0).rgb;
+  if (tn > 0.0) col = mix(col, textureLod(b, uv, 0.0).rgb, tn);
+  if (tf > 0.0) col = mix(col, textureLod(c, uv, 0.0).rgb, tf);
+  return col;
+}
+
+const vec3 spectrum[5] = vec3[5](
+  vec3(0.571, 0.0, 0.0), vec3(0.343, 0.206, 0.0), vec3(0.086, 0.588, 0.086), vec3(0.0, 0.206, 0.343), vec3(0.0, 0.0, 0.571)
+);
+
+vec3 lensed(int which, vec2 s, vec2 split, float tn, float tf) {
+  if (dot(split, split) < 0.0625) {
+    return which == 0 ? side(uC0, uC1, uC2, s, tn, tf) : side(uR0, uR1, uR2, s, tn, tf);
+  }
+  vec3 o = vec3(0.0);
+  for (int i = 0; i < 5; i++) {
+    float along = float(i) / 4.0 * 2.0 - 1.0;
+    vec3 c = which == 0 ? side(uC0, uC1, uC2, s + split * along, tn, tf) : side(uR0, uR1, uR2, s + split * along, tn, tf);
+    o += c * spectrum[i];
+  }
+  return o;
+}
+
+float continuousRectSDF(vec2 p, vec2 halfSize, float radius) {
+  float a = min(radius * 1.528665, min(halfSize.x, halfSize.y));
+  vec2 q = abs(p) - (halfSize - a);
+  if (q.x <= 0.0 || q.y <= 0.0) return max(abs(p.x) - halfSize.x, abs(p.y) - halfSize.y);
+  const float n = 3.26;
+  vec2 u = q / a;
+  float norm = pow(pow(u.x, n) + pow(u.y, n), 1.0 / n);
+  vec2 gg = pow(u / max(norm, 1e-4), vec2(n - 1.0));
+  return (norm - 1.0) * a / max(length(gg), 1e-3);
+}
+
+/* The area's edge: the continuous corners of an iOS screen, or the circular
+   ones CSS draws. */
+float edgeSDF(vec2 p, vec2 halfSize, float radius) {
+  if (uRound == 0) return continuousRectSDF(p, halfSize, radius);
+  float r = min(radius, min(halfSize.x, halfSize.y));
+  vec2 q = abs(p) - (halfSize - r);
+  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+}
+
+vec2 perimeterAt(vec2 p, vec2 halfSize, float r) {
+  float ex = max(halfSize.x - r, 0.0);
+  float ey = max(halfSize.y - r, 0.0);
+  float arc = 0.5 * PI * r;
+  float P = 4.0 * (ex + ey + arc);
+  float ax = abs(p.x), ay = abs(p.y);
+  if (ax > ex && ay > ey) {
+    vec2 v = p - vec2(sign(p.x) * ex, sign(p.y) * ey);
+    float a, base;
+    if (p.x >= 0.0 && p.y < 0.0) { a = atan(v.x, -v.y); base = ex; }
+    else if (p.x >= 0.0) { a = atan(v.y, v.x); base = ex + arc + 2.0 * ey; }
+    else if (p.y >= 0.0) { a = atan(-v.x, v.y); base = 3.0 * ex + 2.0 * arc + 2.0 * ey; }
+    else { a = atan(-v.y, -v.x); base = 3.0 * ex + 3.0 * arc + 4.0 * ey; }
+    return vec2(base + r * clamp(a, 0.0, 0.5 * PI), P);
+  }
+  bool sideHit = ax > ex ? true : (ay > ey ? false : (halfSize.x - ax) < (halfSize.y - ay));
+  if (sideHit) return vec2(p.x >= 0.0 ? ex + arc + (p.y + ey) : 3.0 * ex + 3.0 * arc + 2.0 * ey + (ey - p.y), P);
+  return vec2(p.y < 0.0 ? (p.x >= 0.0 ? p.x : P + p.x) : ex + 2.0 * arc + 2.0 * ey + (ex - p.x), P);
+}
+
+float rimThickness(float s, float P) {
+  float t = 0.08;
+  for (int i = 0; i < ${Y}; i++) {
+    float ds = s - uLumps[i].x;
+    ds -= P * floor(ds / P + 0.5);
+    float k = ds / uLumps[i].y;
+    t += uLumps[i].z * exp(-k * k);
+  }
+  return t / 1.0498;
+}
+
+float dither(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))) - 0.5; }
+
+vec3 paletteAt(float u) {
+  float x = fract(u) * float(uPalCount);
+  int i = min(int(x), uPalCount - 1);
+  int j = i + 1 == uPalCount ? 0 : i + 1;
+  float m = fract(x);
+  m = m * m * (3.0 - 2.0 * m);
+  return mix(uPal[i], uPal[j], m);
+}
+
+vec3 oklabToSRGB(vec3 c) {
+  float l = c.x + 0.3963377774 * c.y + 0.2158037573 * c.z;
+  float m = c.x - 0.1055613458 * c.y - 0.0638541728 * c.z;
+  float s = c.x - 0.0894841775 * c.y - 1.2914855480 * c.z;
+  l = l * l * l; m = m * m * m; s = s * s * s;
+  vec3 lin = clamp(vec3(
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s
+  ), 0.0, 1.0);
+  return mix(12.92 * lin, 1.055 * pow(lin, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), lin));
+}
+
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, uPx.y - gl_FragCoord.y) * (uSize.x / uPx.x);
+
+  if (uLive == 0) {
+    outColor = vec4(uRevealed == 1 ? textureLod(uR0, p / uSize, 0.0).rgb : textureLod(uC0, p / uSize, 0.0).rgb, 1.0);
+    return;
+  }
+
+  Field w = fieldAt(p);
+  float energy = uF[6], gravity = uF[10];
+  float held = heldAt(p);
+
+  // \u2500\u2500\u2500 The two screens, through the swell (waveLens) \u2500\u2500\u2500
+  vec2 s = p;
+  vec2 split = vec2(0.0);
+  if (uLens == 1) {
+    float u = w.d / (uLensWidth * (w.d > 0.0 ? 0.85 : 1.5));
+    float lift = exp(-u * u);
+    float r = max(length(w.raw), 1.0);
+    vec2 swollen = w.n * energy * uAmplitude * lift * held;
+    vec2 inward = w.raw / r;
+    s = p - swollen + inward * gravity * exp(-r / 900.0) * held;
+    split = (swollen - inward * gravity * exp(-r / 240.0) * held) * uAberration;
+  }
+  // The progressive blur, read where the pixel is (waveBlurMask).
+  float bu = w.d / (w.d > 0.0 ? uBlurAhead : uBlurBehind);
+  float radius = energy * uBlur * exp(-bu * bu) * held;
+  float tn = clamp(radius / max(uNear, 1e-3), 0.0, 1.0);
+  tn = tn * tn * (3.0 - 2.0 * tn);
+  float tf = clamp((radius - uNear) / max(uBlur - uNear, 1e-3), 0.0, 1.0);
+  tf = tf * tf * (3.0 - 2.0 * tf);
+
+  float cover = 1.0;
+  if (uContent == 1 && uF[17] > 0.5) cover = smoothstep(-coverZone, coverZone, w.d);
+  if (uContent == 0) cover = 0.0;
+
+  // How much of this pixel the canvas owns. All of it when opaque; over a
+  // page, only what the wave changes: where the lens moves, splits or blurs
+  // the screen, and where the revealed screen has taken over from the
+  // content the page is still showing. Each reaches 1 well before its
+  // effect can be seen, so the hand-over to the page has no seam.
+  float own = uFloor;
+  if (own < 1.0) {
+    float moved = max(smoothstep(0.03, 0.4, length(s - p)), smoothstep(0.03, 0.4, length(split)));
+    own = max(own, max(moved, smoothstep(0.0, 0.6, radius)));
+    if (uSame == 0 && uContent == 1) own = max(own, 1.0 - smoothstep(0.9, 1.0, cover));
+  }
+
+  vec3 col = vec3(0.0);
+  if (own > 0.0) {
+    if (uSame == 1) {
+      col = lensed(0, s, split, tn, tf);
+    } else {
+      bool showRevealed = uRevealed == 1 && w.d <= coverZone + 6.0 && cover < 1.0;
+      if (showRevealed) col = lensed(1, s, split, tn, tf);
+      if (cover > 0.0) col = mix(col, lensed(0, s, split, tn, tf), cover);
+    }
+  }
+
+  // \u2500\u2500\u2500 The colour (waveBand) \u2500\u2500\u2500
+  float d = w.d, time = uF[5], glow = uF[11], rim = uF[13];
+  vec2 c = p - uSize * 0.5;
+  float inset = max(-edgeSDF(c, uSize * 0.5, uCorner), 0.0);
+  bool nearEdge = rim > 0.0 && inset < max(uRimWidth * 2.2 * (1.0 + 1.9 * uUneven), uHairW * 0.5 + 0.75);
+  if (glow <= 0.0 && !nearEdge) {
+    outColor = vec4((col + dither(gl_FragCoord.xy) / 255.0) * own, own);
+    return;
+  }
+  bool ring = uF[15] > 0.5;
+  float turn = atan(w.q.y, w.q.x);
+  float along = w.q.x * 0.0068;
+  float lobes = ring
+    ? 0.5 + 0.5 * sin(2.0 * turn + time * 1.4) * cos(turn - time * 0.7 + 1.2)
+    : 0.5 + 0.5 * sin(along * 1.3 + time * 1.4) * cos(along * 0.6 - time * 0.7 + 1.2);
+  float bandA = 0.0;
+  if (glow > 0.0 && d < uLead) {
+    if (d >= 0.0) {
+      float k = 1.0 - d / uLead;
+      bandA = k * k * k * (k * (k * 6.0 - 15.0) + 10.0);
+    } else {
+      bandA = pow(1.0 - clamp(-d / (uTail * mix(0.6, 1.3, lobes)), 0.0, 1.0), 2.3);
+    }
+    bandA *= glow * uStrength * mix(0.6, 1.0, exp(-inset / 140.0)) * held;
+  }
+  float aroundA = atan(c.y / uSize.y, c.x / uSize.x);
+  float rimA = 0.0;
+  float hairA = 0.0;
+  float shimmer = 0.5;
+  if (nearEdge) {
+    vec2 edge = perimeterAt(c, uSize * 0.5, uCorner);
+    float thickness = 1.0;
+    if (uUneven > 0.0) thickness = max(1.0 + (rimThickness(edge.x, edge.y) - 1.0) * uUneven, 0.04);
+    float hk = inset / (uRimWidth * thickness);
+    float hug = exp(-hk * hk);
+    float reached = 1.0 - smoothstep(-uLead * 0.7, uLead * 0.5, d);
+    float kept = smoothstep(-uRimSoftness, uRimSoftness, d + (uF[3] - uF[12]) / w.g);
+    shimmer = 0.5 + 0.5 * sin(time * 3.4 - edge.x / edge.y * 4.0 * PI);
+    rimA = hug * reached * kept * rim * mix(1.0, 0.7 + 0.3 * shimmer, uPulse);
+    if (uHairW > 0.0) {
+      float line = 1.0 - smoothstep(uHairW * 0.5, uHairW * 0.5 + 0.75, inset);
+      float hairKept = smoothstep(-uRimSoftness, uRimSoftness, d + (uF[3] - uF[18]) / w.g);
+      hairA = line * reached * hairKept * rim * uHairO
+        * mix(0.5, 1.0, smoothstep(0.1, 1.5, thickness))
+        * mix(1.0, 0.55 + 0.45 * shimmer, uPulse);
+    }
+  }
+  float a = 1.0 - (1.0 - bandA) * (1.0 - rimA);
+  float total = 1.0 - (1.0 - a) * (1.0 - hairA);
+  if (total <= 0.0005) {
+    outColor = vec4((col + dither(gl_FragCoord.xy) / 255.0) * own, own);
+    return;
+  }
+  float flow = 0.62 + (ring ? turn / (2.0 * PI) : along * 0.2) + time * 0.13 + d * 0.0015 + (ring ? 0.0 : 0.05 * sin(w.q.y * 0.009 + time));
+  vec3 lab = paletteAt(flow);
+  lab = mix(lab, uAhead, 0.5 * exp(-pow((d - 30.0) / 50.0, 2.0)));
+  lab = mix(lab, uBehind, 0.5 * exp(-pow((d + 84.0) / 72.0, 2.0)));
+  lab.yz *= 1.22;
+  lab = mix(lab, vec3(0.99, 0.0, 0.0), 0.7 * exp(-pow((d + 8.0) / 26.0, 2.0)));
+  vec3 rimLab = paletteAt(aroundA / (2.0 * PI) + time * (0.12 + 0.25 * uPulse) + inset * 0.0012);
+  rimLab.yz *= 1.1;
+  lab = mix(lab, rimLab, rimA / (rimA + bandA + 1e-4));
+  vec3 rgb = oklabToSRGB(lab);
+  if (hairA > 0.0) {
+    vec3 hair = mix(oklabToSRGB(rimLab), vec3(1.0), uHairWhite * (0.5 + 0.5 * shimmer));
+    rgb = (rgb * a * (1.0 - hairA) + hair * hairA) / total;
+  }
+  float noise = dither(gl_FragCoord.xy) * 2.0 / 255.0;
+  // The colour over the screens, as the band view over the transition \u2014
+  // premultiplied, so it lies as well over the page where the canvas is clear.
+  float over = clamp(total + noise, 0.0, 1.0);
+  outColor = vec4(col * own * (1.0 - over) + clamp(rgb + noise, 0.0, 1.0) * over, 1.0 - (1.0 - own) * (1.0 - over));
+}`;
+var $e = `#version 300 es
+in vec3 aDot;
+uniform vec2 uSize;
+uniform float uPoint;
+out float vA;
+void main() {
+  vec2 clip = vec2(aDot.x / uSize.x * 2.0 - 1.0, 1.0 - aDot.y / uSize.y * 2.0);
+  gl_Position = vec4(clip, 0.0, 1.0);
+  gl_PointSize = uPoint;
+  vA = aDot.z;
+}`;
+var De2 = `#version 300 es
+precision highp float;
+in float vA;
+uniform float uScale;
+uniform float uPoint;
+out vec4 outColor;
+void main() {
+  float a = fract(vA);
+  float size = floor(vA) / 10.0;
+  float r = length(gl_PointCoord - 0.5) * uPoint;
+  float edge = size * uScale * 0.5;
+  float cov = clamp(edge - r + 0.5, 0.0, 1.0);
+  outColor = vec4(vec3(1.0) * a * cov, a * cov);
+}`;
+function It(s, t, e) {
+  const i = s.createShader(t);
+  if (s.shaderSource(i, e), s.compileShader(i), !s.getShaderParameter(i, s.COMPILE_STATUS))
+    throw new Error(`${t === s.VERTEX_SHADER ? "vertex" : "fragment"} shader: ${s.isContextLost() ? "context lost" : s.getShaderInfoLog(i)}`);
+  return i;
+}
+function ot(s, t, e) {
+  const i = s.createProgram();
+  if (s.attachShader(i, It(s, s.VERTEX_SHADER, t)), s.attachShader(i, It(s, s.FRAGMENT_SHADER, e)), s.bindAttribLocation(i, 0, "aPos"), s.bindAttribLocation(i, 0, "aDot"), s.linkProgram(i), !s.getProgramParameter(i, s.LINK_STATUS)) throw new Error(s.getProgramInfoLog(i) || "link");
+  const n = /* @__PURE__ */ new Map();
+  return { p: i, loc: (a) => (n.has(a) || n.set(a, s.getUniformLocation(i, a)), n.get(a)) };
+}
+var Ie2 = ["uC0", "uC1", "uC2", "uR0", "uR1", "uR2"];
+var H = 7;
+function zt(s) {
+  const t = s;
+  return {
+    w: t.naturalWidth || t.videoWidth || t.displayWidth || t.width || 1,
+    h: t.naturalHeight || t.videoHeight || t.displayHeight || t.height || 1
+  };
+}
+var Bt = class {
+  constructor(t, e = {}) {
+    this.canvas = t, this.screens = { content: null, revealed: null }, this.blank = null, this.sizePt = { w: 1, h: 1 }, this.farBlur = -1, this.field = new Float32Array(19), this.dotsSize = 0, this.pal = new Float32Array(27), this.palKey = null, this.ahead = new Float32Array(3), this.behind = new Float32Array(3), this.scratches = /* @__PURE__ */ new Map(), this.alpha = !!e.alpha;
+    const i = t.getContext("webgl2", {
+      antialias: false,
+      premultipliedAlpha: true,
+      alpha: this.alpha,
+      depth: false,
+      stencil: false,
+      preserveDrawingBuffer: false
+    });
+    if (this.ok = !!i, this.gl = i, !i) {
+      this.quad = this.dots = null, this.main = this.blur = this.copy = this.dot = null;
+      return;
+    }
+    this.main = ot(i, gt, _e2), this.blur = ot(i, gt, Pe2), this.copy = ot(i, gt, Ce), this.dot = ot(i, $e, De2), this.quad = i.createBuffer(), i.bindBuffer(i.ARRAY_BUFFER, this.quad), i.bufferData(i.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), i.STATIC_DRAW), this.dots = i.createBuffer();
+  }
+  /** True once the browser has taken the context away; make a new renderer
+      on the canvas when `webglcontextrestored` fires. */
+  get lost() {
+    return !this.ok || this.gl.isContextLost();
+  }
+  /** The largest picture a screen can hold, per side, in pixels. */
+  get maxTextureSize() {
+    return this.ok ? this.gl.getParameter(this.gl.MAX_TEXTURE_SIZE) : 0;
+  }
+  /** Whether a screen has been given for this slot. */
+  has(t) {
+    return !!this.screens[t];
+  }
+  texture(t, e, i, n = false) {
+    const o = this.gl, a = o.createTexture();
+    return o.bindTexture(o.TEXTURE_2D, a), o.pixelStorei(o.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false), i ? o.texImage2D(o.TEXTURE_2D, 0, o.RGBA, o.RGBA, o.UNSIGNED_BYTE, i) : o.texImage2D(o.TEXTURE_2D, 0, o.RGBA, t, e, 0, o.RGBA, o.UNSIGNED_BYTE, null), o.texParameteri(o.TEXTURE_2D, o.TEXTURE_MIN_FILTER, n ? o.LINEAR_MIPMAP_LINEAR : o.LINEAR), o.texParameteri(o.TEXTURE_2D, o.TEXTURE_MAG_FILTER, o.LINEAR), o.texParameteri(o.TEXTURE_2D, o.TEXTURE_WRAP_S, o.CLAMP_TO_EDGE), o.texParameteri(o.TEXTURE_2D, o.TEXTURE_WRAP_T, o.CLAMP_TO_EDGE), n && o.generateMipmap(o.TEXTURE_2D), a;
+  }
+  target(t, e) {
+    const i = this.gl, n = this.texture(t, e), o = i.createFramebuffer();
+    return i.bindFramebuffer(i.FRAMEBUFFER, o), i.framebufferTexture2D(i.FRAMEBUFFER, i.COLOR_ATTACHMENT0, i.TEXTURE_2D, n, 0), { tex: n, fb: o, w: t, h: e };
+  }
+  drop(t) {
+    t && (this.gl.deleteTexture(t.tex), this.gl.deleteFramebuffer(t.fb));
+  }
+  quadDraw(t) {
+    const e = this.gl;
+    e.useProgram(t.p), e.bindBuffer(e.ARRAY_BUFFER, this.quad), e.enableVertexAttribArray(0), e.vertexAttribPointer(0, 2, e.FLOAT, false, 0, 0), e.drawArrays(e.TRIANGLE_STRIP, 0, 4);
+  }
+  /** A blurred copy of `sharp` into `into` (made, or remade at a new size):
+      downsampled so the kernel stays short, then blurred along x and y.
+      `sigmaPt` is the blur radius in points. */
+  blurred(t, e, i, n, o) {
+    const a = this.gl, l = e / this.sizePt.w, r = n * l, c = Math.max(1, Math.round(r / 5)), u = Math.max(1, Math.round(e / c)), h = Math.max(1, Math.round(i / c));
+    let f = o;
+    (!f || f.w !== u || f.h !== h) && (this.drop(f), f = this.target(u, h));
+    const w = this.scratch(u, h);
+    a.viewport(0, 0, u, h), a.bindFramebuffer(a.FRAMEBUFFER, f.fb), a.activeTexture(a.TEXTURE0), a.bindTexture(a.TEXTURE_2D, t), a.useProgram(this.copy.p), a.uniform1i(this.copy.loc("uTex"), 0), a.uniform1f(this.copy.loc("uLod"), Math.log2(c)), this.quadDraw(this.copy);
+    const x = r / c;
+    return a.useProgram(this.blur.p), a.uniform1i(this.blur.loc("uTex"), 0), a.uniform1f(this.blur.loc("uSigma"), Math.max(x, 0.01)), a.bindFramebuffer(a.FRAMEBUFFER, w.fb), a.bindTexture(a.TEXTURE_2D, f.tex), a.uniform2f(this.blur.loc("uStep"), 1 / u, 0), this.quadDraw(this.blur), a.bindFramebuffer(a.FRAMEBUFFER, f.fb), a.bindTexture(a.TEXTURE_2D, w.tex), a.uniform2f(this.blur.loc("uStep"), 0, 1 / h), this.quadDraw(this.blur), a.bindFramebuffer(a.FRAMEBUFFER, null), f;
+  }
+  scratch(t, e) {
+    const i = `${t}x${e}`;
+    let n = this.scratches.get(i);
+    return n || (n = this.target(t, e), this.scratches.set(i, n)), n;
+  }
+  /** A screen — any picture WebGL can read, drawn at the backing resolution —
+        with its blurred copies. `widthPt` × `heightPt` is the wave's area.
+  
+        With only the content given, both sides of the wave show it, as both
+        sides of the app's wave show the same morphing view; give the revealed
+        screen too and the wave carries one into the other. Called again while
+        a screen changes: the textures are refilled in place. */
+  setScreen(t, e, i, n, o = "content") {
+    if (!this.ok) return;
+    const a = this.gl, { w: l, h: r } = zt(t);
+    this.sizePt.w = e, this.sizePt.h = i;
+    let c = this.screens[o];
+    c && (c.w !== l || c.h !== r) && (this.dropScreen(c), c = null), c ? (a.bindTexture(a.TEXTURE_2D, c.sharp), a.pixelStorei(a.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false), a.texImage2D(a.TEXTURE_2D, 0, a.RGBA, a.RGBA, a.UNSIGNED_BYTE, t), a.generateMipmap(a.TEXTURE_2D)) : c = { sharp: this.texture(l, r, t, true), near: null, far: null, w: l, h: r }, c.near = this.blurred(c.sharp, c.w, c.h, H, c.near), c.far = this.blurred(c.sharp, c.w, c.h, Math.max(n, H), c.far), this.screens[o] = c, this.farBlur = n;
+  }
+  /** The wave's area in points, where no screen has said it: a renderer
+      over a page can draw the colour alone. */
+  setSize(t, e) {
+    this.sizePt.w = Math.max(t, 1), this.sizePt.h = Math.max(e, 1);
+  }
+  /** Lets a screen go: the revealed one, to go back to one screen on both
+      sides, or the content, to draw the colour alone. */
+  clearScreen(t) {
+    this.ok && (this.dropScreen(this.screens[t]), this.screens[t] = null);
+  }
+  dropScreen(t) {
+    t && (this.gl.deleteTexture(t.sharp), this.drop(t.near), this.drop(t.far));
+  }
+  /** Writes `source` over part of a screen, its top left corner at pixel
+      (x, y): a part of the element that changes while the wave is out, such
+      as a canvas animating under it. Call `reblur` once the frame's patches
+      are in, so the blurred copies carry them too. */
+  patchScreen(t, e, i, n) {
+    if (!this.ok) return;
+    const o = this.screens[t];
+    if (!o) return;
+    const { w: a, h: l } = zt(e);
+    if (i < 0 || n < 0 || i + a > o.w || n + l > o.h) return;
+    const r = this.gl;
+    r.bindTexture(r.TEXTURE_2D, o.sharp), r.pixelStorei(r.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false), r.texSubImage2D(r.TEXTURE_2D, 0, i, n, r.RGBA, r.UNSIGNED_BYTE, e), r.generateMipmap(r.TEXTURE_2D);
+  }
+  /** Remakes a screen's blurred copies from its sharp one, after patches. */
+  reblur(t) {
+    if (!this.ok) return;
+    const e = this.screens[t];
+    e && (e.near = this.blurred(e.sharp, e.w, e.h, H, e.near), e.far = this.blurred(e.sharp, e.w, e.h, Math.max(this.farBlur, H), e.far));
+  }
+  /** Remake the far copies when the style's blur radius moves. */
+  setBlur(t) {
+    if (!(!this.ok || t === this.farBlur)) {
+      this.farBlur = t;
+      for (const e of [this.screens.content, this.screens.revealed])
+        e && (e.far = this.blurred(e.sharp, e.w, e.h, Math.max(t, H), e.far));
+    }
+  }
+  /** Empties the canvas: over a page, the page alone shows. */
+  clear() {
+    if (!this.ok) return;
+    const t = this.gl;
+    t.bindFramebuffer(t.FRAMEBUFFER, null), t.viewport(0, 0, this.canvas.width, this.canvas.height), t.clearColor(0, 0, 0, 0), t.clear(t.COLOR_BUFFER_BIT);
+  }
+  /** A single clear texel, bound where a screen is missing. */
+  blankTexture() {
+    if (!this.blank) {
+      const t = this.gl;
+      this.blank = t.createTexture(), t.bindTexture(t.TEXTURE_2D, this.blank), t.texImage2D(t.TEXTURE_2D, 0, t.RGBA, 1, 1, 0, t.RGBA, t.UNSIGNED_BYTE, new Uint8Array(4)), t.texParameteri(t.TEXTURE_2D, t.TEXTURE_MIN_FILTER, t.NEAREST), t.texParameteri(t.TEXTURE_2D, t.TEXTURE_MAG_FILTER, t.NEAREST);
+    }
+    return this.blank;
+  }
+  /** One frame. `front` null draws the content at rest — or, over a page,
+        nothing: the page is the picture.
+  
+        Without a content screen an opaque renderer has nothing to draw; one
+        over a page draws the colour, the rim and the dots alone. */
+  render(t, e, i, n, o = {}) {
+    if (!this.ok) return;
+    const a = this.screens.content;
+    if (!a && !this.alpha) return;
+    if (!t && this.alpha) {
+      this.clear();
+      return;
+    }
+    const l = o.same ? a : this.screens.revealed ?? a, r = this.gl, c = this.canvas.width, u = this.canvas.height;
+    r.bindFramebuffer(r.FRAMEBUFFER, null), r.viewport(0, 0, c, u), r.disable(r.BLEND);
+    const h = this.main;
+    r.useProgram(h.p);
+    const f = a ? null : this.blankTexture();
+    for (let m = 0; m < 6; m++) {
+      const y = m < 3 ? a : l, C = y ? m % 3 === 0 ? y.sharp : m % 3 === 1 ? y.near.tex : y.far.tex : f;
+      r.activeTexture(r.TEXTURE0 + m), r.bindTexture(r.TEXTURE_2D, C), r.uniform1i(h.loc(Ie2[m]), m);
+    }
+    r.uniform2f(h.loc("uSize"), this.sizePt.w, this.sizePt.h), r.uniform2f(h.loc("uPx"), c, u);
+    const w = !!t;
+    if (r.uniform1i(h.loc("uLive"), w ? 1 : 0), !t) {
+      r.uniform1i(h.loc("uRevealed"), 0), this.quadDraw(h);
+      return;
+    }
+    const x = a ? Math.min(Math.max(o.gain ?? 1, 0), 1) : 0, d = t.energy * x, v = t.gravity * x, g = this.field;
+    g[0] = t.ox, g[1] = t.oy, g[2] = t.spine, g[3] = t.radius, g[4] = t.squash, g[5] = t.time, g[6] = d, g[7] = t.swell, g[8] = t.width, g[9] = t.height, g[10] = v, g[11] = t.glow, g[12] = t.clearRadius, g[13] = t.rim, g[14] = t.tilt, g[15] = t.ring ? 1 : 0, g[16] = t.hold, g[17] = t.launched ? 1 : 0, g[18] = t.hairClearRadius, r.uniform1fv(h.loc("uF"), g);
+    const A2 = d > 0;
+    r.uniform1i(h.loc("uContent"), t.hasCleared ? 0 : 1), r.uniform1i(h.loc("uRevealed"), t.launched ? 1 : 0), r.uniform1i(h.loc("uLens"), A2 || v > 0 ? 1 : 0), r.uniform1i(h.loc("uSame"), o.same || l === a ? 1 : 0), r.uniform1i(h.loc("uRound"), o.round ? 1 : 0), r.uniform1f(h.loc("uFloor"), Math.min(Math.max(o.floor ?? (this.alpha ? 0 : 1), 0), 1)), r.uniform1f(h.loc("uAmplitude"), e.amplitude), r.uniform1f(h.loc("uLensWidth"), e.lensWidth), r.uniform1f(h.loc("uAberration"), e.aberration), r.uniform1f(h.loc("uBlur"), A2 ? Math.max(e.blur, H) : 0), r.uniform1f(h.loc("uBlurAhead"), e.blurAhead), r.uniform1f(h.loc("uBlurBehind"), e.blurBehind), r.uniform1f(h.loc("uNear"), H);
+    const b = Math.min(e.palette.colors.length, 9);
+    if (this.palKey !== e.palette) {
+      this.palKey = e.palette;
+      for (let m = 0; m < b; m++) this.pal.set(pt(e.palette.colors[m]), m * 3);
+      this.ahead.set(pt(e.palette.ahead)), this.behind.set(pt(e.palette.behind));
+    }
+    if (r.uniform3fv(h.loc("uPal"), this.pal), r.uniform1i(h.loc("uPalCount"), Math.max(b, 1)), r.uniform3fv(h.loc("uAhead"), this.ahead), r.uniform3fv(h.loc("uBehind"), this.behind), r.uniform1f(h.loc("uLead"), e.lead), r.uniform1f(h.loc("uTail"), e.tail), r.uniform1f(h.loc("uStrength"), e.strength), r.uniform1f(h.loc("uRimWidth"), e.rimWidth), r.uniform1f(h.loc("uRimSoftness"), e.rimSoftness), r.uniform1f(h.loc("uCorner"), e.cornerRadius), r.uniform1f(h.loc("uUneven"), e.rimUnevenness), r.uniform1f(h.loc("uPulse"), e.rimPulse), r.uniform1f(h.loc("uHairW"), e.hairlineWidth), r.uniform1f(h.loc("uHairO"), e.hairlineOpacity), r.uniform1f(h.loc("uHairWhite"), e.hairlineWhite), r.uniform3fv(h.loc("uLumps"), i), this.quadDraw(h), n && n.count > 0) {
+      const m = this.dot;
+      r.enable(r.BLEND), r.blendFunc(r.ONE, r.ONE_MINUS_SRC_ALPHA), r.useProgram(m.p), r.uniform2f(m.loc("uSize"), this.sizePt.w, this.sizePt.h);
+      const y = c / this.sizePt.w;
+      r.uniform1f(m.loc("uScale"), y), r.uniform1f(m.loc("uPoint"), Math.ceil((e.particleSize + 1) * y) + 2), r.bindBuffer(r.ARRAY_BUFFER, this.dots), this.dotsSize < n.data.length && (r.bufferData(r.ARRAY_BUFFER, n.data.byteLength, r.DYNAMIC_DRAW), this.dotsSize = n.data.length), r.bufferSubData(r.ARRAY_BUFFER, 0, n.data, 0, n.count * 3), r.enableVertexAttribArray(0), r.vertexAttribPointer(0, 3, r.FLOAT, false, 0, 0), r.drawArrays(r.POINTS, 0, n.count), r.disable(r.BLEND);
+    }
+  }
+  /** Draws a frame nobody sees. A driver puts off the last of the work on a
+      program until it first draws with it, and that would otherwise land in
+      the first frame of the first wave. Call it with the screens in, at
+      rest: the canvas is left clear. */
+  prime(t, e, i, n, o = {}) {
+    if (!this.ok) return;
+    const a = this.gl;
+    a.enable(a.SCISSOR_TEST), a.scissor(0, 0, 1, 1), this.render(t, e, i, n, o), a.disable(a.SCISSOR_TEST), this.clear();
+  }
+  /* Frees the textures and programs, but keeps the context: React's strict
+     mode mounts the same canvas again straight after, and a lost context
+     would not come back. The canvas going away frees it. */
+  dispose() {
+    if (!this.ok) return;
+    const t = this.gl;
+    this.dropScreen(this.screens.content), this.dropScreen(this.screens.revealed), this.screens = { content: null, revealed: null }, this.blank && t.deleteTexture(this.blank), this.blank = null;
+    for (const e of this.scratches.values()) this.drop(e);
+    this.scratches.clear();
+    for (const e of [this.main, this.blur, this.copy, this.dot]) t.deleteProgram(e.p);
+    t.deleteBuffer(this.quad), t.deleteBuffer(this.dots);
+  }
+};
+var it = "http://www.w3.org/1999/xhtml";
+var K = "http://www.w3.org/2000/svg";
+var ze = new RegExp(
+  "^(?:" + [
+    "animation",
+    "transition",
+    "view-timeline",
+    "scroll-timeline",
+    "timeline-scope",
+    "view-transition",
+    "scroll-behavior",
+    "scroll-snap",
+    "scroll-margin",
+    "scroll-padding",
+    "scroll-marker",
+    "scroll-target",
+    "overscroll-behavior",
+    "anchor-",
+    "position-anchor",
+    "position-area",
+    "position-try",
+    "position-visibility",
+    "cursor$",
+    "pointer-events$",
+    "user-select$",
+    "-webkit-user-",
+    "-moz-user-",
+    "touch-action$",
+    "will-change$",
+    "resize$",
+    "caret-",
+    "interactivity$",
+    "app-region$",
+    "-webkit-app-region$",
+    "-webkit-tap-highlight",
+    "orphans$",
+    "widows$",
+    "page",
+    "break-",
+    "speak",
+    "interpolate-size$",
+    "field-sizing$",
+    "reading-flow$",
+    "reading-order$",
+    "-moz-window",
+    "-moz-force-broken",
+    "-moz-context-properties$",
+    "-moz-orient$",
+    "-webkit-line-grid",
+    "-webkit-nbsp-mode",
+    "-webkit-cursor",
+    "-webkit-touch-callout"
+  ].join("|") + ")"
+);
+var Be2 = /(?:^|-)(?:block|inline)(?:-|$)|^border-(?:start|end)-(?:start|end)-radius$/;
+var Oe2 = new Set(
+  "border-collapse border-spacing caption-side color color-scheme direction empty-cells font-family font-feature-settings font-kerning font-language-override font-optical-sizing font-palette font-size font-size-adjust font-stretch font-width font-style font-synthesis-weight font-synthesis-style font-synthesis-small-caps font-synthesis-position font-variant-alternates font-variant-caps font-variant-east-asian font-variant-emoji font-variant-ligatures font-variant-numeric font-variant-position font-variation-settings font-weight forced-color-adjust hanging-punctuation hyphenate-character hyphenate-limit-chars hyphens image-orientation image-rendering letter-spacing line-break line-height line-height-step list-style-image list-style-position list-style-type math-depth math-shift math-style overflow-wrap paint-order print-color-adjust quotes ruby-align ruby-position tab-size text-align text-align-last text-anchor text-autospace text-combine-upright text-decoration-skip-ink text-emphasis-color text-emphasis-position text-emphasis-style text-indent text-justify text-orientation text-rendering text-shadow text-size-adjust text-spacing-trim text-transform text-underline-offset text-underline-position text-wrap-mode text-wrap-style text-wrap white-space-collapse white-space visibility word-break word-spacing writing-mode fill fill-opacity fill-rule stroke stroke-dasharray stroke-dashoffset stroke-linecap stroke-linejoin stroke-miterlimit stroke-opacity stroke-width clip-rule color-interpolation color-interpolation-filters color-rendering shape-rendering marker-start marker-mid marker-end -webkit-font-smoothing -moz-osx-font-smoothing -webkit-text-fill-color -webkit-text-stroke-color -webkit-text-stroke-width -webkit-text-security -webkit-locale -webkit-rtl-ordering -webkit-text-orientation -webkit-writing-mode -webkit-line-break -webkit-border-horizontal-spacing -webkit-border-vertical-spacing -webkit-print-color-adjust -webkit-text-decorations-in-effect -webkit-text-size-adjust -webkit-hyphenate-character -webkit-text-emphasis-color -webkit-text-emphasis-position -webkit-text-emphasis-style -webkit-text-combine -webkit-ruby-position -webkit-text-zoom -webkit-box-direction -webkit-user-modify -moz-text-size-adjust -moz-tab-size -moz-box-direction -webkit-hyphens -webkit-text-underline-position -webkit-font-kerning -webkit-font-feature-settings".split(" ")
+);
+var Ue2 = /* @__PURE__ */ new Set([
+  "border-top-color",
+  "border-right-color",
+  "border-bottom-color",
+  "border-left-color",
+  "outline-color",
+  "text-decoration-color",
+  "column-rule-color",
+  "-webkit-text-decoration-color"
+]);
+var Ne2 = /* @__PURE__ */ new Set(["script", "style", "noscript", "template", "link", "meta", "title", "head", "base", "source", "track", "param", "datalist"]);
+var We2 = /* @__PURE__ */ new Set(["area", "br", "col", "embed", "hr", "img", "input", "wbr"]);
+var Ge = /^[A-Za-z_][\w.-]*$/;
+var qe2 = /^(?:(?:xlink|xml):)?[A-Za-z_][\w.-]*$/;
+var Ot = {
+  "*": ["dir", "lang"],
+  input: ["type", "placeholder", "disabled", "min", "max", "step", "size", "multiple", "readonly"],
+  textarea: ["placeholder", "rows", "cols", "disabled", "readonly"],
+  select: ["multiple", "size", "disabled"],
+  button: ["disabled", "type"],
+  option: ["disabled", "label"],
+  optgroup: ["disabled", "label"],
+  progress: ["value", "max"],
+  meter: ["value", "min", "max", "low", "high", "optimum"],
+  td: ["colspan", "rowspan"],
+  th: ["colspan", "rowspan"],
+  col: ["span"],
+  colgroup: ["span"],
+  ol: ["start", "reversed", "type"],
+  li: ["value"],
+  details: ["open"],
+  dialog: ["open"]
+};
+var U = null;
+var W = [];
+var G2 = [];
+var Tt = [];
+var kt = 0;
+var lt = 0;
+var Jt = -1;
+var te = -1;
+var ee2 = -1;
+var et = -1;
+var xt = [];
+var ie = [];
+var Mt = { inh: [], non: [] };
+var Rt = /* @__PURE__ */ new Map();
+function He2() {
+  if (U && U.frame.isConnected && U.frame.contentDocument === U.doc && U.hidden.isConnected) return true;
+  if (typeof document > "u") return false;
+  U == null || U.frame.remove(), U = null, Rt.clear();
+  const s = document.createElement("iframe");
+  s.setAttribute("aria-hidden", "true"), s.setAttribute("tabindex", "-1"), s.setAttribute("data-dw-skip", ""), s.style.cssText = "position:fixed;left:0;top:0;width:0;height:0;border:0;margin:0;padding:0;visibility:hidden;pointer-events:none;", (document.body ?? document.documentElement).appendChild(s);
+  const t = s.contentDocument, e = s.contentWindow;
+  if (!t || !e)
+    return s.remove(), false;
+  t.open(), t.write(`<!doctype html><html><head></head><body><div id="h" style="display:none"><svg xmlns="${K}"></svg></div></body></html>`), t.close();
+  const i = t.getElementById("h");
+  if (!i)
+    return s.remove(), false;
+  if (U = { frame: s, win: e, doc: t, hidden: i, svg: i.firstElementChild }, !W.length) {
+    const n = t.createElement("div");
+    i.appendChild(n);
+    const o = e.getComputedStyle(n), a = [], l = [];
+    for (let h = 0; h < o.length; h++) {
+      const f = o[h];
+      f.startsWith("--") || ze.test(f) || Be2.test(f) || (Oe2.has(f) ? a : l).push(f);
+    }
+    n.remove(), W = a, G2 = l, Tt = l.map((h) => Ue2.has(h)), kt = a.indexOf("color"), lt = a.indexOf("font-family"), Jt = l.indexOf("transform"), te = l.indexOf("transform-origin"), ee2 = l.indexOf("perspective-origin"), et = l.indexOf("appearance"), et < 0 && (et = l.indexOf("-webkit-appearance"));
+    const r = /^border-(?:top|right|bottom|left)-(?:width|style|color)$/, c = /^background-(?:color|image)$/, u = /^padding-(?:top|right|bottom|left)$/;
+    ie = l.map((h) => r.test(h) || c.test(h) || u.test(h)), xt = l.map((h, f) => r.test(h) || c.test(h) ? f : -1).filter((h) => h >= 0);
+  }
+  return Mt = se("div", it, ""), true;
+}
+function se(s, t, e) {
+  const i = t === K, n = i ? "svg:" + s : e ? s + ":" + e : s, o = Rt.get(n);
+  if (o) return o;
+  const a = U;
+  let l;
+  try {
+    l = i ? a.doc.createElementNS(K, s) : a.doc.createElement(s);
+  } catch {
+    l = a.doc.createElement("span");
+  }
+  e && l.setAttribute("type", e), (i && s !== "svg" ? a.svg : a.hidden).appendChild(l);
+  const r = a.win.getComputedStyle(l), c = { inh: W.map((u) => r.getPropertyValue(u)), non: G2.map((u) => r.getPropertyValue(u)) };
+  return l.remove(), Rt.set(n, c), c;
+}
+var V = /* @__PURE__ */ new Map();
+var vt = /* @__PURE__ */ new Map();
+var Xe2 = 400;
+function Ve2(s, t) {
+  if (V.size >= Xe2) {
+    const e = V.keys().next().value;
+    e !== void 0 && V.delete(e);
+  }
+  V.set(s, t);
+}
+function ne(s) {
+  return new Promise((t) => {
+    const e = new FileReader();
+    e.onload = () => t(typeof e.result == "string" ? e.result : null), e.onerror = () => t(null), e.readAsDataURL(s);
+  });
+}
+async function je2(s) {
+  try {
+    const t = new AbortController(), e = setTimeout(() => t.abort(), 4e3), i = await fetch(s, { signal: t.signal });
+    return clearTimeout(e), i.ok ? await i.text() : null;
+  } catch {
+    return null;
+  }
+}
+async function Z(s) {
+  try {
+    const t = new AbortController(), e = setTimeout(() => t.abort(), 4e3), i = await fetch(s, { signal: t.signal });
+    return clearTimeout(e), i.ok ? await ne(await i.blob()) : null;
+  } catch {
+    return null;
+  }
+}
+async function Ye2(s, t, e, i) {
+  try {
+    const n = document.createElement("canvas");
+    n.width = e, n.height = i;
+    const o = n.getContext("2d");
+    if (!o) return Z(t);
+    o.imageSmoothingQuality = "high", o.drawImage(s, 0, 0, e, i);
+    const a = await new Promise((l) => n.toBlob(l, "image/webp", 0.96));
+    if (a) return await ne(a);
+  } catch {
+  }
+  return Z(t);
+}
+function re(s, t) {
+  let e = vt.get(s);
+  return e || (e = t().catch(() => null).then((i) => {
+    Ve2(s, i), vt.delete(s);
+  }), vt.set(s, e)), e;
+}
+var Ut = [];
+var Et = "";
+var Nt = /* @__PURE__ */ new Map();
+var oe2 = (s) => s.trim().replace(/^(["'])(.*)\1$/, "$2");
+var Ft = (s) => oe2(s).toLowerCase();
+var Ke2 = (s) => s.trim().toLowerCase().replace(/\bnormal\b/g, "400").replace(/\bbold\b/g, "700") || "400";
+var Ze2 = (s) => s.toLowerCase().split(",").map((t) => t.trim().replace(/^u\+/, "").split("-").map((e) => e.replace(/^0+(?=.)/, "")).join("-")).filter(Boolean).join(",") || "0-10ffff";
+var ae = (s, t, e, i) => `${Ft(s)}|${t.trim().toLowerCase() || "normal"}|${Ke2(e)}|${Ze2(i)}`;
+function Qe2(s) {
+  const t = {};
+  let e = 0, i = "", n = 0;
+  const o = (a) => {
+    const l = s.slice(n, a), r = l.indexOf(":");
+    r > 0 && (t[l.slice(0, r).trim().toLowerCase()] = l.slice(r + 1).trim());
+  };
+  for (let a = 0; a < s.length; a++) {
+    const l = s[a];
+    i ? l === "\\" ? a++ : l === i && (i = "") : l === '"' || l === "'" ? i = l : l === "(" ? e++ : l === ")" ? e = Math.max(0, e - 1) : l === ";" && e === 0 && (o(a), n = a + 1);
+  }
+  return o(s.length), t;
+}
+var Je2 = [
+  "font-style",
+  "font-weight",
+  "font-stretch",
+  "font-width",
+  "unicode-range",
+  "font-feature-settings",
+  "font-variation-settings",
+  "ascent-override",
+  "descent-override",
+  "line-gap-override",
+  "size-adjust"
+];
+function Wt(s, t, e) {
+  const i = /@font-face\s*\{([^}]*)\}/gi;
+  let n;
+  for (; n = i.exec(s); ) {
+    const o = Qe2(n[1]), a = o["font-family"], l = o.src;
+    if (!a || !l) continue;
+    let r = `font-family:"${oe2(a).replace(/["\\]/g, "\\$&")}";`;
+    for (const c of Je2) o[c] && (r += `${c}:${o[c]};`);
+    e.push({
+      family: Ft(a),
+      key: ae(a, o["font-style"] ?? "", o["font-weight"] ?? "", o["unicode-range"] ?? ""),
+      descriptors: r,
+      src: l,
+      base: t
+    });
+  }
+}
+async function ti() {
+  const s = Array.from(document.styleSheets), t = s.length + "|" + s.map((o) => {
+    var a, l;
+    return o.href ?? ((l = (a = o.ownerNode) == null ? void 0 : a.textContent) == null ? void 0 : l.length) ?? 0;
+  }).join(",");
+  if (t === Et) return Ut;
+  const e = [], i = [], n = (o, a) => {
+    const l = o.href ?? document.baseURI;
+    let r;
+    try {
+      r = o.cssRules;
+    } catch {
+      if (o.href) {
+        const u = o.href;
+        let h = Nt.get(u);
+        h || Nt.set(u, h = je2(u)), i.push(h.then((f) => void (f && Wt(f, u, e))));
+      }
+      return;
+    }
+    const c = (u) => {
+      for (let h = 0; h < u.length; h++) {
+        const f = u[h];
+        if (f.constructor.name === "CSSFontFaceRule" || f.cssText.startsWith("@font-face")) Wt(f.cssText, l, e);
+        else if (f.styleSheet && a < 4) n(f.styleSheet, a + 1);
+        else if (f.cssRules && !f.cssText.startsWith("@keyframes"))
+          try {
+            c(f.cssRules);
+          } catch {
+          }
+      }
+    };
+    c(r);
+  };
+  for (const o of s) n(o, 0);
+  if (document.adoptedStyleSheets) for (const o of document.adoptedStyleSheets) n(o, 0);
+  return await Promise.all(i), Ut = e, Et = t, e;
+}
+function ei(s, t) {
+  const e = /url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*?))\s*\)(?:\s*format\(\s*["']?([\w-]+)["']?\s*\))?/g;
+  let i = null, n;
+  for (; n = e.exec(s); ) {
+    const o = n[1] ?? n[2] ?? n[3] ?? "";
+    let a = o;
+    if (!o.startsWith("data:"))
+      try {
+        a = new URL(o, t).href;
+      } catch {
+        continue;
+      }
+    const l = (n[4] ?? "").toLowerCase();
+    if (l === "woff2" || /\.woff2(?:[?#]|$)/i.test(a)) return { url: a, format: "woff2" };
+    i ?? (i = { url: a, format: l });
+  }
+  return i;
+}
+async function ii(s) {
+  if (!s.size || !document.fonts) return "";
+  const t = await ti();
+  if (!t.length) return "";
+  const e = /* @__PURE__ */ new Set();
+  document.fonts.forEach((l) => {
+    l.status === "loaded" && e.add(ae(l.family, l.style, l.weight, l.unicodeRange));
+  });
+  const i = t.filter((l) => s.has(l.family) && (e.has(l.key) || !/url\(/i.test(l.src))), n = [], o = i.map((l) => {
+    if (!/url\(/i.test(l.src)) return { f: l, source: null };
+    const r = ei(l.src, l.base);
+    return r && !r.url.startsWith("data:") && V.get("u:" + r.url) === void 0 && n.push(re("u:" + r.url, () => Z(r.url))), { f: l, source: r };
+  });
+  n.length && await Promise.all(n);
+  let a = "";
+  for (const { f: l, source: r } of o) {
+    if (!r) {
+      a += `@font-face{${l.descriptors}src:${l.src};}`;
+      continue;
+    }
+    const c = r.url.startsWith("data:") ? r.url : V.get("u:" + r.url);
+    c && (a += `@font-face{${l.descriptors}src:url("${c}")${r.format ? ` format("${r.format}")` : ""};}`);
+  }
+  return a;
+}
+var le2 = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g;
+var At = (s) => /[&<>\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/.test(s) ? s.replace(le2, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") : s;
+var X = (s) => /[&<"\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/.test(s) ? s.replace(le2, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;") : s;
+function ht(s, t, e) {
+  const i = V.get(t);
+  return i !== void 0 ? i : (s.missing.has(t) || s.missing.set(t, e), null);
+}
+var si = /url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*?))\s*\)/g;
+function ce(s, t) {
+  return s.replace(si, (e, i, n, o) => {
+    const a = i ?? n ?? o ?? "";
+    if (!a || a.startsWith("data:") || a.startsWith("#")) return e;
+    let l;
+    try {
+      l = new URL(a, document.baseURI).href;
+    } catch {
+      return e;
+    }
+    const r = l.indexOf("#");
+    if (r >= 0 && l.slice(0, r) === location.href.split("#")[0]) return `url("${l.slice(r)}")`;
+    const c = ht(t, "u:" + l, () => Z(l));
+    return c ? `url("${c}")` : "none";
+  });
+}
+function ni(s, t) {
+  for (const e of s.split(",")) t.families.add(Ft(e));
+}
+function ri(s, t) {
+  const e = s.currentSrc || s.src;
+  if (!e) return null;
+  if (e.startsWith("data:")) return e;
+  if (!s.complete || !s.naturalWidth) return null;
+  const i = s.naturalWidth, n = s.naturalHeight, o = Math.max(s.clientWidth, 1) * t.o.scale, a = Math.max(s.clientHeight, 1) * t.o.scale, l = Math.min(1, Math.max(o / i, a / n));
+  if (l > 0.62 || i * n < 4e5 || /\.svg(?:[?#]|$)/i.test(e)) return ht(t, "u:" + e, () => Z(e));
+  const r = Math.max(1, Math.ceil(i * l / 16) * 16), c = Math.max(1, Math.round(r * n / i));
+  return ht(t, `i:${e}|${r}`, () => Ye2(s, e, r, c));
+}
+function oi(s) {
+  try {
+    if (s instanceof HTMLCanvasElement) return s.width && s.height ? s.toDataURL() : null;
+    if (!s.videoWidth || s.readyState < 2) return null;
+    const t = document.createElement("canvas");
+    return t.width = s.videoWidth, t.height = s.videoHeight, t.getContext("2d").drawImage(s, 0, 0), t.toDataURL("image/jpeg", 0.92);
+  } catch {
+    return null;
+  }
+}
+function ai(s) {
+  if (!s) return "";
+  let t = "";
+  for (const e in s) t += `${e}:${s[e]};`;
+  return t;
+}
+function Gt(s, t, e, i) {
+  const n = getComputedStyle(s, t), o = n.getPropertyValue("content");
+  if (!o || o === "none" || o === "normal" || o === "-moz-alt-content" || n.getPropertyValue("display") === "none") return "";
+  let a = "", l = "";
+  for (let u = 0; u < W.length; u++) {
+    const h = n.getPropertyValue(W[u]);
+    u === kt && (l = h), h !== e[u] && (a += `${W[u]}:${h};`);
+  }
+  const r = Mt.non;
+  for (let u = 0; u < G2.length; u++) {
+    let h = n.getPropertyValue(G2[u]);
+    h !== r[u] && (Tt[u] && h === l || (h.indexOf("url(") >= 0 && (h = ce(h, i)), a += `${G2[u]}:${h};`));
+  }
+  const c = "dw" + i.classes++;
+  return i.rules.push(`.${c}${t}{${a}}`), c;
+}
+function he(s, t, e, i, n) {
+  var S, M, O, N2;
+  if (!(s === n.root) && ((M = (S = n.o).skip) != null && M.call(S, s))) return;
+  const a = s.namespaceURI, l = a === K;
+  if (!l && a !== it) return;
+  let r = s.localName;
+  if (!l && Ne2.has(r) || !Ge.test(r)) return;
+  const c = getComputedStyle(s);
+  if (c.getPropertyValue("display") === "none") return;
+  n.nodes++;
+  let u = "", h = null, f = false;
+  if (!l)
+    if (r === "img") {
+      const p = ri(s, n);
+      p && (u += ` src="${X(p)}"`);
+    } else if (r === "canvas" || r === "video") {
+      const p = oi(s);
+      r = "img", p && (u += ` src="${X(p)}"`);
+    } else if (r === "iframe" || r === "object" || r === "embed" || r === "audio")
+      r = "div", f = true;
+    else if (r === "textarea")
+      h = s.value;
+    else if (r === "input") {
+      const p = s;
+      p.type !== "file" && (u += ` value="${X(p.value)}"`), p.checked && (u += ' checked=""');
+    } else r === "option" && s.selected && (u += ' selected=""');
+  const w = !l && (r === "input" || r === "button") ? (s.getAttribute("type") ?? "").toLowerCase() : "", x = se(r, a, w), d = l ? x : Mt, v = new Array(W.length);
+  let g = "";
+  const A2 = x.inh, b = d.inh;
+  for (let p = 0; p < W.length; p++) {
+    const R2 = c.getPropertyValue(W[p]);
+    v[p] = R2, (t === null || A2[p] !== b[p] || R2 !== t[p]) && (g += `${W[p]}:${R2};`);
+  }
+  const m = v[kt];
+  (t === null || v[lt] !== t[lt]) && ni(v[lt], n);
+  const y = x.non, C = d.non, _2 = !i && c.getPropertyValue("transform") === "none" && (c.getPropertyValue("translate") || "none") === "none" && (c.getPropertyValue("rotate") || "none") === "none" && (c.getPropertyValue("scale") || "none") === "none" && (c.getPropertyValue("offset-path") || "none") === "none";
+  let F = false;
+  if (!l && et >= 0 && y[et] !== "none")
+    for (let p = 0; p < xt.length; p++) {
+      const R2 = xt[p];
+      if (c.getPropertyValue(G2[R2]) !== y[R2]) {
+        F = true;
+        break;
+      }
+    }
+  for (let p = 0; p < G2.length; p++) {
+    let R2 = c.getPropertyValue(G2[p]);
+    const T = C[p], $ = y[p] === T && !(F && ie[p]);
+    if (p === Jt && i)
+      R2 = R2 === "none" ? i : `${i} ${R2}`;
+    else if ($ && (R2 === T || Tt[p] && R2 === m || p === te && _2 || p === ee2 && c.getPropertyValue("perspective") === "none"))
+      continue;
+    R2.indexOf("url(") >= 0 && (R2 = ce(R2, n)), g += `${G2[p]}:${R2};`;
+  }
+  g += ai((N2 = (O = n.o).force) == null ? void 0 : N2.call(O, s));
+  const k = Gt(s, "::before", v, n), L = Gt(s, "::after", v, n);
+  if (l) {
+    const p = s.attributes;
+    for (let R2 = 0; R2 < p.length; R2++) {
+      const { name: T, value: $ } = p[R2];
+      if (T === "style" || T === "class" || T === "xmlns" || T.startsWith("on") || T.startsWith("xmlns:") || !qe2.test(T)) continue;
+      let P = $;
+      if ((T === "href" || T === "xlink:href") && P && !P.startsWith("#") && !P.startsWith("data:")) {
+        let D = P;
+        try {
+          D = new URL(P, document.baseURI).href;
+        } catch {
+          continue;
+        }
+        const E2 = ht(n, "u:" + D, () => Z(D));
+        if (!E2) continue;
+        P = E2;
+      }
+      u += ` ${T}="${X(P)}"`;
+    }
+  } else {
+    for (const R2 of Ot["*"]) {
+      const T = s.getAttribute(R2);
+      T !== null && (u += ` ${R2}="${X(T)}"`);
+    }
+    const p = Ot[r];
+    if (p)
+      for (const R2 of p) {
+        const T = s.getAttribute(R2);
+        T !== null && (u += ` ${R2}="${X(T)}"`);
+      }
+  }
+  const z = k && L ? `${k} ${L}` : k || L, B = `<${r}${a !== e ? ` xmlns="${a}"` : ""}${z ? ` class="${z}"` : ""} style="${X(g)}"${u}`;
+  if (!l && We2.has(r)) {
+    n.out.push(B + "/>");
+    return;
+  }
+  if (n.out.push(B + ">"), h !== null) n.out.push(At(h));
+  else if (!f) {
+    const p = s.scrollLeft, R2 = s.scrollTop, T = p || R2 ? `translate(${-p}px,${-R2}px)` : "", $ = s.shadowRoot;
+    let P = $ ? $.childNodes : s.childNodes;
+    if (!l && r === "slot") {
+      const D = s.assignedNodes({ flatten: true });
+      D.length && (P = D);
+    }
+    for (let D = 0; D < P.length; D++) {
+      const E2 = P[D];
+      E2.nodeType === 1 ? he(E2, v, a, T, n) : E2.nodeType === 3 && n.out.push(At(E2.data));
+    }
+  }
+  n.out.push(`</${r}>`);
+}
+function qt(s, t) {
+  const e = { o: t, root: s, out: [], rules: [], classes: 0, nodes: 0, missing: /* @__PURE__ */ new Map(), families: /* @__PURE__ */ new Set() };
+  return he(s, null, it, "", e), e;
+}
+var li = { "%": "%25", "#": "%23", "\n": "%0A", "\r": "%0D", "	": "%09" };
+function ci(s) {
+  return new Promise((t, e) => {
+    const i = new Image();
+    i.onload = () => t(i), i.onerror = () => e(new Error("distortion-waves: the snapshot would not load")), i.src = "data:image/svg+xml;charset=utf-8," + s.replace(/[%#\n\r\t]/g, (n) => li[n]);
+  });
+}
+function hi(s) {
+  return !s || s === "transparent" || /(?:,|\/)\s*0(?:\.0+)?%?\s*\)$/.test(s);
+}
+function ui(s) {
+  for (let t = s.parentElement; t; t = t.parentElement) {
+    const e = getComputedStyle(t).backgroundColor;
+    if (!hi(e)) return e;
+  }
+  return "#fff";
+}
+var fi = typeof navigator < "u" && /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg\//.test(navigator.userAgent);
+var di = typeof CSS < "u" && typeof CSS.supports == "function" && CSS.supports("zoom", "2") && !(typeof navigator < "u" && /Firefox\//.test(navigator.userAgent));
+async function mi(s, t) {
+  if (!He2()) throw new Error("distortion-waves: no document to read styles in");
+  const e = performance.now();
+  let i = qt(s, t), n = performance.now() - e;
+  if (i.missing.size) {
+    await Promise.all(Array.from(i.missing, ([A2, b]) => re(A2, b)));
+    const g = performance.now();
+    i = qt(s, t), n += performance.now() - g;
+  }
+  const o = await ii(i.families), a = performance.now(), l = +t.width.toFixed(3), r = +t.height.toFixed(3), c = Math.max(1, Math.round(t.width * t.scale)), u = Math.max(1, Math.round(t.height * t.scale)), h = o.length > 0 || i.out.some((g) => g.indexOf("data:") >= 0), f = `<style>${At(o + i.rules.join(""))}</style>` + i.out.join(""), w = di && t.scale !== 1 ? `<svg xmlns="${K}" xmlns:xlink="http://www.w3.org/1999/xlink" width="${c}" height="${u}" viewBox="0 0 ${c} ${u}"><foreignObject x="0" y="0" width="${c}" height="${u}"><div xmlns="${it}" style="position:relative;width:${c}px;height:${u}px;overflow:hidden;"><div style="position:relative;width:${l}px;height:${r}px;overflow:hidden;zoom:${+t.scale.toFixed(4)};">` + f + "</div></div></foreignObject></svg>" : `<svg xmlns="${K}" xmlns:xlink="http://www.w3.org/1999/xlink" width="${l}" height="${r}" viewBox="0 0 ${l} ${r}"><foreignObject x="0" y="0" width="${l}" height="${r}"><div xmlns="${it}" style="position:relative;width:${l}px;height:${r}px;overflow:hidden;">` + f + "</div></foreignObject></svg>", x = await ci(w);
+  try {
+    await x.decode();
+  } catch {
+  }
+  fi && h && await new Promise((g) => setTimeout(g, 60));
+  const d = t.into ?? document.createElement("canvas");
+  (d.width !== c || d.height !== u) && (d.width = c, d.height = u);
+  const v = d.getContext("2d", { alpha: false });
+  if (!v) throw new Error("distortion-waves: no 2D canvas");
+  return v.setTransform(1, 0, 0, 1, 0, 0), v.fillStyle = "#fff", v.fillRect(0, 0, c, u), v.fillStyle = t.background, v.fillRect(0, 0, c, u), v.drawImage(x, 0, 0, c, u), { canvas: d, walk: n, raster: performance.now() - a, nodes: i.nodes, size: w.length };
+}
+function pi() {
+  Et = "";
+}
+var gi = 393 * 852;
+var vi = ut(0.22, 1, 0.36, 1);
+var Ht = (s) => s;
+var wi = 0.12;
+var bi = 150;
+var yi = 300;
+var xi = 9e6;
+var Ri = 3e4;
+var Ei = 2e3;
+var Ai = "button, a[href], [role=button], input, select, textarea, summary, label, [data-wave-source]";
+var Xt = (s, t, e) => Math.min(Math.max(s, t), e);
+var at = (s) => parseFloat(s) || 0;
+var Vt = (s) => {
+  const t = window;
+  typeof t.requestIdleCallback == "function" ? t.requestIdleCallback(s, { timeout: 600 }) : window.setTimeout(s, 1);
+};
+var jt = /* @__PURE__ */ new Map();
+function Si(s, t) {
+  if (!s) return t;
+  if (typeof s != "string") return s;
+  if (s in ct) return ct[s];
+  if (!/^#?[0-9a-f]{6}$/i.test(s)) return t;
+  const e = s.replace("#", "").toLowerCase();
+  let i = jt.get(e);
+  return i || (i = ge2(ve2(e)), jt.set(e, i)), i;
+}
+function Ti(s, t) {
+  if (s === t) return true;
+  if (!s || !t) return false;
+  const e = Object.keys(s);
+  if (e.length !== Object.keys(t).length) return false;
+  const i = s, n = t;
+  for (const o of e) if (i[o] !== n[o]) return false;
+  return true;
+}
+var ki = ["content"];
+var Mi = ["content", "revealed"];
+var wt = () => ({ canvas: null, ready: false, stale: true, busy: false, dirty: 0, cost: 0, last: 0, began: 0, broken: false, nodes: 0, size: 0, walk: 0, raster: 0, count: 0 });
+function bt(s, t, e) {
+  s.style.opacity = t >= 1 ? "" : String(Math.max(t, 0)), s.style.pointerEvents = e ? "" : "none", s.toggleAttribute("inert", !e), e ? s.removeAttribute("aria-hidden") : s.setAttribute("aria-hidden", "true");
+}
+var Fi = class {
+  constructor(t, e, i = null) {
+    this.opts = {}, this.first = true, this.destroyed = false, this.canvas = null, this.renderer = null, this.failed = false, this.positioned = false, this.geom = null, this.geomDirty = true, this.epoch = 0, this.style = Ct("vertical"), this.styleDirty = true, this.total = tt(this.style), this.particles = [], this.particlesKey = "", this.dots = { data: new Float32Array(0), count: 0 }, this.front = yt(), this.probe = yt(), this.spot = { x: 0, y: 0, a: 0 }, this.frame = { floor: 0, gain: 0, round: true, same: true }, this.patch = null, this.primed = false, this.slots = { content: wt(), revealed: wt() }, this.waiting = { content: false, revealed: false }, this.p = 0, this.run = null, this.runAt = 0, this.raf = 0, this.scrubbing = false, this.fading = false, this.mode = null, this.lensAt = null, this.lastProp = void 0, this.shown = NaN, this.srcEl = null, this.srcCss = { x: 0, y: 0, w: 1, h: 1 }, this.focusCss = null, this.src = { x: 0, y: 0, w: 1, h: 1 }, this.focus = null, this.held = false, this.playOpts = null, this.launchAt = 0, this.clearAt = 1, this.press = null, this.pointerInside = false, this.focusInside = false, this.refreshTimer = 0, this.releaseTimer = 0, this.abort = new AbortController(), this.still = null, this.lastGain = 0, this.lastFloor = 0, this.lastDraw = 0, this.tick = (n) => {
+      this.raf = 0;
+      const o = this.run;
+      if (!o) {
+        this.scrubbing && this.paint(n);
+        return;
+      }
+      o.t0 < 0 && (o.t0 = n);
+      const a = o.dur > 0 ? (n - o.t0) / o.dur : 1;
+      if (a >= 1) {
+        this.finish();
+        return;
+      }
+      this.p = o.from + (o.to - o.from) * o.ease(a), this.paint(n), this.raf = requestAnimationFrame(this.tick);
+    }, this.root = t, this.a = e, this.b = i, getComputedStyle(t).position === "static" && (t.style.position = "relative", this.positioned = true), this.still = typeof matchMedia == "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null, this.observer = new MutationObserver((n) => this.onMutations(n)), this.observer.observe(t, { subtree: true, childList: true, attributes: true, characterData: true }), this.resizer = new ResizeObserver(() => this.onResize()), this.resizer.observe(t), this.listen();
+  }
+  // ─── The outside ───
+  /** The options as they now stand. Cheap when nothing has changed: call it
+      on every render. */
+  update(t) {
+    if (this.destroyed) return;
+    const e = this.opts;
+    this.opts = t;
+    const i = this.first;
+    this.first = false, (i || e.type !== t.type || e.palette !== t.palette || !Ti(e.waveStyle, t.waveStyle)) && (this.styleDirty = true), (i || e.scale !== t.scale || e.resolution !== t.resolution || e.cornerRadius !== t.cornerRadius) && (this.geomDirty = true);
+    const n = t.revealed, o = n !== void 0 && n !== this.lastProp;
+    if (n !== void 0 && (this.lastProp = n), t.scrub != null) {
+      this.scrubTo(t.scrub);
+      return;
+    }
+    if (this.scrubbing) {
+      this.scrubbing = false, this.go(n ?? this.p >= 0.5 ? 1 : 0);
+      return;
+    }
+    if (i) {
+      this.p = n ? 1 : 0, this.held = false, this.show(this.p), t.prewarm !== false && this.warm();
+      return;
+    }
+    if (o) {
+      this.go(n ? 1 : 0);
+      return;
+    }
+    (this.styleDirty || this.geomDirty) && !this.run && this.p > 0 && this.p < 1 && this.invalidate();
+  }
+  /** The second view's element, when it comes or goes. */
+  setRevealedLayer(t) {
+    var e;
+    t !== this.b && (this.b = t, this.slots.revealed = wt(), (e = this.renderer) == null || e.clearScreen("revealed"), this.shown = NaN, !this.run && !this.scrubbing && this.show(this.p >= 1 ? 1 : 0));
+  }
+  /** Runs the wave from the start, whatever was showing. */
+  play(t) {
+    this.destroyed || (this.halt(), this.scrubbing = false, this.p = 0, this.held = false, this.show(0), this.playOpts = t ?? null, this.go(1));
+  }
+  /** Runs it back to the first view. */
+  reverse() {
+    this.destroyed || (this.scrubbing = false, this.go(0));
+  }
+  /** Straight back to the first view, with no wave. */
+  reset() {
+    var t;
+    this.destroyed || (this.halt(), this.scrubbing = false, this.p = 0, this.held = false, this.mode = null, (t = this.renderer) == null || t.clear(), this.canvas && (this.canvas.style.display = "none"), this.show(0), this.rest());
+  }
+  /** Takes the pictures now, so the next wave starts with its lens. */
+  async prepare() {
+    this.destroyed || this.opts.capture === false || this.motionless() || !this.ensureRenderer() || (this.flush(), await Promise.all(this.needed().map((t) => this.fresh(t) ? void 0 : this.capture(t))));
+  }
+  /** What the wave is doing, for a bench. */
+  get debug() {
+    const t = (e) => ({ ready: e.ready, stale: e.stale, busy: e.busy, cost: e.cost, walk: e.walk, raster: e.raster, nodes: e.nodes, size: e.size, count: e.count });
+    return {
+      progress: this.p,
+      running: !!this.run,
+      mode: this.fading ? "fade" : this.mode,
+      gain: this.lastGain,
+      floor: this.lastFloor,
+      draw: this.lastDraw,
+      clearAt: this.clearAt,
+      duration: this.total,
+      geometry: this.geom,
+      source: this.src,
+      webgl: !!this.renderer && !this.renderer.lost,
+      content: t(this.slots.content),
+      revealed: t(this.slots.revealed)
+    };
+  }
+  destroy() {
+    this.destroyed || (this.destroyed = true, this.halt(), clearTimeout(this.refreshTimer), clearTimeout(this.releaseTimer), this.abort.abort(), this.observer.disconnect(), this.resizer.disconnect(), this.dropRenderer(), this.positioned && (this.root.style.position = ""));
+  }
+  // ─── Geometry and style ───
+  measure() {
+    var R2, T;
+    this.geomDirty = false;
+    const t = this.root, e = t.getBoundingClientRect(), i = getComputedStyle(t), n = t.offsetWidth;
+    let o = n > 0 && e.width > 0 ? e.width / n : 1;
+    (!(o > 0) || Math.abs(o - 1) < 0.01) && (o = 1);
+    const a = at(i.borderLeftWidth), l = at(i.borderTopWidth), r = at(i.borderRightWidth), c = at(i.borderBottomWidth), u = e.width / o, h = e.height / o, f = Math.max(u - a - r, 1), w = Math.max(h - l - c, 1), x = Math.min(u, h) / 2, d = ($, P) => {
+      const D = $.split(" ")[0], E2 = parseFloat(D) || 0;
+      return Math.max(Math.min(D.endsWith("%") ? E2 / 100 * u : E2, x) - P, 0);
+    }, v = d(i.borderTopLeftRadius, a), g = d(i.borderTopRightRadius, r), A2 = d(i.borderBottomRightRadius, r), b = d(i.borderBottomLeftRadius, a), m = this.opts.cornerRadius, y = m != null && m >= 0 ? m : Math.max(v, g, A2, b), C = m != null && m >= 0 && v + g + A2 + b === 0 ? `${m}px` : `${v}px ${g}px ${A2}px ${b}px`, _2 = this.opts.scale ?? "auto", F = typeof _2 == "number" && _2 > 0 ? _2 : Xt(Math.sqrt(f * w / gi), 0.6, 2.2), k = ((R2 = this.renderer) == null ? void 0 : R2.maxTextureSize) || 4096, L = this.opts.resolution && this.opts.resolution > 0 ? this.opts.resolution : (window.devicePixelRatio || 1) * o, z = Math.min(L, Math.sqrt(xi / (f * w)), k / f, k / w), B = Math.max(1, Math.round(f * z)), S = Math.max(1, Math.round(w * z)), M = this.geom, O = !M || M.W !== B || M.H !== S || M.w !== f || M.h !== w || M.bl !== a || M.bt !== l, N2 = !M || M.k !== F || M.radius !== y;
+    this.geom = { w: f, h: w, bw: u, bh: h, bl: a, bt: l, anc: o, k: F, vw: f / F, vh: w / F, bs: z, W: B, H: S, radius: y, radii: C };
+    const p = this.canvas;
+    if (p && ((p.width !== B || p.height !== S) && (p.width = B, p.height = S), p.style.borderRadius !== C && (p.style.borderRadius = C)), O && (this.epoch++, this.slots.content.stale = true, this.slots.revealed.stale = true), (O || N2 || this.styleDirty) && (this.restyle(), this.run || this.scrubbing)) {
+      if ((T = this.srcEl) != null && T.isConnected) {
+        const $ = this.srcEl.getBoundingClientRect();
+        $.width > 0 && $.height > 0 && (this.srcCss = this.local($));
+      }
+      this.retime();
+    }
+  }
+  /** A viewport rectangle in the element's own CSS pixels. */
+  local(t) {
+    const e = this.geom, i = this.root.getBoundingClientRect();
+    return { x: (t.left - i.left) / e.anc - e.bl, y: (t.top - i.top) / e.anc - e.bt, w: t.width / e.anc, h: t.height / e.anc };
+  }
+  restyle() {
+    const t = this.geom;
+    if (!t) return;
+    this.styleDirty = false;
+    const e = this.opts, i = Ct(e.type ?? "vertical"), n = e.waveStyle;
+    if (n) {
+      const l = i, r = n;
+      for (const c in r) {
+        const u = r[c];
+        c !== "palette" && c !== "type" && c !== "cornerRadius" && typeof u == "number" && isFinite(u) && (l[c] = u);
+      }
+    }
+    i.palette = Si(e.palette ?? (n == null ? void 0 : n.palette), i.palette), i.cornerRadius = t.radius / t.k;
+    const o = Math.sqrt(t.k);
+    i.hairlineWidth /= o, i.particleSize /= o, this.style = i, this.total = tt(i);
+    const a = `${Math.round(i.particleCount)}|${i.particleSize}|${i.particleLife}`;
+    a !== this.particlesKey && (this.particlesKey = a, this.particles = Fe2(i), this.dots.data.length < this.particles.length * 3 && (this.dots = { data: new Float32Array(this.particles.length * 3), count: 0 }));
+  }
+  /** Where the wave starts, read as it leaves. */
+  aim(t) {
+    var w, x;
+    const e = this.opts, i = ((w = this.playOpts) == null ? void 0 : w.source) ?? e.source;
+    if (t === 0 && this.held && i == null) return;
+    const n = this.geom, o = performance.now(), a = this.press && o - this.press.t < Ei ? this.press : null;
+    let l = null, r = null;
+    if (i && typeof i.getBoundingClientRect == "function" ? l = i : i && "current" in i ? l = i.current : i && (r = i), !l && !r) {
+      if ((x = a == null ? void 0 : a.el) != null && x.isConnected) l = a.el;
+      else if (!a) {
+        const d = document.activeElement;
+        d && d !== this.root && this.root.contains(d) && (l = d);
+      }
+    }
+    if (l) {
+      const d = l.getBoundingClientRect();
+      d.width > 0 && d.height > 0 ? r = this.local(d) : l = null;
+    }
+    const c = e.type ?? "vertical", u = a ? this.local({ left: a.x, top: a.y, width: 0, height: 0 }) : null;
+    let h = null;
+    const f = this.playOpts && "focus" in this.playOpts ? this.playOpts.focus : e.focus;
+    if (f !== void 0 ? h = f : u && (!l || l === a.el) && (h = { x: u.x, y: u.y }), !r) {
+      const d = n.k;
+      if (c === "center") {
+        const v = u ?? { x: n.w / 2, y: n.h / 2 };
+        r = { x: v.x - 29 * d, y: v.y - 29 * d, w: 58 * d, h: 58 * d };
+      } else if (c === "horizontal") {
+        const v = Math.min(n.h * 0.5, 240 * d);
+        r = { x: -20 * d, y: (n.h - v) / 2, w: 40 * d, h: v };
+      } else {
+        const v = Math.min(n.w - 48 * d, 345 * d);
+        r = { x: (n.w - v) / 2, y: n.h - 82 * d, w: v, h: 58 * d };
+      }
+    }
+    this.srcEl = l, this.srcCss = r, this.focusCss = h;
+  }
+  /** The source in points, and the moments the run turns on. */
+  retime() {
+    const t = this.geom, e = this.style, i = t.k, n = this.srcCss;
+    this.src = { x: n.x / i, y: n.y / i, w: n.w / i, h: n.h / i }, this.focus = this.focusCss ? { x: this.focusCss.x / i, y: this.focusCss.y / i } : null, this.total = tt(e), this.launchAt = e.anticipation / this.total;
+    const o = (r) => dt(r, this.src, t.vw, t.vh, e, this.focus, this.probe).hasCleared;
+    if (!o(1)) {
+      this.clearAt = 1;
+      return;
+    }
+    let a = this.launchAt, l = 1;
+    for (let r = 0; r < 22; r++) {
+      const c = (a + l) / 2;
+      o(c) ? l = c : a = c;
+    }
+    this.clearAt = l;
+  }
+  // ─── The run ───
+  motionless() {
+    var e;
+    const t = this.opts.reducedMotion ?? "system";
+    return t === "always" || t === "system" && !!((e = this.still) != null && e.matches);
+  }
+  needed() {
+    return this.b ? Mi : ki;
+  }
+  fresh(t) {
+    const e = this.slots[t];
+    return e.ready && !e.stale;
+  }
+  halt() {
+    cancelAnimationFrame(this.raf), this.raf = 0, this.run = null, this.fading = false, this.playOpts = this.playOpts && null;
+  }
+  go(t) {
+    var n;
+    if (this.destroyed) return;
+    clearTimeout(this.refreshTimer), clearTimeout(this.releaseTimer), this.flush();
+    const e = !this.run && (this.p <= 0 || this.p >= 1);
+    if (e && this.p === t) {
+      this.playOpts = null;
+      return;
+    }
+    if (cancelAnimationFrame(this.raf), this.raf = 0, this.motionless() || !this.ensureRenderer()) {
+      (n = this.renderer) == null || n.clear(), this.canvas && (this.canvas.style.display = "none"), this.fading = true, this.mode = null, this.run = { from: this.p, to: t, t0: -1, dur: yi * Math.abs(t - this.p), ease: Ht }, this.raf = requestAnimationFrame(this.tick);
+      return;
+    }
+    this.fading = false, this.measure(), (e || this.geomDirty) && (this.aim(t), this.mode = null), this.retime(), this.playOpts = null;
+    const i = this.total;
+    if (this.run = {
+      from: this.p,
+      to: t,
+      t0: -1,
+      dur: (t === 1 ? i : i / Math.max(this.style.returnSpeed, 0.05)) * 1e3,
+      ease: t === 1 ? Ht : vi
+    }, e) {
+      const o = this.opts.capture !== false;
+      this.runAt = performance.now();
+      let a = o;
+      for (const l of this.needed()) {
+        const r = this.fresh(l);
+        this.waiting[l] = o && !r, r || (a = false, o && !this.slots[l].busy && this.capture(l));
+      }
+      this.lensAt = a ? -1 / 0 : null;
+    }
+    this.canvas.style.display = "block", this.raf = requestAnimationFrame(this.tick);
+  }
+  paint(t) {
+    if (this.fading || !this.renderer || this.renderer.lost) {
+      this.show(this.p);
+      return;
+    }
+    const e = performance.now();
+    this.draw(t), this.lastDraw = performance.now() - e;
+  }
+  invalidate() {
+    !this.raf && !this.destroyed && (this.raf = requestAnimationFrame(this.tick));
+  }
+  finish() {
+    var e, i;
+    const t = this.run.to;
+    this.run = null, this.p = t, this.fading = false, this.mode = null, this.lensAt = null, this.waiting.content = this.waiting.revealed = false, this.lastGain = this.lastFloor = 0, this.held = t === 1, this.renderer && !this.renderer.lost && this.renderer.clear(), this.canvas && (this.canvas.style.display = "none"), this.show(t), this.rest(), (i = (e = this.opts).onFinish) == null || i.call(e, t === 1);
+  }
+  scrubTo(t) {
+    const e = Xt(t, 0, 1);
+    if (!this.scrubbing) {
+      const i = !this.run && (this.p <= 0 || this.p >= 1);
+      if (this.halt(), this.scrubbing = true, clearTimeout(this.refreshTimer), clearTimeout(this.releaseTimer), this.flush(), this.motionless() || !this.ensureRenderer())
+        this.fading = true;
+      else {
+        if (this.measure(), i && (this.aim(1), this.mode = null), this.retime(), this.waiting.content = this.waiting.revealed = false, this.lensAt = -1 / 0, this.opts.capture !== false)
+          for (const n of this.needed()) !this.fresh(n) && !this.slots[n].busy && this.capture(n);
+        this.canvas.style.display = "block";
+      }
+    }
+    e === this.p && this.shown === this.shown && !this.styleDirty && !this.geomDirty || (this.p = e, this.invalidate());
+  }
+  /** One frame of the wave at `this.p`. */
+  draw(t) {
+    const e = this.renderer;
+    this.geomDirty ? this.measure() : this.styleDirty && (this.restyle(), this.retime());
+    const i = this.geom, n = this.style, o = this.p;
+    if (o <= 0 || o >= 1) {
+      e.clear(), this.lastGain = this.lastFloor = 0, this.show(o >= 1 ? 1 : 0);
+      return;
+    }
+    const a = !!this.b, l = dt(o, this.src, i.vw, i.vh, n, this.focus, this.front), r = this.slots.content, c = this.slots.revealed, u = this.opts.capture !== false, h = u && r.ready && !this.waiting.content && (!a || c.ready && !this.waiting.revealed);
+    let f = 0;
+    h && (this.lensAt === null && (this.lensAt = t), f = this.scrubbing || this.lensAt === -1 / 0 ? 1 : I(0, bi, t - this.lensAt));
+    let w = 0, x = true, d = h;
+    const v = wi / this.total;
+    a && (!this.scrubbing && this.mode === null && o > this.launchAt && o < this.clearAt + v && (this.mode = h ? "lens" : "plain"), !this.scrubbing && this.mode !== null && (d = this.mode === "lens"), d ? (x = false, o >= this.clearAt ? (this.show(1), w = 1 - I(this.clearAt, this.clearAt + v, o)) : this.show(0)) : (f = 0, this.show(l.hasCleared ? 1 : l.launched ? I(0.08, 0.7, l.moved) : 0))), this.lastGain = f, this.lastFloor = w, e.setSize(i.vw, i.vh), e.setBlur(n.blur);
+    const g = Dt(o * this.total, i.vw, i.vh, n.cornerRadius, n.rimPulse), A2 = this.dots;
+    let b = 0;
+    if (l.time > 0) {
+      const y = this.src, C = this.particles, _2 = this.spot;
+      for (let F = 0; F < C.length; F++) {
+        const k = C[F];
+        Le2(k, l, y, n, _2), !(_2.a <= 2e-3) && (A2.data[b * 3] = _2.x, A2.data[b * 3 + 1] = _2.y, A2.data[b * 3 + 2] = Math.floor(k.size * 10) + Math.min(_2.a, 0.999), b++);
+      }
+    }
+    A2.count = b;
+    const m = this.frame;
+    m.floor = w, m.gain = f, m.same = x, h && this.patchLive(), e.render(l, n, g, A2, m), u && this.chase(t, l, f > 0 && (l.energy > 0 || l.gravity > 0) || w > 0 || a && d && l.launched && o < this.clearAt + v);
+  }
+  /** Copies each live canvas (`<canvas data-dw-live>`) in a view onto that
+      view's screen, over the part of the picture it covers, so the wave
+      bends it as it animates. The picture leaves these canvases out; each
+      frame lays the canvas over that part of the picture again. */
+  patchLive() {
+    const t = this.renderer, e = this.geom;
+    if (!t || !e) return;
+    const i = this.root.querySelectorAll("canvas[data-dw-live]");
+    if (!i.length) return;
+    let n = false, o = false;
+    for (let a = 0; a < i.length; a++) {
+      const l = i[a], r = this.a.contains(l) ? "content" : this.b && this.b.contains(l) ? "revealed" : null;
+      if (!r || !l.width || !l.height) continue;
+      const c = this.slots[r].canvas;
+      if (!c || !t.has(r)) continue;
+      const u = this.local(l.getBoundingClientRect()), h = e.bs, f = u.x * h, w = u.y * h, x = Math.max(0, Math.floor(f)), d = Math.max(0, Math.floor(w)), v = Math.min(c.width, Math.ceil(f + u.w * h)), g = Math.min(c.height, Math.ceil(w + u.h * h));
+      if (v <= x || g <= d) continue;
+      const A2 = v - x, b = g - d;
+      let m = this.patch;
+      m || (m = this.patch = document.createElement("canvas")), (m.width !== A2 || m.height !== b) && (m.width = A2, m.height = b);
+      const y = m.getContext("2d");
+      if (!y) return;
+      y.setTransform(1, 0, 0, 1, 0, 0), y.globalCompositeOperation = "copy", y.drawImage(c, x, d, A2, b, 0, 0, A2, b), y.globalCompositeOperation = "source-over", y.drawImage(l, 0, 0, l.width, l.height, f - x, w - d, u.w * h, u.h * h), t.patchScreen(r, m, x, d), r === "content" ? n = true : o = true;
+    }
+    n && t.reblur("content"), o && t.reblur("revealed");
+  }
+  /** Keeps the pictures up with the element while the wave is out. */
+  chase(t, e, i) {
+    const n = this.opts.live ?? true, o = this.needed();
+    for (let a = 0; a < o.length; a++) {
+      const l = o[a], r = this.slots[l];
+      if (!(r.busy || r.broken)) {
+        if (this.waiting[l] || !r.ready) {
+          this.capture(l);
+          continue;
+        }
+        if (n === false || !i || this.scrubbing) {
+          this.scrubbing && r.stale && this.capture(l);
+          continue;
+        }
+        t - r.last < Math.max(90, r.cost * 6) || (!r.stale && n === "animations" && this.animating(l) && (r.stale = true), r.stale && this.capture(l));
+      }
+    }
+  }
+  animating(t) {
+    const e = t === "content" ? this.a : this.b;
+    return !e || typeof e.getAnimations != "function" ? false : e.getAnimations({ subtree: true }).some((i) => i.playState === "running");
+  }
+  /** Which view the element shows: 0 the first, 1 the second, between them
+      the second fading in over the first. */
+  show(t) {
+    if (t === this.shown) return;
+    this.shown = t;
+    const e = this.b;
+    if (!e)
+      bt(this.a, 1, true);
+    else {
+      const i = t > 0.5;
+      bt(this.a, t >= 1 ? 0 : 1, !i), bt(e, t, i);
+    }
+    this.flush();
+  }
+  // ─── Pictures ───
+  ensureRenderer() {
+    if (this.renderer) return this.renderer.lost ? null : this.renderer;
+    if (this.failed || this.destroyed) return null;
+    const t = document.createElement("canvas");
+    t.setAttribute("data-dw-skip", ""), t.setAttribute("aria-hidden", "true");
+    const e = t.style;
+    e.position = "absolute", e.left = e.top = "0", e.width = e.height = "100%", e.pointerEvents = "none", e.zIndex = "1", e.display = "none";
+    const i = new Bt(t, { alpha: true });
+    if (!i.ok)
+      return this.failed = true, null;
+    const n = { signal: this.abort.signal };
+    return t.addEventListener(
+      "webglcontextlost",
+      (o) => {
+        o.preventDefault(), this.slots.content.ready = this.slots.revealed.ready = false, this.run && this.finish();
+      },
+      n
+    ), t.addEventListener(
+      "webglcontextrestored",
+      () => {
+        this.destroyed || this.canvas !== t || (this.renderer = new Bt(t, { alpha: true }), this.primed = false, this.slots.content.stale = this.slots.revealed.stale = true, this.scheduleRefresh(true));
+      },
+      n
+    ), this.root.appendChild(t), this.canvas = t, this.renderer = i, this.primed = false, this.slots.content.ready = this.slots.revealed.ready = false, this.geomDirty = true, this.flush(), i;
+  }
+  dropRenderer() {
+    var i, n;
+    const t = this.renderer, e = this.canvas;
+    this.renderer = null, this.canvas = null;
+    for (const o of ["content", "revealed"]) {
+      const a = this.slots[o];
+      a.ready = false, a.stale = true, a.canvas = null;
+    }
+    t != null && t.ok && (t.dispose(), (n = (i = e == null ? void 0 : e.getContext("webgl2")) == null ? void 0 : i.getExtension("WEBGL_lose_context")) == null || n.loseContext()), e == null || e.remove(), this.destroyed || this.flush();
+  }
+  async capture(t) {
+    const e = this.slots[t], i = t === "content" ? this.a : this.b, n = this.renderer;
+    if (e.busy || this.destroyed || !i || !n || n.lost) return;
+    this.flush(), (this.geomDirty || !this.geom) && this.measure();
+    const o = this.geom, a = this.root, l = this.canvas, r = t === "content" ? this.b : this.a, c = e.dirty, u = this.epoch, h = performance.now();
+    e.busy = true, e.began = h;
+    let f = false;
+    try {
+      const w = (g) => g === l || g === r || g.hasAttribute("data-dw-skip") || g.hasAttribute("data-dw-live"), x = ui(a);
+      let d;
+      const v = this.opts.capture;
+      if (typeof v == "function")
+        d = await v({ element: a, slot: t, width: o.w, height: o.h, scale: o.bs, background: x, ignore: w });
+      else {
+        const g = {
+          "border-radius": "0",
+          position: "absolute",
+          left: `${-o.bl}px`,
+          top: `${-o.bt}px`,
+          right: "auto",
+          bottom: "auto",
+          margin: "0",
+          transform: "none",
+          translate: "none",
+          rotate: "none",
+          scale: "none",
+          opacity: "1",
+          visibility: "visible",
+          width: `${o.bw}px`,
+          height: `${o.bh}px`,
+          "box-sizing": "border-box",
+          "min-width": "0",
+          "min-height": "0",
+          "max-width": "none",
+          "max-height": "none"
+        }, A2 = { opacity: "1", visibility: "visible" }, b = await mi(a, {
+          width: o.w,
+          height: o.h,
+          scale: o.bs,
+          background: x,
+          skip: w,
+          force: (m) => m === a ? g : m === i ? A2 : void 0,
+          into: e.canvas ?? void 0
+        });
+        e.canvas = b.canvas, e.walk = b.walk, e.raster = b.raster, e.nodes = b.nodes, e.size = b.size, d = b.canvas;
+      }
+      if (this.destroyed || this.renderer !== n || n.lost || u !== this.epoch) return;
+      n.setScreen(d, o.vw, o.vh, this.style.blur, t), e.ready = true, e.stale = e.dirty !== c, e.broken = false, e.count++, f = true;
+    } catch (w) {
+      e.broken = true, typeof console < "u" && console.warn("distortion-waves: could not picture the element; the wave runs without its lens.", w);
+    } finally {
+      e.busy = false, e.last = performance.now(), e.cost = e.last - h;
+    }
+    this.destroyed || (f && (h >= this.runAt || !e.stale) && (this.waiting[t] = false), e.broken && (this.waiting[t] = false), this.scrubbing ? this.invalidate() : this.run || (f && this.prime(), this.scheduleRefresh()));
+  }
+  /** One frame nobody sees, once the pictures are in at rest, so that the
+      first frame of the first wave does not wait on the GPU (see
+      WaveRenderer.prime). Once for each renderer. */
+  prime() {
+    const t = this.renderer, e = this.geom;
+    if (this.primed || !t || t.lost || !e) return;
+    const i = this.needed();
+    for (let c = 0; c < i.length; c++) if (!this.slots[i[c]].ready) return;
+    this.primed = true;
+    const n = this.style, o = Math.min(e.vw, e.vh) / 4, a = { x: (e.vw - o) / 2, y: (e.vh - o) / 2, w: o, h: o }, l = dt((n.anticipation + n.travel * 0.1) / tt(n), a, e.vw, e.vh, n, null, this.probe), r = this.dots.data.length >= 3 ? this.dots : null;
+    r && (r.data[0] = e.vw / 2, r.data[1] = e.vh / 2, r.data[2] = 10.5, r.count = 1), t.setSize(e.vw, e.vh), t.setBlur(n.blur), t.prime(l, n, Dt(0, e.vw, e.vh, n.cornerRadius, n.rimPulse), r, { floor: 0, gain: 1, round: true, same: !this.b }), r && (r.count = 0);
+  }
+  /** Makes the renderer and takes the first pictures, when the browser has
+      a moment. */
+  warm() {
+    this.opts.capture !== false && Vt(() => {
+      this.destroyed || this.run || this.scrubbing || this.motionless() || !this.ensureRenderer() || (this.refresh(), this.rest());
+    });
+  }
+  refresh() {
+    if (!(this.destroyed || this.run || this.scrubbing || this.opts.capture === false || !this.renderer || this.renderer.lost)) {
+      this.flush();
+      for (const t of this.needed()) {
+        const e = this.slots[t];
+        !this.fresh(t) && !e.busy && !e.broken && this.capture(t);
+      }
+    }
+  }
+  /** At rest the pictures are kept up only while someone is near: a pointer
+      over the element, or focus inside it. `eager` is for the rare changes
+      worth a picture anyway: a new size, an image or a font arriving. */
+  scheduleRefresh(t = false) {
+    if (this.destroyed || this.run || this.scrubbing || this.opts.capture === false || !this.renderer || this.renderer.lost || !t && !this.pointerInside && !this.focusInside || this.fresh("content") && (!this.b || this.fresh("revealed"))) return;
+    clearTimeout(this.refreshTimer);
+    const e = Math.max(this.slots.content.cost, this.slots.revealed.cost);
+    this.refreshTimer = window.setTimeout(() => Vt(() => this.refresh()), Math.max(140, e * 8));
+  }
+  /** Nothing to do: keep the pictures fresh if someone is near, and let the
+      GPU memory go if nobody is for a while. */
+  rest() {
+    this.destroyed || (this.scheduleRefresh(), clearTimeout(this.releaseTimer), !(this.pointerInside || this.focusInside || !this.renderer) && (this.releaseTimer = window.setTimeout(() => {
+      this.destroyed || this.run || this.scrubbing || this.pointerInside || this.focusInside || this.dropRenderer();
+    }, Ri)));
+  }
+  // ─── What changes a picture ───
+  /** Notes a change to what the pictures show. False when the change is in
+      something the pictures leave out, such as the overlay. */
+  mark(t) {
+    if (t && t !== this.root) {
+      const a = t.nodeType === 1 ? t : t.parentElement, l = a && typeof a.closest == "function" ? a.closest("[data-dw-skip],canvas[data-dw-live]") : null;
+      if (l && this.root.contains(l)) return false;
+    }
+    const e = this.slots.content, i = this.slots.revealed, n = !!t && this.a.contains(t);
+    return !n && !!t && !!this.b && this.b.contains(t) || (e.dirty++, e.stale = true, e.broken = false), n || (i.dirty++, i.stale = true, i.broken = false), true;
+  }
+  onMutations(t) {
+    let e = false;
+    for (const i of t) {
+      const n = i.target;
+      if (n !== this.canvas) {
+        if (i.type === "attributes") {
+          if ((n === this.a || n === this.b) && (i.attributeName === "style" || i.attributeName === "inert" || i.attributeName === "aria-hidden")) continue;
+        } else if (i.type === "childList" && n === this.root) {
+          let o = true;
+          for (const a of [i.addedNodes, i.removedNodes])
+            for (let l = 0; l < a.length; l++) {
+              const r = a[l];
+              r.nodeType === 1 && r.hasAttribute("data-dw-skip") || (o = false);
+            }
+          if (o) continue;
+        }
+        this.mark(n) && (e = true);
+      }
+    }
+    e && this.scheduleRefresh();
+  }
+  /** Counts the changes the observer has not yet reported. */
+  flush() {
+    const t = this.observer.takeRecords();
+    t.length && this.onMutations(t);
+  }
+  onResize() {
+    const t = this.geom;
+    this.geomDirty = true, t && (this.scrubbing ? this.invalidate() : this.run || this.scheduleRefresh(true));
+  }
+  listen() {
+    var a;
+    const t = this.root, e = { signal: this.abort.signal, passive: true }, i = { ...e, capture: true }, n = (l) => {
+      this.mark(l.target) && this.scheduleRefresh();
+    };
+    t.addEventListener(
+      "pointerdown",
+      (l) => {
+        const r = l.target, c = r && typeof r.closest == "function" ? r.closest(Ai) : null;
+        this.press = { el: c && t.contains(c) ? c : null, x: l.clientX, y: l.clientY, t: performance.now() };
+      },
+      i
+    ), t.addEventListener(
+      "pointerenter",
+      () => {
+        this.pointerInside = true, clearTimeout(this.releaseTimer), !this.renderer && !this.run && this.opts.capture !== false ? this.warm() : this.scheduleRefresh();
+      },
+      e
+    ), t.addEventListener(
+      "pointerleave",
+      () => {
+        this.pointerInside = false, !this.run && !this.scrubbing && this.rest();
+      },
+      e
+    ), t.addEventListener("pointerover", n, e), t.addEventListener("pointerout", n, e), t.addEventListener(
+      "focusin",
+      (l) => {
+        this.focusInside = true, clearTimeout(this.releaseTimer), n(l);
+      },
+      e
+    ), t.addEventListener(
+      "focusout",
+      (l) => {
+        const r = l.relatedTarget;
+        this.focusInside = !!r && t.contains(r), n(l), !this.focusInside && !this.run && !this.scrubbing && this.rest();
+      },
+      e
+    );
+    for (const l of ["input", "change", "transitionend", "animationend"]) t.addEventListener(l, n, e);
+    t.addEventListener("scroll", n, i), t.addEventListener(
+      "load",
+      (l) => {
+        this.mark(l.target), this.scheduleRefresh(true);
+      },
+      i
+    );
+    const o = document.fonts;
+    (a = o == null ? void 0 : o.addEventListener) == null || a.call(
+      o,
+      "loadingdone",
+      () => {
+        pi(), this.mark(null), this.scheduleRefresh(true);
+      },
+      e
+    );
+  }
+};
+var Yt = typeof window < "u" ? import_react3.useLayoutEffect : import_react3.useEffect;
+var St = { gridArea: "1 / 1", minWidth: 0, minHeight: 0, isolation: "isolate" };
+var Kt = { ...St, opacity: 0, pointerEvents: "none" };
+var Li = { gridArea: "1 / 1", minWidth: 0, minHeight: 0, position: "relative", zIndex: 2, pointerEvents: "none" };
+var Pi = ':where([data-dw-layer="overlay"])>*{pointer-events:auto}';
+var Di = (0, import_react3.forwardRef)(function(t, e) {
+  const {
+    children: i,
+    revealedContent: n,
+    overlay: o,
+    revealed: a,
+    type: l,
+    source: r,
+    focus: c,
+    waveStyle: u,
+    palette: h,
+    scale: f,
+    cornerRadius: w,
+    scrub: x,
+    capture: d,
+    live: v,
+    prewarm: g,
+    resolution: A2,
+    reducedMotion: b,
+    onFinish: m,
+    style: y,
+    ...C
+  } = t, _2 = (0, import_react3.useRef)(null), F = (0, import_react3.useRef)(null), k = (0, import_react3.useRef)(null), L = (0, import_react3.useRef)(null), [z] = (0, import_react3.useState)(() => !!a), B = n != null && n !== false;
+  return Yt(() => {
+    const S = new Fi(_2.current, F.current, k.current);
+    return L.current = S, () => {
+      S.destroy(), L.current = null;
+    };
+  }, []), Yt(() => {
+    const S = L.current;
+    S && (S.setRevealedLayer(k.current), S.update({ revealed: a, type: l, source: r, focus: c, waveStyle: u, palette: h, scale: f, cornerRadius: w, scrub: x, capture: d, live: v, prewarm: g, resolution: A2, reducedMotion: b, onFinish: m }));
+  }), (0, import_react3.useImperativeHandle)(
+    e,
+    () => ({
+      play: (S) => {
+        var M;
+        return (M = L.current) == null ? void 0 : M.play(S);
+      },
+      reverse: () => {
+        var S;
+        return (S = L.current) == null ? void 0 : S.reverse();
+      },
+      reset: () => {
+        var S;
+        return (S = L.current) == null ? void 0 : S.reset();
+      },
+      prepare: () => {
+        var S;
+        return ((S = L.current) == null ? void 0 : S.prepare()) ?? Promise.resolve();
+      },
+      get element() {
+        return _2.current;
+      },
+      get controller() {
+        return L.current;
+      }
+    }),
+    []
+  ), /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { ref: _2, "data-distortion-wave": "", ...C, style: { display: "grid", isolation: "isolate", ...y }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { ref: F, "data-dw-layer": "content", style: B && z ? Kt : St, children: i }),
+    B ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { ref: k, "data-dw-layer": "revealed", style: z ? St : Kt, children: n }) : null,
+    o != null && o !== false ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { "data-dw-layer": "overlay", "data-dw-skip": "", style: Li, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("style", { "data-dw-skip": "", children: Pi }),
+      o
+    ] }) : null
+  ] });
+});
+
+// src/client/transitions/validationTransitionConfig.ts
+var WEBGL2_PROBE_STORAGE_KEY = "__missa_webgl2_probe_v1";
+var cachedProbeResult = null;
+function probeWebGL2Once() {
+  if (!isBrowserEnv()) {
+    return { supported: false, software: false };
+  }
+  const win = window;
+  if (win.__MISSA_FORCE_NO_WEBGL2 === true) {
+    return { supported: false, software: false };
+  }
+  if (cachedProbeResult !== null) {
+    return cachedProbeResult;
+  }
+  try {
+    const raw = window.sessionStorage?.getItem(WEBGL2_PROBE_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (typeof parsed.supported === "boolean" && typeof parsed.software === "boolean") {
+        cachedProbeResult = { supported: parsed.supported, software: parsed.software };
+        return cachedProbeResult;
+      }
+    }
+  } catch {
+  }
+  let result = { supported: false, software: false };
+  try {
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl2", {
+      alpha: true,
+      depth: false,
+      stencil: false,
+      antialias: false
+    });
+    if (gl) {
+      const debugExt = gl.getExtension("WEBGL_debug_renderer_info");
+      const renderer = String(
+        (debugExt ? gl.getParameter(debugExt.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)) || ""
+      );
+      result = {
+        supported: true,
+        software: /swiftshader|llvmpipe|software/i.test(renderer)
+      };
+    }
+  } catch {
+    result = { supported: false, software: false };
+  }
+  cachedProbeResult = result;
+  try {
+    window.sessionStorage?.setItem(WEBGL2_PROBE_STORAGE_KEY, JSON.stringify(result));
+  } catch {
+  }
+  return result;
+}
+function isBrowserEnv() {
+  return typeof window !== "undefined" && typeof document !== "undefined";
+}
+function prefersReducedMotion() {
+  if (!isBrowserEnv() || typeof window.matchMedia !== "function") {
+    return false;
+  }
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function hasWebGL2Support() {
+  return probeWebGL2Once().supported;
+}
+var VALID_WAVE_TYPES = /* @__PURE__ */ new Set(["vertical", "horizontal", "center"]);
+var VALID_PALETTES = /* @__PURE__ */ new Set(["colorful", "ocean", "sunset", "mono", "green"]);
+var VALIDATED_FORM_RULES = {
+  "/page/verification": {
+    kind: "auth_login",
+    isSuccess: (response, finalUrl, nextDoc) => response.ok && finalUrl.pathname !== "/setup-super-admin" && Boolean(nextDoc.querySelector("[data-verify-session-link]")),
+    pushHistoryOnSuccess: true
+  },
+  "/page/valide": {
+    kind: "signup",
+    isSuccess: (response, finalUrl, nextDoc) => response.ok && finalUrl.pathname === "/" && !nextDoc.querySelector(".alert-error"),
+    pushHistoryOnSuccess: true
+  },
+  "/page/demande-intention": {
+    kind: "intention_confirm",
+    isSuccess: (response, _finalUrl, nextDoc) => response.ok && Boolean(nextDoc.querySelector(".alert-success")) && !nextDoc.querySelector(".alert-error"),
+    pushHistoryOnSuccess: false
+  },
+  "/activer-compte": {
+    kind: "account_activate",
+    isSuccess: (response, _finalUrl, nextDoc) => response.ok && Boolean(nextDoc.querySelector(".alert-success")) && !nextDoc.querySelector(".alert-error"),
+    pushHistoryOnSuccess: false
+  },
+  "/page/changer-mot-de-passe": {
+    kind: "password_change",
+    isSuccess: (response, finalUrl, nextDoc) => response.ok && !nextDoc.querySelector(".alert-error") && (finalUrl.pathname === "/page/tableau_bords" || finalUrl.pathname === "/super-admin"),
+    pushHistoryOnSuccess: true
+  },
+  "/setup-super-admin": {
+    kind: "super_admin_setup",
+    isSuccess: (response, finalUrl, nextDoc) => response.ok && !nextDoc.querySelector(".alert-error") && finalUrl.pathname === "/super-admin",
+    pushHistoryOnSuccess: true
+  },
+  "/page/ajoute_messe": {
+    kind: "messe_create",
+    isSuccess: (response, finalUrl, nextDoc) => response.ok && !nextDoc.querySelector(".alert-error") && finalUrl.pathname === "/page/tableau_bords",
+    pushHistoryOnSuccess: true
+  },
+  "/page/ajoute_annonce": {
+    kind: "annonce_create",
+    isSuccess: (response, finalUrl, nextDoc) => response.ok && !nextDoc.querySelector(".alert-error") && finalUrl.pathname === "/page/tableau_bords",
+    pushHistoryOnSuccess: true
+  }
+};
+function resolveValidatedFormRule(form) {
+  const method = (form.getAttribute("method") || "GET").trim().toUpperCase();
+  if (method !== "POST") return null;
+  const actionAttr = form.getAttribute("action") || "";
+  if (!actionAttr) return null;
+  let parsed;
+  try {
+    parsed = new URL(actionAttr, window.location.origin);
+  } catch {
+    return null;
+  }
+  if (parsed.origin !== window.location.origin) {
+    return null;
+  }
+  return VALIDATED_FORM_RULES[parsed.pathname] ?? null;
+}
+function detectValidationWaveType(sourceEl, explicitHint) {
+  if (explicitHint && VALID_WAVE_TYPES.has(explicitHint)) {
+    return explicitHint;
+  }
+  if (sourceEl instanceof HTMLElement) {
+    const attrType = sourceEl.dataset.waveType;
+    if (attrType && VALID_WAVE_TYPES.has(attrType)) {
+      return attrType;
+    }
+    if (sourceEl.closest(".app-sidebar, .sidebar-nav, .sidebar-card")) {
+      return "horizontal";
+    }
+    const rect = sourceEl.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0 && rect.width <= 56 && rect.height <= 56) {
+      return "center";
+    }
+  }
+  return "vertical";
+}
+function selectValidationPalette(actionKind, sourceEl) {
+  if (sourceEl instanceof HTMLElement) {
+    const attrPalette = sourceEl.dataset.wavePalette;
+    if (attrPalette && VALID_PALETTES.has(attrPalette)) {
+      return attrPalette;
+    }
+  }
+  switch (actionKind) {
+    case "auth_login":
+    case "auth_verify_access":
+    case "signup":
+    case "intention_confirm":
+    case "payment_success":
+      return "colorful";
+    case "account_activate":
+    case "password_change":
+    case "super_admin_setup":
+    case "messe_create":
+    case "annonce_create":
+      return "sunset";
+    default:
+      return "ocean";
+  }
+}
+function getValidationWaveStyle(type, palette) {
+  const sw = isSoftwareWebGL2();
+  return {
+    palette,
+    anticipation: sw ? 0.06 : 0.12,
+    travel: sw ? 0.85 : type === "center" ? 1.4 : 1.24,
+    launchGap: 0,
+    linger: -0.18,
+    rimFade: sw ? 0.45 : 0.92,
+    returnSpeed: 1.8,
+    pull: type === "center" ? 14 : 20,
+    inhale: type === "center" ? 24 : 34,
+    amplitude: type === "center" ? 20 : 28,
+    lensWidth: type === "center" ? 105 : 140,
+    swell: type === "center" ? 15 : 21,
+    blur: sw ? 6 : type === "center" ? 11 : 15,
+    blurAhead: sw ? 35 : 70,
+    blurBehind: sw ? 80 : 170,
+    aberration: type === "center" ? 0.45 : 0.85,
+    strength: palette === "mono" ? 0.65 : 0.9,
+    rimWidth: 13,
+    rimStrength: palette === "mono" ? 0.68 : 0.94,
+    rimSoftness: 240,
+    rimPulse: 0.65,
+    hairlineWidth: 1.5,
+    hairlineOpacity: 0.95,
+    hairlineWhite: 0.92,
+    hairlineLinger: 0.14,
+    hairlineFade: 0.82,
+    particleCount: sw ? 14 : 42,
+    particleSize: 1.9,
+    particleReach: 130,
+    particleFlight: 26,
+    particleGap: 18,
+    particleLife: 1,
+    particleSpread: 0.85
+  };
+}
+function captureRect(el) {
+  if (!el || typeof el.getBoundingClientRect !== "function") {
+    return null;
+  }
+  const r = el.getBoundingClientRect();
+  if (r.width <= 0 && r.height <= 0) {
+    return null;
+  }
+  return r;
+}
+function toViewportSourceRect(viewportRect, type) {
+  const vw = isBrowserEnv() ? window.innerWidth : 1280;
+  const vh = isBrowserEnv() ? window.innerHeight : 800;
+  if (viewportRect && viewportRect.width > 0 && viewportRect.height > 0) {
+    return {
+      x: Math.max(0, Math.min(vw - 24, viewportRect.left)),
+      y: Math.max(0, Math.min(vh - 24, viewportRect.top)),
+      w: Math.max(viewportRect.width, 28),
+      h: Math.max(viewportRect.height, 28)
+    };
+  }
+  if (type === "horizontal") {
+    return { x: -16, y: Math.max(40, vh * 0.32), w: 48, h: Math.min(180, vh * 0.35) };
+  }
+  if (type === "center") {
+    return { x: vw / 2 - 28, y: vh / 2 - 28, w: 56, h: 56 };
+  }
+  return { x: vw / 2 - 140, y: vh - 96, w: 280, h: 48 };
+}
+function isSoftwareWebGL2() {
+  return probeWebGL2Once().software;
+}
+function getSafeResolution() {
+  if (!isBrowserEnv()) return 1;
+  if (isSoftwareWebGL2()) {
+    return 0.35;
+  }
+  const dpr = window.devicePixelRatio || 1;
+  return Math.min(dpr, 1.35);
+}
+
+// src/client/components/ValidationTransitionProvider.tsx
+var import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
+var ValidationTransitionContext = (0, import_react4.createContext)(null);
+function nextAnimationFrame() {
+  return new Promise((resolve) => {
+    window.requestAnimationFrame(() => resolve());
+  });
+}
+function syncFormControlStates(sourceRoot, cloneRoot) {
+  const srcInputs = sourceRoot.querySelectorAll("input, textarea, select");
+  const dstInputs = cloneRoot.querySelectorAll("input, textarea, select");
+  const len = Math.min(srcInputs.length, dstInputs.length);
+  for (let i = 0; i < len; i += 1) {
+    const src = srcInputs[i];
+    const dst = dstInputs[i];
+    if (src instanceof HTMLInputElement && dst instanceof HTMLInputElement) {
+      if (src.type === "checkbox" || src.type === "radio") {
+        if (src.checked) {
+          dst.setAttribute("checked", "checked");
+        } else {
+          dst.removeAttribute("checked");
+        }
+      } else if (src.type !== "file") {
+        dst.setAttribute("value", src.value);
+      }
+    } else if (src instanceof HTMLTextAreaElement && dst instanceof HTMLTextAreaElement) {
+      dst.textContent = src.value;
+    } else if (src instanceof HTMLSelectElement && dst instanceof HTMLSelectElement) {
+      const selectedIdx = src.selectedIndex;
+      Array.from(dst.options).forEach((opt, idx) => {
+        if (idx === selectedIdx) {
+          opt.setAttribute("selected", "selected");
+        } else {
+          opt.removeAttribute("selected");
+        }
+      });
+    }
+  }
+}
+var imageDataUrlCache = /* @__PURE__ */ new Map();
+var imageDataUrlInflight = /* @__PURE__ */ new Map();
+function getCachedImageDataUrl(srcAttr) {
+  if (!srcAttr || srcAttr.startsWith("data:")) return srcAttr;
+  try {
+    const abs = new URL(srcAttr, window.location.origin).href;
+    return imageDataUrlCache.get(abs) ?? null;
+  } catch {
+    return null;
+  }
+}
+function cacheImageElementToDataUrl(img) {
+  const srcAttr = img.getAttribute("src") || "";
+  if (!srcAttr || srcAttr === "#" || srcAttr.startsWith("data:")) {
+    return Promise.resolve(srcAttr.startsWith("data:") ? srcAttr : null);
+  }
+  const abs = img.currentSrc || img.src;
+  if (!abs || abs.startsWith("data:") || /\.svg(?:[?#]|$)/i.test(abs)) {
+    return Promise.resolve(null);
+  }
+  const existing = imageDataUrlCache.get(abs);
+  if (existing) return Promise.resolve(existing);
+  const inflight = imageDataUrlInflight.get(abs);
+  if (inflight) return inflight;
+  const task = (async () => {
+    try {
+      if (!img.complete) {
+        await img.decode().catch(() => {
+        });
+      }
+      if (!img.naturalWidth || !img.naturalHeight) return null;
+      const maxDim = 192;
+      const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.max(1, Math.round(img.naturalWidth * scale));
+      const h = Math.max(1, Math.round(img.naturalHeight * scale));
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return null;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "medium";
+      ctx.drawImage(img, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL("image/png");
+      imageDataUrlCache.set(abs, dataUrl);
+      return dataUrl;
+    } catch {
+      return null;
+    } finally {
+      imageDataUrlInflight.delete(abs);
+    }
+  })();
+  imageDataUrlInflight.set(abs, task);
+  return task;
+}
+async function ensureImagesCachedInDocument(root) {
+  const imgs = Array.from(root.querySelectorAll("img"));
+  await Promise.all(
+    imgs.map(async (img) => {
+      const src = img.getAttribute("src");
+      if (!src || src === "#" || src.startsWith("data:") || /\.svg(?:[?#]|$)/i.test(src)) {
+        return;
+      }
+      const cached = getCachedImageDataUrl(src);
+      if (cached) {
+        img.setAttribute("src", cached);
+        return;
+      }
+      const dataUrl = await cacheImageElementToDataUrl(img);
+      if (dataUrl) {
+        img.setAttribute("src", dataUrl);
+      }
+    })
+  );
+}
+function applyCachedImagesToFragment(root) {
+  root.querySelectorAll("img").forEach((img) => {
+    const cached = getCachedImageDataUrl(img.getAttribute("src"));
+    if (cached) {
+      img.setAttribute("src", cached);
+    }
+  });
+}
+function stripExecutableAndPortalNodes(root) {
+  root.querySelectorAll(
+    'script:not([type="application/json"]), #missa-wave-root, #missa-wave-portal'
+  ).forEach((node) => node.remove());
+}
+function restoreLoadingButtonsOnClone(cloneRoot) {
+  cloneRoot.querySelectorAll("button[data-original-label].is-loading").forEach((btn) => {
+    btn.classList.remove("is-loading");
+    btn.disabled = false;
+    if (btn.dataset.originalLabel) {
+      btn.textContent = btn.dataset.originalLabel;
+    }
+  });
+}
+function serializeBodyCloneForSnapshot(bodyEl, syncLiveValues = false) {
+  const clone = bodyEl.cloneNode(true);
+  if (syncLiveValues) {
+    syncFormControlStates(bodyEl, clone);
+    restoreLoadingButtonsOnClone(clone);
+  }
+  stripExecutableAndPortalNodes(clone);
+  return clone.innerHTML;
+}
+function populateElementFromSanitizedHtml(target, html, useCachedImages = false) {
+  const parser = new DOMParser();
+  const parsed = parser.parseFromString(
+    `<body>${html}</body>`,
+    "text/html"
+  );
+  stripExecutableAndPortalNodes(parsed.body);
+  if (useCachedImages) {
+    applyCachedImagesToFragment(parsed.body);
+  }
+  const importedNodes = Array.from(parsed.body.childNodes).map(
+    (node) => document.importNode(node, true)
+  );
+  target.replaceChildren(...importedNodes);
+}
+function syncHeadMetadata(nextDoc) {
+  if (nextDoc.title) {
+    document.title = nextDoc.title;
+  }
+  const nextCsrf = nextDoc.head.querySelector('meta[name="csrf-token"]');
+  if (nextCsrf) {
+    let curCsrf = document.head.querySelector('meta[name="csrf-token"]');
+    if (!curCsrf) {
+      curCsrf = document.createElement("meta");
+      curCsrf.setAttribute("name", "csrf-token");
+      document.head.appendChild(curCsrf);
+    }
+    curCsrf.setAttribute("content", nextCsrf.getAttribute("content") || "");
+  }
+}
+function syncBodyAttributes(nextBody) {
+  document.body.className = nextBody.className;
+  for (const attr of Array.from(document.body.attributes)) {
+    if (attr.name.startsWith("data-")) {
+      document.body.removeAttribute(attr.name);
+    }
+  }
+  for (const attr of Array.from(nextBody.attributes)) {
+    if (attr.name.startsWith("data-")) {
+      document.body.setAttribute(attr.name, attr.value);
+    }
+  }
+}
+function reinitializePageModules() {
+  const win = window;
+  win.missaBorderBeam?.mount?.();
+  win.missaUI?.applyFilters?.();
+  win.missaUI?.checkSessionWarning?.();
+  win.missaInitEcclesiasticalSelector?.();
+  win.missaInitPaymentsCheckout?.();
+  win.missaInitDashboardNav?.();
+}
+var loadedPageScriptPaths = /* @__PURE__ */ new Set();
+function syncPageScripts(nextDoc) {
+  if (loadedPageScriptPaths.size === 0) {
+    Array.from(document.scripts).forEach((s) => {
+      if (!s.src) return;
+      try {
+        loadedPageScriptPaths.add(new URL(s.src, window.location.origin).pathname);
+      } catch {
+      }
+    });
+  }
+  const nextScripts = Array.from(nextDoc.querySelectorAll("script[src]"));
+  for (const scriptEl of nextScripts) {
+    const rawSrc = scriptEl.getAttribute("src");
+    if (!rawSrc) continue;
+    let parsed;
+    try {
+      parsed = new URL(rawSrc, window.location.origin);
+    } catch {
+      continue;
+    }
+    if (parsed.origin !== window.location.origin) continue;
+    if (parsed.pathname === "/static/js/border-beam.js") continue;
+    if (loadedPageScriptPaths.has(parsed.pathname)) continue;
+    loadedPageScriptPaths.add(parsed.pathname);
+    const injected = document.createElement("script");
+    injected.src = parsed.pathname + parsed.search;
+    injected.async = false;
+    const typeAttr = scriptEl.getAttribute("type");
+    if (typeAttr) {
+      injected.type = typeAttr;
+    }
+    document.body.appendChild(injected);
+  }
+}
+function commitFetchedDocument(nextDoc, finalUrl, pushHistory) {
+  syncHeadMetadata(nextDoc);
+  const nextBody = nextDoc.body;
+  const sanitizedNextHtml = serializeBodyCloneForSnapshot(nextBody, false);
+  syncBodyAttributes(nextBody);
+  populateElementFromSanitizedHtml(document.body, sanitizedNextHtml);
+  const targetHref = `${finalUrl.pathname}${finalUrl.search}${finalUrl.hash}`;
+  const currentHref = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (pushHistory && targetHref !== currentHref) {
+    window.history.pushState({ missaValidated: true }, "", targetHref);
+  } else if (targetHref !== currentHref) {
+    window.history.replaceState({ missaValidated: true }, "", targetHref);
+  }
+  window.scrollTo(0, 0);
+  syncPageScripts(nextDoc);
+  reinitializePageModules();
+}
+function restoreSubmitButton(submitter) {
+  if (!(submitter instanceof HTMLButtonElement)) return;
+  submitter.classList.remove("is-loading");
+  submitter.disabled = false;
+  if (submitter.dataset.originalLabel) {
+    submitter.textContent = submitter.dataset.originalLabel;
+  }
+}
+function setSubmitButtonLoading(submitter) {
+  if (!(submitter instanceof HTMLButtonElement)) return;
+  if (!submitter.dataset.originalLabel) {
+    submitter.dataset.originalLabel = submitter.textContent?.trim() || "";
+  }
+  submitter.classList.add("is-loading");
+  submitter.disabled = true;
+}
+function SnapshotViewLayer({
+  html,
+  bodyClass,
+  variantClass,
+  scrollY
+}) {
+  const scrollHostRef = (0, import_react4.useRef)(null);
+  (0, import_react4.useLayoutEffect)(() => {
+    const host = scrollHostRef.current;
+    if (!host) return;
+    populateElementFromSanitizedHtml(host, html, true);
+    return () => {
+      host.replaceChildren();
+    };
+  }, [html]);
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: `dw-view-layer ${variantClass} ${bodyClass}`.trim(), children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+    "div",
+    {
+      ref: scrollHostRef,
+      className: "dw-view-scroll",
+      style: scrollY > 0 ? { transform: `translateY(-${scrollY}px)` } : void 0
+    }
+  ) });
+}
+function ValidationTransitionProvider() {
+  const [activeTransition, setActiveTransition] = (0, import_react4.useState)(null);
+  const [phase, setPhase] = (0, import_react4.useState)("idle");
+  const waveRef = (0, import_react4.useRef)(null);
+  const transitionIdRef = (0, import_react4.useRef)(0);
+  const busyRef = (0, import_react4.useRef)(false);
+  const finishedIdRef = (0, import_react4.useRef)(null);
+  const failsafeTimerRef = (0, import_react4.useRef)(null);
+  const clearFailsafeTimer = (0, import_react4.useCallback)(() => {
+    if (failsafeTimerRef.current !== null) {
+      window.clearTimeout(failsafeTimerRef.current);
+      failsafeTimerRef.current = null;
+    }
+  }, []);
+  const launchSynchronizedWave = (0, import_react4.useCallback)(
+    (params) => {
+      return new Promise((resolve) => {
+        const waveType2 = detectValidationWaveType(params.sourceEl, params.waveType);
+        const palette2 = params.palette ?? selectValidationPalette(params.actionKind, params.sourceEl);
+        const rawRect = params.sourceRect ?? captureRect(params.sourceEl);
+        const sourceRect = toViewportSourceRect(rawRect, waveType2);
+        const nextId = ++transitionIdRef.current;
+        finishedIdRef.current = null;
+        busyRef.current = true;
+        document.documentElement.dataset.waveBusy = "1";
+        waveRef.current?.reset();
+        setPhase("preparing");
+        setActiveTransition({
+          id: nextId,
+          actionKind: params.actionKind,
+          currentHtml: params.currentHtml,
+          nextHtml: params.nextHtml,
+          currentBodyClass: params.currentBodyClass,
+          nextBodyClass: params.nextBodyClass,
+          scrollY: params.scrollY,
+          targetScrollY: params.targetScrollY,
+          sourceRect,
+          waveType: waveType2,
+          palette: palette2,
+          onCommitDom: params.onCommitDom,
+          onSettled: resolve
+        });
+      });
+    },
+    []
+  );
+  const completeAndUnmount = (0, import_react4.useCallback)(
+    async (transition) => {
+      if (finishedIdRef.current === transition.id) return;
+      finishedIdRef.current = transition.id;
+      clearFailsafeTimer();
+      try {
+        transition.onCommitDom();
+      } finally {
+        await Promise.race([
+          nextAnimationFrame(),
+          new Promise((resolve) => window.setTimeout(resolve, 48))
+        ]);
+        waveRef.current?.reset();
+        busyRef.current = false;
+        delete document.documentElement.dataset.waveBusy;
+        setActiveTransition(
+          (current) => current && current.id === transition.id ? null : current
+        );
+        setPhase("idle");
+        transition.onSettled();
+      }
+    },
+    [clearFailsafeTimer]
+  );
+  const handleWaveFinish = (0, import_react4.useCallback)(
+    (isRevealed) => {
+      if (!isRevealed || !activeTransition) return;
+      void completeAndUnmount(activeTransition);
+    },
+    [activeTransition, completeAndUnmount]
+  );
+  (0, import_react4.useEffect)(() => {
+    if (!activeTransition) return;
+    let cancelled = false;
+    const transitionSnapshot = activeTransition;
+    const isStale = () => cancelled || finishedIdRef.current === transitionSnapshot.id || transitionIdRef.current !== transitionSnapshot.id;
+    clearFailsafeTimer();
+    failsafeTimerRef.current = window.setTimeout(() => {
+      if (!isStale()) {
+        void completeAndUnmount(transitionSnapshot);
+      }
+    }, 25e3);
+    const runSequence = async () => {
+      await nextAnimationFrame();
+      await nextAnimationFrame();
+      if (isStale()) return;
+      const portalEl = document.getElementById("missa-wave-portal");
+      if (portalEl) {
+        await ensureImagesCachedInDocument(portalEl);
+      }
+      if (isStale()) return;
+      const handle = waveRef.current;
+      if (handle && hasWebGL2Support() && !prefersReducedMotion()) {
+        try {
+          await handle.prepare();
+        } catch {
+        }
+      }
+      await nextAnimationFrame();
+      if (isStale()) return;
+      clearFailsafeTimer();
+      failsafeTimerRef.current = window.setTimeout(() => {
+        if (!isStale()) {
+          void completeAndUnmount(transitionSnapshot);
+        }
+      }, 4500);
+      setPhase("animating");
+      waveRef.current?.play({ source: transitionSnapshot.sourceRect });
+    };
+    void runSequence();
+    return () => {
+      cancelled = true;
+      clearFailsafeTimer();
+    };
+  }, [activeTransition, clearFailsafeTimer, completeAndUnmount]);
+  const submitValidatedForm = (0, import_react4.useCallback)(
+    async (form, rule, submitter) => {
+      if (busyRef.current) return;
+      const sourceButton = submitter ?? form.querySelector('button[type="submit"], input[type="submit"]');
+      const sourceRect = captureRect(sourceButton ?? form);
+      const currentBodyClass = document.body.className;
+      const currentScrollY = window.scrollY;
+      const currentHtml = serializeBodyCloneForSnapshot(document.body, true);
+      setSubmitButtonLoading(sourceButton);
+      busyRef.current = true;
+      document.documentElement.dataset.waveBusy = "1";
+      try {
+        const actionUrl = new URL(
+          form.getAttribute("action") || window.location.href,
+          window.location.origin
+        );
+        const formData = new FormData(form);
+        const isMultipart = (form.enctype || "").toLowerCase() === "multipart/form-data" || Boolean(form.querySelector('input[type="file"]'));
+        let bodyPayload;
+        if (isMultipart) {
+          bodyPayload = formData;
+        } else {
+          const urlParams = new URLSearchParams();
+          formData.forEach((value, key) => {
+            if (typeof value === "string") {
+              urlParams.append(key, value);
+            }
+          });
+          bodyPayload = urlParams;
+        }
+        const response = await fetch(actionUrl.toString(), {
+          method: "POST",
+          body: bodyPayload,
+          credentials: "include",
+          redirect: "follow",
+          headers: {
+            Accept: "text/html,application/xhtml+xml"
+          }
+        });
+        const htmlText = await response.text();
+        const finalUrl = new URL(
+          response.url || actionUrl.toString(),
+          window.location.origin
+        );
+        const parser = new DOMParser();
+        const nextDoc = parser.parseFromString(htmlText, "text/html");
+        const validated = rule.isSuccess(response, finalUrl, nextDoc);
+        if (!validated) {
+          busyRef.current = false;
+          delete document.documentElement.dataset.waveBusy;
+          commitFetchedDocument(nextDoc, finalUrl, false);
+          return;
+        }
+        const nextHtml = serializeBodyCloneForSnapshot(nextDoc.body, false);
+        const nextBodyClass = nextDoc.body.className;
+        await launchSynchronizedWave({
+          actionKind: rule.kind,
+          currentHtml,
+          nextHtml,
+          currentBodyClass,
+          nextBodyClass,
+          scrollY: currentScrollY,
+          targetScrollY: 0,
+          sourceEl: sourceButton ?? form,
+          sourceRect,
+          onCommitDom: () => {
+            commitFetchedDocument(
+              nextDoc,
+              finalUrl,
+              rule.pushHistoryOnSuccess !== false
+            );
+          }
+        });
+      } catch {
+        busyRef.current = false;
+        delete document.documentElement.dataset.waveBusy;
+        restoreSubmitButton(sourceButton);
+        form.submit();
+      }
+    },
+    [launchSynchronizedWave]
+  );
+  const confirmNavigate = (0, import_react4.useCallback)(
+    async (url, options) => {
+      if (busyRef.current) return;
+      const parsedUrl = new URL(url, window.location.origin);
+      if (parsedUrl.origin !== window.location.origin) {
+        window.location.href = url;
+        return;
+      }
+      const sourceEl = options?.sourceEl ?? null;
+      const sourceRect = options?.sourceRect ?? captureRect(sourceEl);
+      const currentBodyClass = document.body.className;
+      const currentScrollY = window.scrollY;
+      const currentHtml = serializeBodyCloneForSnapshot(document.body, true);
+      busyRef.current = true;
+      document.documentElement.dataset.waveBusy = "1";
+      try {
+        const response = await fetch(parsedUrl.toString(), {
+          method: "GET",
+          credentials: "include",
+          redirect: "follow",
+          headers: {
+            Accept: "text/html,application/xhtml+xml"
+          }
+        });
+        if (!response.ok) {
+          busyRef.current = false;
+          delete document.documentElement.dataset.waveBusy;
+          window.location.href = parsedUrl.toString();
+          return;
+        }
+        const htmlText = await response.text();
+        const finalUrl = new URL(
+          response.url || parsedUrl.toString(),
+          window.location.origin
+        );
+        const parser = new DOMParser();
+        const nextDoc = parser.parseFromString(htmlText, "text/html");
+        const nextHtml = serializeBodyCloneForSnapshot(nextDoc.body, false);
+        const nextBodyClass = nextDoc.body.className;
+        await launchSynchronizedWave({
+          actionKind: options?.actionKind ?? "auth_verify_access",
+          currentHtml,
+          nextHtml,
+          currentBodyClass,
+          nextBodyClass,
+          scrollY: currentScrollY,
+          targetScrollY: 0,
+          sourceEl,
+          sourceRect,
+          waveType: options?.waveType,
+          palette: options?.palette,
+          onCommitDom: () => {
+            commitFetchedDocument(
+              nextDoc,
+              finalUrl,
+              options?.pushHistory !== false
+            );
+          }
+        });
+      } catch {
+        busyRef.current = false;
+        delete document.documentElement.dataset.waveBusy;
+        window.location.href = parsedUrl.toString();
+      }
+    },
+    [launchSynchronizedWave]
+  );
+  const runConfirmedDomTransition = (0, import_react4.useCallback)(
+    async (options) => {
+      if (busyRef.current) {
+        options.onApplyDom();
+        return;
+      }
+      const currentScrollY = window.scrollY;
+      const bodyClass = document.body.className;
+      await launchSynchronizedWave({
+        actionKind: options.actionKind,
+        currentHtml: options.currentHtml,
+        nextHtml: options.nextHtml,
+        currentBodyClass: bodyClass,
+        nextBodyClass: bodyClass,
+        scrollY: currentScrollY,
+        targetScrollY: options.preserveScroll ? currentScrollY : 0,
+        sourceEl: options.sourceEl,
+        sourceRect: options.sourceRect,
+        waveType: options.waveType,
+        palette: options.palette,
+        onCommitDom: () => {
+          options.onApplyDom();
+          reinitializePageModules();
+          if (!options.preserveScroll) {
+            window.scrollTo({ top: 0, behavior: "auto" });
+          }
+        }
+      });
+    },
+    [launchSynchronizedWave]
+  );
+  (0, import_react4.useEffect)(() => {
+    const onDocumentClick = (event) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const confirmAnchor = target.closest(
+        "a[data-verify-session-link], a[data-wave-confirm]"
+      );
+      if (!(confirmAnchor instanceof HTMLAnchorElement)) return;
+      const href = confirmAnchor.getAttribute("href");
+      if (!href || href.startsWith("#") || confirmAnchor.target === "_blank") {
+        return;
+      }
+      event.preventDefault();
+      const attrAction = confirmAnchor.dataset.waveAction;
+      void confirmNavigate(confirmAnchor.href, {
+        sourceEl: confirmAnchor,
+        sourceRect: captureRect(confirmAnchor),
+        actionKind: attrAction || "auth_verify_access"
+      });
+    };
+    const onDocumentSubmit = (event) => {
+      if (event.defaultPrevented) return;
+      const form = event.target;
+      if (!(form instanceof HTMLFormElement)) return;
+      const rule = resolveValidatedFormRule(form);
+      if (!rule) return;
+      event.preventDefault();
+      const submitter = event.submitter instanceof HTMLElement ? event.submitter : form.querySelector('button[type="submit"]');
+      void submitValidatedForm(form, rule, submitter);
+    };
+    document.addEventListener("click", onDocumentClick);
+    document.addEventListener("submit", onDocumentSubmit);
+    return () => {
+      document.removeEventListener("click", onDocumentClick);
+      document.removeEventListener("submit", onDocumentSubmit);
+    };
+  }, [confirmNavigate, submitValidatedForm]);
+  const contextValue = (0, import_react4.useMemo)(
+    () => ({
+      isTransitioning: activeTransition !== null,
+      submitValidatedForm,
+      confirmNavigate,
+      runConfirmedDomTransition
+    }),
+    [
+      activeTransition,
+      confirmNavigate,
+      runConfirmedDomTransition,
+      submitValidatedForm
+    ]
+  );
+  (0, import_react4.useEffect)(() => {
+    const win = window;
+    win.missaValidationWave = {
+      submitForm: async (form, submitter) => {
+        const rule = resolveValidatedFormRule(form);
+        if (!rule) {
+          form.submit();
+          return;
+        }
+        await submitValidatedForm(form, rule, submitter);
+      },
+      confirmNavigate,
+      runConfirmedDomTransition,
+      isTransitioning: () => busyRef.current
+    };
+    return () => {
+      delete win.missaValidationWave;
+    };
+  }, [confirmNavigate, runConfirmedDomTransition, submitValidatedForm]);
+  (0, import_react4.useEffect)(() => {
+    const prewarm = () => {
+      document.querySelectorAll('img[src*="logomissaparo"]').forEach((img) => {
+        void cacheImageElementToDataUrl(img);
+      });
+    };
+    const w = window;
+    if (typeof w.requestIdleCallback === "function") {
+      w.requestIdleCallback(prewarm, { timeout: 1500 });
+    } else {
+      window.setTimeout(prewarm, 300);
+    }
+  }, []);
+  const waveType = activeTransition ? activeTransition.waveType : "vertical";
+  const palette = activeTransition ? activeTransition.palette : "colorful";
+  const waveStyle = (0, import_react4.useMemo)(
+    () => getValidationWaveStyle(waveType, palette),
+    [waveType, palette]
+  );
+  const resolution = getSafeResolution();
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ValidationTransitionContext.Provider, { value: contextValue, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+    "div",
+    {
+      id: "missa-wave-portal",
+      className: activeTransition ? "is-active" : "is-idle",
+      "data-wave-phase": phase,
+      "data-wave-action": activeTransition ? activeTransition.actionKind : "",
+      "aria-hidden": "true",
+      children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        Di,
+        {
+          ref: waveRef,
+          type: waveType,
+          source: activeTransition?.sourceRect,
+          palette,
+          waveStyle,
+          resolution,
+          prewarm: false,
+          live: false,
+          reducedMotion: "system",
+          onFinish: handleWaveFinish,
+          className: "dw-fullscreen-wave",
+          revealedContent: activeTransition ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            SnapshotViewLayer,
+            {
+              html: activeTransition.nextHtml,
+              bodyClass: activeTransition.nextBodyClass,
+              variantClass: "dw-view-revealed",
+              scrollY: activeTransition.targetScrollY
+            }
+          ) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dw-view-layer dw-view-revealed" }),
+          children: activeTransition ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            SnapshotViewLayer,
+            {
+              html: activeTransition.currentHtml,
+              bodyClass: activeTransition.currentBodyClass,
+              variantClass: "dw-view-current",
+              scrollY: activeTransition.scrollY
+            }
+          ) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dw-view-layer dw-view-current" })
+        }
+      )
+    }
+  ) });
+}
+
+// src/client/borderBeamMounts.tsx
+var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
 var VALID_SIZES = /* @__PURE__ */ new Set([
   "md",
   "sm",
@@ -26364,6 +29466,19 @@ var VALID_VARIANTS = /* @__PURE__ */ new Set([
 ]);
 var VALID_TRIGGERS = /* @__PURE__ */ new Set(["always", "hover", "focus"]);
 var mountedRoots = /* @__PURE__ */ new Map();
+var waveRootMounted = false;
+function mountValidationWaveRoot() {
+  if (waveRootMounted || typeof document === "undefined") return;
+  let host = document.getElementById("missa-wave-root");
+  if (!host) {
+    host = document.createElement("div");
+    host.id = "missa-wave-root";
+    document.documentElement.appendChild(host);
+  }
+  waveRootMounted = true;
+  const waveRoot = (0, import_client.createRoot)(host);
+  waveRoot.render(/* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ValidationTransitionProvider, {}));
+}
 function parseBeamSize(raw) {
   if (raw && VALID_SIZES.has(raw)) {
     return raw;
@@ -26469,7 +29584,7 @@ function mountBorderBeams() {
     const root = (0, import_client.createRoot)(mountContainer);
     mountedRoots.set(mountContainer, root);
     root.render(
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
         DomBorderBeam,
         {
           target,
@@ -26502,6 +29617,7 @@ function scheduleMount() {
   });
 }
 function initBorderBeams() {
+  mountValidationWaveRoot();
   mountBorderBeams();
   const win = window;
   win.missaBorderBeam = { mount: mountBorderBeams };

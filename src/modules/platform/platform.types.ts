@@ -206,7 +206,7 @@ export interface MesseEntity {
 export interface AnnonceEntity {
   id: string;
   parishId: string;
-  type: 'evenement' | 'Deces' | 'Communique' | 'Solennite';
+  type: string;
   titre: string;
   dateAnnonce: string;
   contenu: string;
@@ -251,6 +251,27 @@ export interface PlatformSettingsEntity {
   activationLinkTtlHours: number;
   allowPublicFideleSignup: boolean;
   requireCureAnnouncementApproval: boolean;
+}
+
+export type CatalogCategory = 'intentionTypes' | 'messeTypes' | 'annonceTypes';
+
+export interface CatalogOptionItem {
+  id: string;
+  code: string;
+  label: string;
+  amount?: number;
+  currency?: 'XOF';
+  isActive: boolean;
+  isSystem?: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PlatformCatalogEntity {
+  intentionTypes: CatalogOptionItem[];
+  messeTypes: CatalogOptionItem[];
+  annonceTypes: CatalogOptionItem[];
+  updatedAt: string;
 }
 
 export interface PlatformState {

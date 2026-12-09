@@ -1,4 +1,4 @@
-(function initPaymentCheckoutFlow() {
+function initPaymentCheckoutFlow() {
   const typeSelect = document.querySelector('[data-intention-type-select]');
   const amountDisplay = document.getElementById('intention-amount-display');
   const objetInput = document.getElementById('objet');
@@ -17,19 +17,23 @@
     }
   }
 
-  if (objetInput instanceof HTMLInputElement) {
+  if (objetInput instanceof HTMLInputElement && objetInput.dataset.checkoutInputBound !== '1') {
+    objetInput.dataset.checkoutInputBound = '1';
     objetInput.addEventListener('input', () => {
       objetInput.dataset.userEdited = objetInput.value.trim() ? '1' : '';
     });
   }
 
-  if (typeSelect instanceof HTMLSelectElement) {
+  if (typeSelect instanceof HTMLSelectElement && typeSelect.dataset.checkoutSelectBound !== '1') {
+    typeSelect.dataset.checkoutSelectBound = '1';
     typeSelect.addEventListener('change', syncIntentionTariff);
     syncIntentionTariff();
   }
 
   const checkoutForm = document.getElementById('mobile-money-checkout-form');
   if (!(checkoutForm instanceof HTMLFormElement)) return;
+  if (checkoutForm.dataset.checkoutBound === '1') return;
+  checkoutForm.dataset.checkoutBound = '1';
 
   const stepProviders = document.getElementById('payment-step-providers');
   const stepForm = document.getElementById('payment-step-form');
@@ -143,6 +147,60 @@
     return labels[status] || status;
   }
 
+  function populateReceiptInRoot(root, payment) {
+    const setTxt = (id, val) => {
+      const el = root.getElementById ? root.getElementById(id) : root.querySelector(`#${id}`);
+      if (el) el.textContent = val;
+    };
+    setTxt('receipt-amount', `${Number(payment.amount).toLocaleString('fr-FR')} ${payment.currency}`);
+    setTxt('receipt-provider', providerDisplayName(payment.provider));
+    setTxt('receipt-phone', payment.faithfulPhone);
+    setTxt('receipt-txn-ref', payment.transactionReference);
+    setTxt('receipt-intention-ref', payment.intentionTrackingRef);
+    setTxt('receipt-date', new Date(payment.confirmedAt || payment.createdAt).toLocaleString('fr-FR'));
+    setTxt('receipt-parish', payment.parishName);
+
+    const trackingLink = root.getElementById
+      ? root.getElementById('receipt-tracking-link')
+      : root.querySelector('#receipt-tracking-link');
+    if (trackingLink instanceof HTMLAnchorElement) {
+      trackingLink.href = `/demande-intention?ref=${encodeURIComponent(payment.intentionTrackingRef)}`;
+    }
+  }
+
+  function setPanelVisibilityInClone(root, panelId, visible) {
+    const el = root.querySelector(`#${panelId}`);
+    if (!el) return;
+    el.classList.toggle('hidden', !visible);
+    const beamWrapper = el.closest('.beam-wrapper');
+    if (beamWrapper) {
+      beamWrapper.classList.toggle('hidden', !visible);
+    }
+  }
+
+  function sanitizeCloneHtml(bodyClone) {
+    bodyClone
+      .querySelectorAll('script:not([type="application/json"]), #missa-wave-root, #missa-wave-portal')
+      .forEach((node) => node.remove());
+    return bodyClone.innerHTML;
+  }
+
+  function buildPaymentSuccessTransitionHtml(payment) {
+    const currentClone = document.body.cloneNode(true);
+    const currentHtml = sanitizeCloneHtml(currentClone);
+
+    const nextClone = document.body.cloneNode(true);
+    setPanelVisibilityInClone(nextClone, 'payment-processing-panel', false);
+    setPanelVisibilityInClone(nextClone, 'payment-step-providers', false);
+    setPanelVisibilityInClone(nextClone, 'payment-step-form', false);
+    setPanelVisibilityInClone(nextClone, 'payment-failure-panel', false);
+    setPanelVisibilityInClone(nextClone, 'payment-success-panel', true);
+    populateReceiptInRoot(nextClone, payment);
+    const nextHtml = sanitizeCloneHtml(nextClone);
+
+    return { currentHtml, nextHtml };
+  }
+
   function renderPaymentOutcome(data) {
     if (processingPanel) processingPanel.classList.add('hidden');
     const payment = data.payment;
@@ -152,22 +210,7 @@
     checkoutForm.dataset.existingPaymentStatus = payment.status;
 
     if (payment.status === 'SUCCESS') {
-      const setTxt = (id, val) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = val;
-      };
-      setTxt('receipt-amount', `${Number(payment.amount).toLocaleString('fr-FR')} ${payment.currency}`);
-      setTxt('receipt-provider', providerDisplayName(payment.provider));
-      setTxt('receipt-phone', payment.faithfulPhone);
-      setTxt('receipt-txn-ref', payment.transactionReference);
-      setTxt('receipt-intention-ref', payment.intentionTrackingRef);
-      setTxt('receipt-date', new Date(payment.confirmedAt || payment.createdAt).toLocaleString('fr-FR'));
-      setTxt('receipt-parish', payment.parishName);
-
-      const trackingLink = document.getElementById('receipt-tracking-link');
-      if (trackingLink instanceof HTMLAnchorElement) {
-        trackingLink.href = `/demande-intention?ref=${encodeURIComponent(payment.intentionTrackingRef)}`;
-      }
+      populateReceiptInRoot(document, payment);
       if (successPanel) successPanel.classList.remove('hidden');
       return;
     }
@@ -198,8 +241,14 @@
     if (failurePanel) failurePanel.classList.remove('hidden');
   }
 
-  async function submitCheckout(url, payload) {
+  async function submitCheckout(url, payload, triggerEl) {
     clearError();
+    const sourceEl = triggerEl || confirmBtn || checkoutForm;
+    const sourceRect =
+      sourceEl && typeof sourceEl.getBoundingClientRect === 'function'
+        ? sourceEl.getBoundingClientRect()
+        : null;
+
     if (confirmBtn instanceof HTMLButtonElement) confirmBtn.disabled = true;
     if (retryBtn instanceof HTMLButtonElement) retryBtn.disabled = true;
 
@@ -223,6 +272,22 @@
         if (stepProviders) stepProviders.classList.remove('hidden');
         if (stepForm) stepForm.classList.remove('hidden');
         showError(data.error || 'Impossible d’exécuter le paiement simulé.');
+        return;
+      }
+
+      if (data.payment && data.payment.status === 'SUCCESS' && window.missaValidationWave?.runConfirmedDomTransition) {
+        const { currentHtml, nextHtml } = buildPaymentSuccessTransitionHtml(data.payment);
+        await window.missaValidationWave.runConfirmedDomTransition({
+          currentHtml,
+          nextHtml,
+          sourceEl,
+          sourceRect,
+          actionKind: 'payment_success',
+          preserveScroll: false,
+          onApplyDom: () => {
+            renderPaymentOutcome(data);
+          },
+        });
         return;
       }
 
@@ -250,24 +315,33 @@
     const faithfulPhone = phoneInput instanceof HTMLInputElement ? phoneInput.value.trim() : '';
     const amount = amountInput instanceof HTMLInputElement ? Number(amountInput.value) : 2000;
     const scenario = scenarioSelect instanceof HTMLSelectElement ? scenarioSelect.value : 'SUCCESS';
+    const submitter = event.submitter instanceof HTMLElement ? event.submitter : confirmBtn;
 
     if (existingId && ['FAILED', 'CANCELLED', 'EXPIRED', 'PENDING'].includes(existingStatus)) {
-      await submitCheckout(`/api/payments/${encodeURIComponent(existingId)}/retry`, {
-        provider,
-        faithfulPhone,
-        scenario,
-      });
+      await submitCheckout(
+        `/api/payments/${encodeURIComponent(existingId)}/retry`,
+        {
+          provider,
+          faithfulPhone,
+          scenario,
+        },
+        submitter
+      );
       return;
     }
 
-    await submitCheckout('/api/payments/simulate', {
-      intentionId: checkoutForm.dataset.intentionId,
-      intentionTrackingRef: checkoutForm.dataset.intentionRef,
-      provider,
-      faithfulPhone,
-      amount,
-      scenario,
-    });
+    await submitCheckout(
+      '/api/payments/simulate',
+      {
+        intentionId: checkoutForm.dataset.intentionId,
+        intentionTrackingRef: checkoutForm.dataset.intentionRef,
+        provider,
+        faithfulPhone,
+        amount,
+        scenario,
+      },
+      submitter
+    );
   });
 
   if (retryBtn instanceof HTMLButtonElement) {
@@ -280,11 +354,18 @@
       const faithfulPhone = phoneInput instanceof HTMLInputElement ? phoneInput.value.trim() : undefined;
       const scenario = retryScenarioSelect instanceof HTMLSelectElement ? retryScenarioSelect.value : 'SUCCESS';
 
-      await submitCheckout(`/api/payments/${encodeURIComponent(paymentId)}/retry`, {
-        provider,
-        faithfulPhone,
-        scenario,
-      });
+      await submitCheckout(
+        `/api/payments/${encodeURIComponent(paymentId)}/retry`,
+        {
+          provider,
+          faithfulPhone,
+          scenario,
+        },
+        retryBtn
+      );
     });
   }
-})();
+}
+
+window.missaInitPaymentsCheckout = initPaymentCheckoutFlow;
+initPaymentCheckoutFlow();

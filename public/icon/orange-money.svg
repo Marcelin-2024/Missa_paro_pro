@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="Orange Money">
+  <rect width="40" height="40" rx="10" fill="#FF7900"/>
+  <path d="M9 17.5h15.5l-3.8-4 2.4-2.3 8 8.3-8 8.3-2.4-2.3 3.8-4H9z" fill="#FFFFFF"/>
+  <path d="M11 26.5h18v3H11z" fill="#111827"/>
+</svg>

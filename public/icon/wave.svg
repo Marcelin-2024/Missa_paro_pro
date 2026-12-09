@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="Wave Mobile Money">
+  <rect width="40" height="40" rx="10" fill="#1DC4FF"/>
+  <ellipse cx="20" cy="22" rx="10" ry="12" fill="#06283D"/>
+  <ellipse cx="20" cy="24" rx="7" ry="8.5" fill="#FFFFFF"/>
+  <circle cx="17" cy="15.5" r="1.7" fill="#FFFFFF"/>
+  <circle cx="23" cy="15.5" r="1.7" fill="#FFFFFF"/>
+  <circle cx="17.2" cy="15.5" r="0.8" fill="#06283D"/>
+  <circle cx="23.2" cy="15.5" r="0.8" fill="#06283D"/>
+  <path d="M18 18.5h4l-2 2.6z" fill="#FFB800"/>
+</svg>

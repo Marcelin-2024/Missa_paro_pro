@@ -1,8 +1,10 @@
-(function initDashboardNavigation() {
-  const mainContent = document.getElementById('main-content');
-  const sidebarNav = document.getElementById('sidebar-nav');
+function initDashboardNavigation() {
+  const getMainContent = () => document.getElementById('main-content');
+  const getSidebarNav = () => document.getElementById('sidebar-nav');
 
   async function loadSection(refreshUrl, sectionKey, triggerEl) {
+    const mainContent = getMainContent();
+    const sidebarNav = getSidebarNav();
     if (!refreshUrl || !mainContent) return;
 
     if (sidebarNav) {
@@ -48,12 +50,16 @@
 
   window.missaDashboardNav = {
     reloadActiveSection: async function reloadActiveSection() {
+      const sidebarNav = getSidebarNav();
       const active = sidebarNav ? sidebarNav.querySelector('.nav-link.active') : null;
       const url = active ? active.getAttribute('data-refresh-url') : '/refresh/refresh_firt';
       const section = active ? active.getAttribute('data-section') : 'overview';
       await loadSection(url, section, active);
     },
   };
+
+  if (window.__missaDashboardNavBound) return;
+  window.__missaDashboardNavBound = true;
 
   document.addEventListener('click', (event) => {
     const target = event.target;
@@ -70,6 +76,7 @@
 
     const navTrigger = target.closest('[data-nav-target]');
     if (navTrigger) {
+      const sidebarNav = getSidebarNav();
       const sectionKey = navTrigger.getAttribute('data-nav-target');
       const matchingLink = sidebarNav
         ? sidebarNav.querySelector(`.nav-link[data-section="${sectionKey}"]`)
@@ -84,4 +91,7 @@
       window.location.href = '/page/logout';
     }
   });
-})();
+}
+
+window.missaInitDashboardNav = initDashboardNavigation;
+initDashboardNavigation();
