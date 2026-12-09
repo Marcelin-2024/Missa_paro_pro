@@ -168,39 +168,6 @@ function initPaymentCheckoutFlow() {
     }
   }
 
-  function setPanelVisibilityInClone(root, panelId, visible) {
-    const el = root.querySelector(`#${panelId}`);
-    if (!el) return;
-    el.classList.toggle('hidden', !visible);
-    const beamWrapper = el.closest('.beam-wrapper');
-    if (beamWrapper) {
-      beamWrapper.classList.toggle('hidden', !visible);
-    }
-  }
-
-  function sanitizeCloneHtml(bodyClone) {
-    bodyClone
-      .querySelectorAll('script:not([type="application/json"]), #missa-wave-root, #missa-wave-portal')
-      .forEach((node) => node.remove());
-    return bodyClone.innerHTML;
-  }
-
-  function buildPaymentSuccessTransitionHtml(payment) {
-    const currentClone = document.body.cloneNode(true);
-    const currentHtml = sanitizeCloneHtml(currentClone);
-
-    const nextClone = document.body.cloneNode(true);
-    setPanelVisibilityInClone(nextClone, 'payment-processing-panel', false);
-    setPanelVisibilityInClone(nextClone, 'payment-step-providers', false);
-    setPanelVisibilityInClone(nextClone, 'payment-step-form', false);
-    setPanelVisibilityInClone(nextClone, 'payment-failure-panel', false);
-    setPanelVisibilityInClone(nextClone, 'payment-success-panel', true);
-    populateReceiptInRoot(nextClone, payment);
-    const nextHtml = sanitizeCloneHtml(nextClone);
-
-    return { currentHtml, nextHtml };
-  }
-
   function renderPaymentOutcome(data) {
     if (processingPanel) processingPanel.classList.add('hidden');
     const payment = data.payment;
@@ -212,6 +179,7 @@ function initPaymentCheckoutFlow() {
     if (payment.status === 'SUCCESS') {
       populateReceiptInRoot(document, payment);
       if (successPanel) successPanel.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
 
@@ -241,13 +209,8 @@ function initPaymentCheckoutFlow() {
     if (failurePanel) failurePanel.classList.remove('hidden');
   }
 
-  async function submitCheckout(url, payload, triggerEl) {
+  async function submitCheckout(url, payload) {
     clearError();
-    const sourceEl = triggerEl || confirmBtn || checkoutForm;
-    const sourceRect =
-      sourceEl && typeof sourceEl.getBoundingClientRect === 'function'
-        ? sourceEl.getBoundingClientRect()
-        : null;
 
     if (confirmBtn instanceof HTMLButtonElement) confirmBtn.disabled = true;
     if (retryBtn instanceof HTMLButtonElement) retryBtn.disabled = true;
@@ -275,22 +238,6 @@ function initPaymentCheckoutFlow() {
         return;
       }
 
-      if (data.payment && data.payment.status === 'SUCCESS' && window.missaValidationWave?.runConfirmedDomTransition) {
-        const { currentHtml, nextHtml } = buildPaymentSuccessTransitionHtml(data.payment);
-        await window.missaValidationWave.runConfirmedDomTransition({
-          currentHtml,
-          nextHtml,
-          sourceEl,
-          sourceRect,
-          actionKind: 'payment_success',
-          preserveScroll: false,
-          onApplyDom: () => {
-            renderPaymentOutcome(data);
-          },
-        });
-        return;
-      }
-
       renderPaymentOutcome(data);
     } catch (error) {
       if (processingPanel) processingPanel.classList.add('hidden');
@@ -315,7 +262,6 @@ function initPaymentCheckoutFlow() {
     const faithfulPhone = phoneInput instanceof HTMLInputElement ? phoneInput.value.trim() : '';
     const amount = amountInput instanceof HTMLInputElement ? Number(amountInput.value) : 2000;
     const scenario = scenarioSelect instanceof HTMLSelectElement ? scenarioSelect.value : 'SUCCESS';
-    const submitter = event.submitter instanceof HTMLElement ? event.submitter : confirmBtn;
 
     if (existingId && ['FAILED', 'CANCELLED', 'EXPIRED', 'PENDING'].includes(existingStatus)) {
       await submitCheckout(
@@ -324,8 +270,7 @@ function initPaymentCheckoutFlow() {
           provider,
           faithfulPhone,
           scenario,
-        },
-        submitter
+        }
       );
       return;
     }
@@ -339,8 +284,7 @@ function initPaymentCheckoutFlow() {
         faithfulPhone,
         amount,
         scenario,
-      },
-      submitter
+      }
     );
   });
 
@@ -360,8 +304,7 @@ function initPaymentCheckoutFlow() {
           provider,
           faithfulPhone,
           scenario,
-        },
-        retryBtn
+        }
       );
     });
   }

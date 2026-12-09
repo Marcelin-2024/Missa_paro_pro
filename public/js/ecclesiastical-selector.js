@@ -563,14 +563,7 @@ function initEcclesiasticalSelector() {
             }
 
             isSubmittingPendingRequest = true;
-            if (window.missaValidationWave?.submitForm) {
-              await window.missaValidationWave.submitForm(
-                form,
-                submitBtn instanceof HTMLElement ? submitBtn : null
-              );
-            } else {
-              form.submit();
-            }
+            form.submit();
           } catch (error) {
             if (submitBtn instanceof HTMLButtonElement) {
               submitBtn.classList.remove('is-loading');
